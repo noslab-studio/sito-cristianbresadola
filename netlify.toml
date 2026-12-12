@@ -23,9 +23,17 @@
 #   pagina stessa, quindi su 'self'; la conferma e la disiscrizione della Bussola vanno all'origine Supabase; gli
 #   altri moduli inviano con fetch o restano sul sito. Un jolly su netlify.app lasciava partire un modulo iniettato
 #   verso un sito che chiunque puo' aprire.
+# Aggiornamento 12/12/2026: la CSP non si scrive piu' qui. La genera scripts/csp.mjs a ogni deploy e la mette in
+#   _headers, con l'hash di ogni script in linea al posto di 'unsafe-inline' e default-src 'none' al posto di
+#   'self' (e' la voce che teneva il sito sotto l'A+ di NosScan). Le fonti ammesse sono le stesse di prima, piu'
+#   media-src e manifest-src che prima cadevano sotto default-src: ora stanno in testa a quello script, ed e' li'
+#   che si aggiunge un'origine. Qui la riga NON va rimessa: per lo stesso percorso e la stessa intestazione
+#   netlify.toml vince su _headers, quindi una CSP scritta qui spegnerebbe quella generata senza un errore.
+#   Chi aggiunge o ritocca uno script in linea non deve fare niente. Un attributo on...= invece ferma la build.
 
 [build]
   publish = "."
+  command = "node scripts/csp.mjs"
 
 # Pretty URLs: serve /contatti.html anche su /contatti
 [build.processing]
@@ -70,6 +78,12 @@
 # continuano a girare sui loro indirizzi dichiarati sotto: qui si chiude solo
 # la lettura del loro sorgente come file. Per i nomi esatti vale la regola di
 # Arkana (niente jolly per estensione); per la cartella il jolly va bene.
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/README.md"
   to = "/404.html"
@@ -136,8 +150,8 @@
     Cross-Origin-Opener-Policy = "same-origin-allow-popups"
     Cross-Origin-Resource-Policy = "same-site"
     
-    # Content Security Policy - permette: self, font Google, immagini, connect Supabase+Umami, script Umami, frame Maps+YouTube
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://okasxfvoyihovohlaypz.supabase.co https://cloud.umami.is https://api-gateway.umami.dev https://gateway.umami.is; frame-src https://www.google.com https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://cristianbresadola.com https://okasxfvoyihovohlaypz.supabase.co; object-src 'none'; upgrade-insecure-requests"
+    # Content-Security-Policy: non qui. La genera scripts/csp.mjs a ogni deploy e la scrive in _headers
+    # (vedi la nota del 12/12/2026 in testa a questo file).
 
 # ============================================================
 # CACHE - asset statici cache lunga (immutable)

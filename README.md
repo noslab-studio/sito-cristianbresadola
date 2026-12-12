@@ -106,9 +106,13 @@ dai domini del sito.
 
 ## Sicurezza
 
-`netlify.toml` imposta HSTS, CSP, anti-clickjacking e anti-MIME-sniffing. La CSP
-elenca esplicitamente gli host consentiti: se aggiungi uno script o una chiamata
-verso un dominio nuovo, va aggiunto lì, altrimenti il browser lo blocca.
+`netlify.toml` imposta HSTS, anti-clickjacking e anti-MIME-sniffing. La CSP invece non è più scritta lì (dal 12/12/2026): la genera `scripts/csp.mjs` a ogni deploy e la scrive in `_headers`, che non sta in git.
+
+- **Gli host consentiti** sono elencati in testa a `scripts/csp.mjs`: se aggiungi uno script o una chiamata verso un dominio nuovo, va aggiunto lì, altrimenti il browser lo blocca.
+- **Gli script in linea** sono ammessi uno per uno con il loro hash, calcolato dalla build: chi ne aggiunge o ne ritocca uno non deve fare niente, basta che il deploy passi dal push.
+- **Gli attributi `onclick=`, `onmouseover=` e simili non partono più**, e la build si ferma se ne trova uno. Si usa `addEventListener`; per i casi semplici c'è `gestori.js` con tre attributi pronti (`data-blocca`, `data-apri-ildegarda`, `data-sfondo-al-passaggio`).
+- **I dati che cambiano da pagina a pagina** non si scrivono dentro uno script, ma in un blocco `<script type="application/json">` letto dallo script (come fa `strumenti/genera-kin.mjs`): altrimenti ogni pagina avrebbe il suo hash e l'intestazione diventerebbe troppo lunga. Anche questo ferma la build.
+- **Per provarla in locale:** `node scripts/csp.mjs --stampa` dice quante pagine e quanti script ha trovato e stampa la policy, senza scrivere niente.
 
 Nessuna chiave o segreto in questo repo. La publishable key di Supabase presente nel
 front-end è pubblica per design; tutto il resto vive nelle variabili d'ambiente delle

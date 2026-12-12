@@ -3,3 +3,6 @@
 
 # Configurazione locale degli strumenti
 .claude/
+
+# La CSP generata a ogni deploy da scripts/csp.mjs: un hash vale per il byte, non si salva
+_headers

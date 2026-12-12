@@ -252,11 +252,15 @@ ${footerHtml}
 
 <script defer src="/noslab-badge.js"></script>
 <script src="/ildegarda-widget.js" defer></script>
+<script type="application/json" id="kc-dati">${JSON.stringify({ url, testo: `${nome}: ${frase} Scopri gratis il tuo Kin di nascita.` }).replace(/</g, '\\u003c')}</script>
 <script>
 (function(){
   'use strict';
-  var url =${JSON.stringify(url)};
-  var testo = ${JSON.stringify(`${nome}: ${frase} Scopri gratis il tuo Kin di nascita.`)};
+  // I dati della pagina stanno nel blocco JSON qui sopra, non in questo script: così lo script
+  // è identico in tutte le pagine kin e la CSP lo copre con un hash solo (scripts/csp.mjs).
+  var dati = JSON.parse(document.getElementById('kc-dati').textContent);
+  var url = dati.url;
+  var testo = dati.testo;
   var btn = document.getElementById('kc-condividi');
   var ok = document.getElementById('kc-copiato');
   if (!btn) return;

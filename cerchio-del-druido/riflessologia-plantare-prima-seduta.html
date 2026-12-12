@@ -699,15 +699,13 @@
 
     <figure class="rfl-figure">
       <div class="rfl-image-wrap"
-           oncontextmenu="return false;"
-           ondragstart="return false;"
-           onselectstart="return false;">
+           data-blocca="contextmenu dragstart selectstart">
         <img src="../images/riflessologia-plantare-mappa.jpg" width="1100" height="1173"
              alt="Mappa della visione plantare dei punti riflessi - materiale didattico Punto Riflesso"
              class="rfl-image"
              draggable="false"
-             oncontextmenu="return false;"
-             ondragstart="return false;" loading="lazy">
+             data-blocca="contextmenu dragstart"
+             loading="lazy">
         <div class="rfl-image-overlay" aria-hidden="true"></div>
       </div>
       <figcaption class="rfl-figcaption">La visione plantare dei punti riflessi · materiale didattico di <a href="https://puntoriflesso.com" target="_blank" rel="noopener">Punto Riflesso</a>, la scuola di formazione professionale fondata da Cristian Bresadola. <strong>La mappa completa con tutti i nomi dei punti è oggetto del corso professionale.</strong></figcaption>
@@ -919,5 +917,6 @@
 
 
 <script defer src="/noslab-badge.js"></script>
+<script src="/gestori.js" defer></script>
 </body>
 </html>
