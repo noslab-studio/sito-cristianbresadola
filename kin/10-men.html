@@ -364,11 +364,15 @@
 
 <script defer src="/noslab-badge.js"></script>
 <script src="/ildegarda-widget.js" defer></script>
+<script type="application/json" id="kc-dati">{"url":"https://cristianbresadola.com/kin/10-men","testo":"10 Men: L'Aquila che manifesta il Portale come Visione Completa. Scopri gratis il tuo Kin di nascita."}</script>
 <script>
 (function(){
   'use strict';
-  var url ="https://cristianbresadola.com/kin/10-men";
-  var testo = "10 Men: L'Aquila che manifesta il Portale come Visione Completa. Scopri gratis il tuo Kin di nascita.";
+  // I dati della pagina stanno nel blocco JSON qui sopra, non in questo script: così lo script
+  // è identico in tutte le pagine kin e la CSP lo copre con un hash solo (scripts/csp.mjs).
+  var dati = JSON.parse(document.getElementById('kc-dati').textContent);
+  var url = dati.url;
+  var testo = dati.testo;
   var btn = document.getElementById('kc-condividi');
   var ok = document.getElementById('kc-copiato');
   if (!btn) return;

@@ -256,7 +256,7 @@
       In basso a destra, su ogni pagina, c'è una piccola bolla. Dentro c'è Ildegarda: un'assistente digitale che ti aiuta a orientarti fra le discipline, i percorsi e i modi di incontrarmi. A qualsiasi ora, anche quando io non ci sono. Questa pagina spiega per bene che cos'è, che cosa <em>non</em> è, e che fine fanno le cose che le scrivi.
     </p>
     <div class="mt-8 flex flex-wrap gap-4">
-      <button type="button" class="btn-primary" onclick="if(window.Ildegarda) window.Ildegarda.apri();">
+      <button type="button" class="btn-primary" data-apri-ildegarda>
         Apri Ildegarda
         <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
@@ -382,7 +382,7 @@
     </h2>
     <p class="opacity-85 mb-8 max-w-2xl mx-auto">Ildegarda è utile per la prima mezz'ora di curiosità. Per tutto il resto (la storia, il corpo, le domande che non stanno in una riga), serve un incontro.</p>
     <div class="flex flex-wrap gap-4 justify-center">
-      <button type="button" class="btn-primary" onclick="if(window.Ildegarda) window.Ildegarda.apri();">
+      <button type="button" class="btn-primary" data-apri-ildegarda>
         Apri Ildegarda
         <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
@@ -507,5 +507,6 @@
 
 <!-- Ildegarda - assistente AI -->
 <script src="/ildegarda-widget.js" defer></script>
+<script src="/gestori.js" defer></script>
 </body>
 </html>
