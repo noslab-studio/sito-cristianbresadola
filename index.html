@@ -259,14 +259,20 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="tailwind.css">
 <link rel="stylesheet" href="styles.css">
 
 <style>
+  /* I CARATTERI DAL SITO, NON DA GOOGLE FONTS (13/12/2026). MISURATO con Lighthouse, telefono, 5 giri dal Mac mini: il foglio di fonts.googleapis.com bloccava il primo disegno, circa 800 ms stimati, perche' il browser doveva aprire due connessioni nuove (googleapis per il CSS, gstatic per i file) prima di disegnare. Le facce sono le stesse che Google serviva a Chrome quel giorno, stessi file e stessi unicode-range: Fraunces v40 e DM Sans v17, variabili 300-700, dritto e corsivo, sottoinsiemi latin e latin-ext (il vietnamita no: il sito non lo usa). Licenza SIL Open Font License 1.1. La versione sta nel nome del file perche' /fonts/* ha la cache di un anno: un aggiornamento cambia nome, non si sovrascrive. Le altre pagine usano ancora Google Fonts. */
+  @font-face{font-family:'DM Sans';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/dm-sans-v17-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+  @font-face{font-family:'DM Sans';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/dm-sans-v17-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'DM Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/dm-sans-v17-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+  @font-face{font-family:'DM Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/dm-sans-v17-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'Fraunces';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-v40-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+  @font-face{font-family:'Fraunces';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-v40-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-v40-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-v40-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
   :root {
     --ivory: #EEF3F6;
     --ivory-warm: #C9DCE5;
@@ -553,6 +559,9 @@
     50% { transform: translateY(-4px); }
   }
   .slow-float { animation: slowFloat 6s ease-in-out infinite; }
+
+  /* Il logo in filigrana dietro l'hero e dietro l'invito finale (13/12/2026). Era logo.jpg, 1200x1216 e 124 KB, e sul telefono era l'elemento LCP della pagina: il piu' grande disegnato sopra la piega, anche se si vede al 4%. Ora e' una copia quadrata in grigio di 300 px, 8,5 KB: a quell'opacita' la differenza non si vede. max-width:none perche' sul telefono il riquadro assoluto (right:-10rem) lascia 572 px, e il max-width:100% del Tailwind precompilato schiacciava il cerchio di 600 px in un'ellisse 572x600, che Lighthouse segnava in image-aspect-ratio. Esce dalla sezione, che ha overflow-hidden. */
+  .logo-decoro { max-width: none; }
 
   /* Quote styling */
   blockquote.testimonial {
@@ -894,6 +903,8 @@
 })();
 </script>
 
+<!-- Il contenuto della pagina sta in <main> (13/12/2026): senza, chi usa un lettore di schermo non ha un punto dove saltare oltre il menu (Lighthouse, landmark-one-main). main e' un blocco come un div e nessuno stile del sito lo nomina, ne' passa da «body > section»: l'aspetto non cambia. -->
+<main>
 <!-- ═══════════════════════════════════════════════
      HERO
 ═══════════════════════════════════════════════ -->
@@ -901,7 +912,7 @@
   
   <!-- Decorative logo mark background -->
   <div class="absolute -top-20 -right-40 opacity-[0.04] pointer-events-none slow-float">
-    <img src="./images/logo.jpg" alt="" width="1200" height="1216" decoding="async" class="w-[600px] h-[600px] rounded-full">
+    <img src="./images/logo-decoro-300.webp" alt="" width="300" height="300" decoding="async" class="logo-decoro w-[600px] h-[600px] rounded-full">
   </div>
 
   <div class="max-w-7xl mx-auto px-6 lg:px-12 relative">
@@ -954,7 +965,10 @@
         <div class="relative">
           <!-- Main portrait -->
           <div class="image-frame aspect-[2/3] rounded-sm overflow-hidden bg-petrol/5">
-            <img src="./images/hero-cristian-2026.jpg"
+            <!-- Il ritratto in WebP, in due misure (13/12/2026): sul telefono si vede largo circa 364 px, cioe' 640 pixel veri a densita' 1,75, e Lighthouse segnava 73 KB scaricati di troppo col JPG da 853. Su desktop la colonna e' larga circa 465 px e prende il file da 853. -->
+            <img src="./images/hero-cristian-2026-853.webp"
+                 srcset="./images/hero-cristian-2026-640.webp 640w, ./images/hero-cristian-2026-853.webp 853w"
+                 sizes="(min-width: 1024px) 465px, calc(100vw - 48px)"
                  alt="Cristian Bresadola seduto, con in mano un modello anatomico di colonna vertebrale"
                  width="853" height="1280"
                  fetchpriority="high" decoding="async"
@@ -1025,9 +1039,10 @@
 
         <div class="kin-aggancio__testo">
           <p class="eyebrow text-salt mb-3">Provalo adesso &middot; gratuito</p>
-          <h3 class="display-title text-2xl md:text-3xl mb-3">
+          <!-- h2 e non h3 (13/12/2026): viene subito dopo l'h1 dell'hero, e un h3 senza un h2 prima rompe la scaletta che seguono i lettori di schermo (Lighthouse, heading-order). L'aspetto non cambia: il preflight del Tailwind da' a ogni titolo font-size e font-weight ereditati, e la misura la fanno le classi. -->
+          <h2 class="display-title text-2xl md:text-3xl mb-3">
             Qual &egrave; il tuo <span class="display-italic text-salt">Kin del Cuore?</span>
-          </h3>
+          </h2>
           <p class="text-sm opacity-80 leading-relaxed max-w-lg">
             Il Cuore &egrave; il centro della Croce: il tuo segno di nascita nel
             calendario maya <em class="italic">Tzolk'in</em>. Uno dei cinque glifi
@@ -2151,7 +2166,7 @@
 <section class="py-24 lg:py-32 bg-petrol text-ivory on-dark relative overflow-hidden">
   
   <div class="absolute -right-40 top-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none">
-    <img src="./images/logo.jpg" alt="" width="1200" height="1216" loading="lazy" decoding="async" class="w-[500px] h-[500px] rounded-full">
+    <img src="./images/logo-decoro-300.webp" alt="" width="300" height="300" loading="lazy" decoding="async" class="logo-decoro w-[500px] h-[500px] rounded-full">
   </div>
 
   <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center relative">
@@ -2176,6 +2191,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <!-- ═══════════════════════════════════════════════
      FOOTER
