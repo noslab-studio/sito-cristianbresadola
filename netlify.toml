@@ -171,6 +171,15 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# I caratteri serviti dal sito (13/12/2026, prima la home, che li prendeva da
+# Google Fonts). La versione e' nel nome del file (fraunces-v40-..., dm-sans-
+# v17-...): un aggiornamento entra con un nome nuovo, quindi la cache di un anno
+# non trattiene mai un file vecchio.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Le card OG dei 260 kin (02/09/2026). Si rigenerano solo se cambia il
 # disegno, e i crawler dei social le scaricano a ogni condivisione: la
 # cache lunga qui pesa davvero. Se un giorno il disegno cambia, si cambia
