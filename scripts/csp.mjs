@@ -17,6 +17,11 @@
 //      <script type="application/json">, che non è uno script e non ha bisogno di hash
 //      (vedi strumenti/genera-kin.mjs).
 //
+// E prima di scrivere _headers passa la policy e netlify.toml a scripts/controlli.mjs, che ferma la
+// build se la sicurezza si è allentata: un 'unsafe-inline', uno schema nudo o un jolly aggiunti qui
+// sotto, una CSP rimessa in netlify.toml, un'intestazione tolta o indebolita. La controprova di quel
+// controllo è `node scripts/controlli.mjs`.
+//
 // Chi pubblica senza passare dalla build (netlify deploy --dir . senza --build) pubblica un
 // sito senza CSP: funziona, ma è meno protetto e perde il voto di NosScan.
 
@@ -24,6 +29,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { erroriDellaPolicy, erroriDiNetlifyToml } from './controlli.mjs';
 
 const RADICE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PESO_MASSIMO = 8000; // caratteri: oltre, qualche server o proxy rifiuta l'intestazione
@@ -105,6 +111,9 @@ const policy = DIRETTIVE.map(([nome, fonti]) => {
 if (policy.length > PESO_MASSIMO) {
   errori.push(`la policy pesa ${policy.length} caratteri (soglia ${PESO_MASSIMO}): ${hash.size} script diversi sono troppi. I dati che cambiano da pagina a pagina vanno in un blocco <script type="application/json">`);
 }
+
+errori.push(...erroriDellaPolicy(policy));
+errori.push(...erroriDiNetlifyToml(readFileSync(join(RADICE, 'netlify.toml'), 'utf8')));
 
 if (errori.length) {
   console.error(`CSP non generata, da sistemare: ${errori.length}.`);
