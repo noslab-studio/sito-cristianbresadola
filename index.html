@@ -545,10 +545,14 @@
     transform: scale(1.03);
   }
 
-  /* Staggered entrance */
+  /* Staggered entrance. Nella home titolo e ritratto salgono senza la dissolvenza
+     (13/12/2026, scelta di Cristian): partendo da opacità 0 Chrome non li contava
+     come contenuto visibile finché l'animazione non finiva, e la pagina risultava
+     pronta più tardi di quando lo era davvero. Le altre pagine tengono la dissolvenza
+     di styles.css. */
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { transform: translateY(20px); }
+    to { transform: translateY(0); }
   }
   .reveal { animation: fadeUp 0.9s ease-out both; }
   .reveal-1 { animation-delay: 0.1s; }
@@ -1239,7 +1243,7 @@
     </div>
 
     <!-- Disclaimer -->
-    <p class="mt-10 text-xs text-charcoal-soft/70 italic max-w-3xl">
+    <p class="mt-10 text-xs italic max-w-3xl" style="color: rgba(74,74,74,0.86);">
       Le consulenze e i trattamenti offerti hanno carattere complementare e non sostituiscono il parere del medico. In presenza di patologie, terapie farmacologiche in corso, gravidanza o condizioni particolari, consulta sempre il tuo medico curante.
     </p>
 
@@ -1629,7 +1633,7 @@
       
       <!-- Colonna SX: testo + CTA -->
       <div class="lg:col-span-7">
-        <div class="font-display italic text-sm mb-6" style="color: #D4A55B; letter-spacing: 0.02em;">· La rubrica</div>
+        <div class="font-display italic text-sm mb-6" style="color: var(--petrol, #1B3A3E); letter-spacing: 0.02em;">· La rubrica</div>
         
         <h2 class="display-title text-4xl md:text-5xl lg:text-6xl mb-6" style="color: #1B3A3E;">
           Il Cerchio <span class="display-italic" style="color: #D4A55B;">del Druido.</span>
@@ -1670,16 +1674,16 @@
           </div>
           
           <div class="p-6 lg:p-7">
-            <div class="text-xs uppercase mb-3" style="color: #D4A55B; letter-spacing: 0.22em; font-weight: 500;">
+            <div class="text-xs uppercase mb-3" style="color: var(--petrol, #1B3A3E); letter-spacing: 0.22em; font-weight: 500;">
               Riflessologia · Cornerstone
             </div>
             <h3 class="font-display mb-3" style="font-size: 1.4rem; line-height: 1.3; color: #1B3A3E;">
               Com'è la prima seduta di riflessologia plantare, raccontata dall'inizio
             </h3>
-            <p class="text-sm leading-relaxed mb-4" style="color: rgba(27,58,62,0.65);">
+            <p class="text-sm leading-relaxed mb-4" style="color: rgba(27,58,62,0.78);">
               "Mi farà male?" è la prima domanda che fanno quasi tutti. La risposta breve è no.
             </p>
-            <div class="text-xs flex items-center gap-2" style="color: rgba(27,58,62,0.5); letter-spacing: 0.03em;">
+            <div class="text-xs flex items-center gap-2" style="color: rgba(27,58,62,0.7); letter-spacing: 0.03em;">
               <span>2 giugno 2026</span>
               <span style="width: 3px; height: 3px; background: rgba(27,58,62,0.4); border-radius: 50%;"></span>
               <span>7 min di lettura</span>
@@ -1909,7 +1913,7 @@
   <div class="max-w-6xl mx-auto px-6 lg:px-12">
 
     <div class="text-center mb-14">
-      <div class="eyebrow text-salt mb-4">· In rassegna stampa</div>
+      <div class="eyebrow text-petrol mb-4">· In rassegna stampa</div>
       <h2 class="display-title text-4xl md:text-5xl text-petrol mb-4">
         Le mie <span class="display-italic">pubblicazioni</span>.
       </h2>
@@ -1928,8 +1932,8 @@
          class="block group" style="text-decoration: none;">
         <article style="background: white; padding: 2rem; border-left: 3px solid var(--salt-glow, #E59856); height: 100%; display: flex; flex-direction: column; transition: transform 0.3s ease, box-shadow 0.3s ease;">
           <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem;">
-            <span class="eyebrow" style="color: var(--salt-glow, #E59856);">· Ultimo articolo</span>
-            <span id="pub-evidenza-data" style="font-size: 0.7rem; color: var(--charcoal-soft, #4A4A4A); opacity: 0.7;">…</span>
+            <span class="eyebrow" style="color: var(--petrol, #1B3A3E);">· Ultimo articolo</span>
+            <span id="pub-evidenza-data" style="font-size: 0.7rem; color: var(--charcoal-soft, #4A4A4A); opacity: 0.76;">…</span>
           </div>
           <h3 id="pub-evidenza-titolo" class="display-title" style="font-size: 1.4rem; color: var(--petrol, #1B3A3E); margin-bottom: 0.75rem; line-height: 1.25;">
             …caricamento articolo in evidenza…
@@ -1965,7 +1969,7 @@
     </div>
 
     <!-- Hint di autorevolezza -->
-    <p style="text-align: center; margin-top: 2.5rem; font-size: 0.85rem; color: var(--charcoal-soft, #4A4A4A); opacity: 0.75; letter-spacing: 0.02em;">
+    <p style="text-align: center; margin-top: 2.5rem; font-size: 0.85rem; color: var(--charcoal-soft, #4A4A4A); opacity: 0.79; letter-spacing: 0.02em;">
       Pubblicato regolarmente su
       <a href="https://www.unsertirol24.com" target="_blank" rel="noopener" style="color: var(--petrol, #1B3A3E); text-decoration: underline;">UnserTirol24</a>,
       portale di informazione tirolese (italiano e tedesco).
@@ -2291,15 +2295,15 @@
         Professione non organizzata in ordini o collegi, esercitata ai sensi della Legge 14 gennaio 2013, n. 4
       </div>
       <div class="flex flex-shrink-0 gap-6">
-        <a href="ildegarda.html" class="hover:opacity-100 opacity-80">Ildegarda</a>
-        <a href="privacy-policy.html" class="hover:opacity-100 opacity-80">Privacy Policy</a>
-        <a href="cookie-policy.html" class="hover:opacity-100 opacity-80">Cookie Policy</a>
-        <a href="https://arkana.cristianbresadola.com" rel="noopener" style="opacity: 0.5;">Area riservata</a>
+        <a href="ildegarda.html" class="hover:opacity-100 opacity-85">Ildegarda</a>
+        <a href="privacy-policy.html" class="hover:opacity-100 opacity-85">Privacy Policy</a>
+        <a href="cookie-policy.html" class="hover:opacity-100 opacity-85">Cookie Policy</a>
+        <a href="https://arkana.cristianbresadola.com" rel="noopener" style="opacity: 0.85;">Area riservata</a>
       </div>
     </div>
 
     <!-- Disclaimer finale -->
-    <p class="text-[11px] opacity-40 mt-6 leading-relaxed max-w-3xl">
+    <p class="text-[11px] mt-6 leading-relaxed max-w-3xl" style="opacity: 0.51;">
       Le consulenze e i trattamenti offerti hanno carattere complementare e non sostituiscono il parere del medico. Non vengono effettuate diagnosi né prescritte terapie farmacologiche. In presenza di patologie, terapie in corso, gravidanza o condizioni particolari, consultare sempre il medico curante.
     </p>
 
