@@ -285,6 +285,9 @@
     --forest: #2D5139;
     --forest-soft: #3F6B4D;
     --salt-glow: #E59856;
+    /* Sale e oro scuri, per i titoli su fondo chiaro: almeno 3:1 anche sopra le filigrane (misurati il 21/12/2026). Il sale chiaro e l'oro #D4A55B restano per i fondi scuri. */
+    --salt-ink: #C46A1E;
+    --gold-ink: #9A6E28;
     --charcoal: #2A2A2A;
     --charcoal-soft: #4A4A4A;
     --sage: #8A9B86;
@@ -342,6 +345,7 @@
   .text-charcoal { color: var(--charcoal); }
   .text-charcoal-soft { color: var(--charcoal-soft); }
   .text-salt { color: var(--salt-glow); }
+  .text-salt-ink { color: var(--salt-ink); }
   .text-sage { color: var(--sage); }
   .text-forest { color: var(--forest); }
 
@@ -931,7 +935,7 @@
         
         <h1 class="display-title text-5xl md:text-6xl lg:text-7xl text-petrol mb-8">
           Osservare, prima di tutto.<br>
-          <span class="display-italic text-salt">Osservare il corpo</span>,<br>
+          <span class="display-italic text-salt-ink">Osservare il corpo</span>,<br>
           ciò che dice prima delle parole.
         </h1>
 
@@ -1636,7 +1640,7 @@
         <div class="font-display italic text-sm mb-6" style="color: var(--petrol, #1B3A3E); letter-spacing: 0.02em;">· La rubrica</div>
         
         <h2 class="display-title text-4xl md:text-5xl lg:text-6xl mb-6" style="color: #1B3A3E;">
-          Il Cerchio <span class="display-italic" style="color: #D4A55B;">del Druido.</span>
+          Il Cerchio <span class="display-italic" style="color: var(--gold-ink);">del Druido.</span>
         </h2>
         
         <p class="text-lg md:text-xl max-w-2xl leading-relaxed mb-5 font-display italic" style="color: rgba(27,58,62,0.78);">
