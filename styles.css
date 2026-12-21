@@ -29,6 +29,8 @@
   --charcoal: #2A2A2A;
   --charcoal-soft: #4A4A4A;
   --sage: #8A9B86;
+  /* Salvia scuro, per i testi piccoli su fondo chiaro: #8A9B86 si fermava fra 2,34 e 2,95:1, #5A6957 (stessa tinta) fa 4,64:1 sul frost (21/12/2026). Sullo scuro il salvia resta #8A9B86. */
+  --sage-deep: #5A6957;
 
   /* Palette "acqua" per pagina Idroterapia */
   --water-mist: #D9E8E6;
@@ -112,6 +114,7 @@ body {
 .text-salt-deep { color: var(--salt-deep); }
 .text-salt-pale { color: var(--salt-pale); }
 .text-sage { color: var(--sage); }
+.text-sage-deep { color: var(--sage-deep); }
 .text-forest { color: var(--forest); }
 
 /* Utility palette acqua (pagina Idroterapia) */
@@ -198,6 +201,8 @@ body {
 .btn-ghost:hover { color: var(--charcoal); }
 .btn-ghost .arrow { transition: transform 0.3s ease; }
 .btn-ghost:hover .arrow { transform: translateX(3px); }
+/* Sullo scuro il petrolio di .btn-ghost spariva: «Date e sede» in Formazione era a 1,12:1, e text-ivory perde contro questa regola, che viene dopo (21/12/2026). */
+.on-dark .btn-ghost, .on-dark .btn-ghost:hover { color: var(--ivory); }
 
 /* Dark section inversion */
 .on-dark .btn-primary {
