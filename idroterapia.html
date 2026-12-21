@@ -180,6 +180,8 @@
     right: 1.5rem;
     pointer-events: none;
   }
+  /* La cifra è decorazione (una filigrana al 25%), quindi sta nel CSS e non nel testo: il lettore di schermo non la legge e il controllo del contrasto non la scambia per un testo da 1,28:1 (21/12/2026). */
+  .pratica-numero::before { content: attr(data-n); }
 
   /* Scopo card (sciogliere/eliminare/rinforzare) */
   .scopo-card {
@@ -731,12 +733,12 @@
       </div>
 
       <div class="cell-nonè">
-        <div class="eyebrow mb-5" style="color: #A63B3B;">Non è</div>
+        <div class="eyebrow mb-5" style="color: #A23A3A;">Non è</div>
         <ul class="space-y-4 text-charcoal">
-          <li class="flex gap-3 items-start"><span style="color: #A63B3B;" class="mt-1">✕</span><span>Una <strong class="text-water-deep font-medium">SPA</strong>: niente candele aromatiche né passive coccole di benessere.</span></li>
-          <li class="flex gap-3 items-start"><span style="color: #A63B3B;" class="mt-1">✕</span><span>Una <strong class="text-water-deep font-medium">moda del freddo</strong>: l'idea che "più è freddo, più fa bene" tradisce alla radice il metodo.</span></li>
-          <li class="flex gap-3 items-start"><span style="color: #A63B3B;" class="mt-1">✕</span><span>Una <strong class="text-water-deep font-medium">pratica sanitaria</strong>: non diagnostico, non prescrivo, non sostituisco il medico.</span></li>
-          <li class="flex gap-3 items-start"><span style="color: #A63B3B;" class="mt-1">✕</span><span>Una <strong class="text-water-deep font-medium">routine universale</strong>: ogni applicazione va adattata all'età, alla costituzione, al momento.</span></li>
+          <li class="flex gap-3 items-start"><span style="color: #A23A3A;" class="mt-1">✕</span><span>Una <strong class="text-water-deep font-medium">SPA</strong>: niente candele aromatiche né passive coccole di benessere.</span></li>
+          <li class="flex gap-3 items-start"><span style="color: #A23A3A;" class="mt-1">✕</span><span>Una <strong class="text-water-deep font-medium">moda del freddo</strong>: l'idea che "più è freddo, più fa bene" tradisce alla radice il metodo.</span></li>
+          <li class="flex gap-3 items-start"><span style="color: #A23A3A;" class="mt-1">✕</span><span>Una <strong class="text-water-deep font-medium">pratica sanitaria</strong>: non diagnostico, non prescrivo, non sostituisco il medico.</span></li>
+          <li class="flex gap-3 items-start"><span style="color: #A23A3A;" class="mt-1">✕</span><span>Una <strong class="text-water-deep font-medium">routine universale</strong>: ogni applicazione va adattata all'età, alla costituzione, al momento.</span></li>
         </ul>
       </div>
 
@@ -770,39 +772,39 @@
       
       <!-- PRIESSNITZ -->
       <div class="bg-water-mist p-8 lg:p-10">
-        <div class="font-display italic text-xs text-water-turquoise tracking-widest uppercase mb-4">1799–1851</div>
+        <div class="font-display italic text-xs text-water-deep tracking-widest uppercase mb-4">1799–1851</div>
         <h3 class="font-display text-2xl text-water-deep mb-2">Vincenz Priessnitz</h3>
-        <div class="text-xs uppercase tracking-wider text-charcoal-soft/70 mb-5">Gräfenberg, Slesia</div>
+        <div class="text-xs uppercase tracking-wider text-charcoal-soft mb-5">Gräfenberg, Slesia</div>
         <p class="text-sm text-charcoal-soft leading-relaxed mb-5">
           Il <strong class="text-water-deep font-medium">fondatore dell'idroterapia moderna</strong>. Contadino slesiano autodidatta, sviluppò a Gräfenberg protocolli sistematici basati sull'acqua fredda: in particolare il celebre <em>avvolgimento con lenzuolo bagnato</em> e i <em>bendaggi stimolanti</em> che portano ancora il suo nome.
         </p>
-        <p class="text-xs text-charcoal-soft/80 italic leading-relaxed">
+        <p class="text-xs text-charcoal-soft italic leading-relaxed">
           Da lui vengono i metodi più intensivi: quelli che richiedono presenza, tempo, perseveranza.
         </p>
       </div>
 
       <!-- KNEIPP -->
       <div class="bg-water-mist p-8 lg:p-10">
-        <div class="font-display italic text-xs text-water-turquoise tracking-widest uppercase mb-4">1821–1897</div>
+        <div class="font-display italic text-xs text-water-deep tracking-widest uppercase mb-4">1821–1897</div>
         <h3 class="font-display text-2xl text-water-deep mb-2">Sebastian Kneipp</h3>
-        <div class="text-xs uppercase tracking-wider text-charcoal-soft/70 mb-5">Wörishofen, Baviera</div>
+        <div class="text-xs uppercase tracking-wider text-charcoal-soft mb-5">Wörishofen, Baviera</div>
         <p class="text-sm text-charcoal-soft leading-relaxed mb-5">
           Parroco bavarese che trasformò l'idroterapia di Priessnitz in un <strong class="text-water-deep font-medium">sistema didattico completo</strong>, accessibile a chiunque. Organizzò le applicazioni in sette famiglie (impacchi, bagni, vapori, getti, abluzioni, avvolgimenti, bere l'acqua) e in tre scopi: sciogliere, eliminare, rinforzare.
         </p>
-        <p class="text-xs text-charcoal-soft/80 italic leading-relaxed">
+        <p class="text-xs text-charcoal-soft italic leading-relaxed">
           Da lui viene la struttura logica del lavoro: ogni applicazione ha un perché preciso.
         </p>
       </div>
 
       <!-- LEZAETA -->
       <div class="bg-water-mist p-8 lg:p-10">
-        <div class="font-display italic text-xs text-water-turquoise tracking-widest uppercase mb-4">1881–1959</div>
+        <div class="font-display italic text-xs text-water-deep tracking-widest uppercase mb-4">1881–1959</div>
         <h3 class="font-display text-2xl text-water-deep mb-2">Manuel Lezaeta Acharán</h3>
-        <div class="text-xs uppercase tracking-wider text-charcoal-soft/70 mb-5">Santiago del Cile</div>
+        <div class="text-xs uppercase tracking-wider text-charcoal-soft mb-5">Santiago del Cile</div>
         <p class="text-sm text-charcoal-soft leading-relaxed mb-5">
           Naturista cileno, autore del trattato <em>La Medicina Naturale alla Portata di Tutti</em>. Formulò la <strong class="text-water-deep font-medium">Dottrina dell'Equilibrio Termico</strong>, che individua nell'armonia delle temperature, fra pelle (esterna) e mucose (interne), la condizione di base del benessere funzionale.
         </p>
-        <p class="text-xs text-charcoal-soft/80 italic leading-relaxed">
+        <p class="text-xs text-charcoal-soft italic leading-relaxed">
           Da lui viene la cornice interpretativa: perché caldo e freddo sulla pelle possono riequilibrare l'interno.
         </p>
       </div>
@@ -832,7 +834,7 @@
           <p class="text-sm italic text-water-deep">
             «Il verbo <em>curare</em> non si coniuga nella mia dottrina termica: si tratta di accompagnare la natura, non di sostituirsi ad essa.»
           </p>
-          <p class="text-xs uppercase tracking-[0.2em] text-water-turquoise mt-3">· Parafrasi da Manuel Lezaeta</p>
+          <p class="text-xs uppercase tracking-[0.2em] text-water-deep mt-3">· Parafrasi da Manuel Lezaeta</p>
         </div>
       </div>
     </div>
@@ -897,7 +899,7 @@
       <p class="font-display italic text-lg text-water-deep leading-relaxed">
         Le applicazioni non sono mai fine a se stesse. Chi le usa con saggezza, aiuta la natura a fare il suo lavoro. E poi si ritira.
       </p>
-      <p class="text-xs uppercase tracking-[0.25em] text-water-turquoise mt-4">· Parafrasi da Sebastian Kneipp</p>
+      <p class="text-xs uppercase tracking-[0.25em] text-water-deep mt-4">· Parafrasi da Sebastian Kneipp</p>
     </div>
 
   </div>
@@ -925,62 +927,62 @@
 
       <!-- 01 IMPACCHI -->
       <div class="pratica-card bg-water-mist p-8">
-        <div class="pratica-numero">01</div>
+        <div class="pratica-numero" aria-hidden="true" data-n="01"></div>
         <div class="scena-idro"><img class="scena-idro-foto" src="./images/idro/impacchi.webp" alt="Panno di lino piegato: il tessuto degli impacchi" width="760" height="276" loading="lazy" decoding="async"><svg viewBox="0 0 320 116" class="scena-idro-svg sc-impacchi" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="i-cal" x1="0" x2="1"><stop offset="0" stop-color="#EEF3F6" stop-opacity="0"/><stop offset=".45" stop-color="#EEF3F6" stop-opacity=".38"/><stop offset="1" stop-color="#EEF3F6" stop-opacity="0"/></linearGradient></defs><rect class="i-calore" x="-130" y="-6" width="130" height="128" fill="url(#i-cal)"/><g class="i-anelli" stroke="#EEF3F6" fill="none" stroke-linecap="round"><path class="i-a i-a1" d="M104 74 q56 -20 112 0" stroke-width="1.1"/><path class="i-a i-a2" d="M84 74 q76 -30 152 0" stroke-width=".9"/><path class="i-a i-a3" d="M64 74 q96 -40 192 0" stroke-width=".75"/></g></svg></div>
         <div class="eyebrow text-water-deep mb-4">Impacchi e bendaggi</div>
         <h3 class="font-display text-2xl text-water-deep mb-4">Il contatto lento.</h3>
         <p class="text-sm text-charcoal-soft leading-relaxed mb-5">
           Applicazioni localizzate di panni (caldi, freddi o alternati) su distretti specifici del corpo. I bendaggi stimolanti (tipo Priessnitz) lavorano nel tempo, spesso per diverse ore, creando una risposta graduale e profonda.
         </p>
-        <div class="text-xs text-charcoal-soft/70 uppercase tracking-wider border-t border-water-turquoise/20 pt-3">Durata · 20–60 min · anche con ritenzione notturna</div>
+        <div class="text-xs text-charcoal-soft uppercase tracking-wider border-t border-water-turquoise/20 pt-3">Durata · 20–60 min · anche con ritenzione notturna</div>
       </div>
 
       <!-- 02 FANGOTERAPIA -->
       <div class="pratica-card bg-water-mist p-8">
-        <div class="pratica-numero">02</div>
+        <div class="pratica-numero" aria-hidden="true" data-n="02"></div>
         <div class="scena-idro"><img class="scena-idro-foto" src="./images/idro/fango.webp" alt="Fango termale che ribolle in una sorgente calda" width="760" height="276" loading="lazy" decoding="async"><svg viewBox="0 0 320 116" class="scena-idro-svg sc-fango" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g class="f-minerali" fill="#EEF3F6"><circle class="f-b f-b1" cx="22" cy="96" r="2.4" opacity=".85"/><circle class="f-b f-b2" cx="58" cy="92" r="1.5" opacity=".85"/><circle class="f-b f-b3" cx="94" cy="98" r="3" opacity=".85"/><circle class="f-b f-b4" cx="128" cy="90" r="1.8" opacity=".85"/><circle class="f-b f-b5" cx="162" cy="94" r="2.5" opacity=".85"/><circle class="f-b f-b6" cx="200" cy="90" r="1.6" opacity=".85"/><circle class="f-b f-b7" cx="236" cy="96" r="2.8" opacity=".85"/><circle class="f-b f-b8" cx="272" cy="92" r="1.9" opacity=".85"/><circle class="f-b f-b9" cx="306" cy="94" r="2.2" opacity=".85"/></g><g class="f-calore" stroke="#EEF3F6" stroke-width="1.1" stroke-linecap="round" opacity=".55"><path class="f-v f-v1" d="M48 74 q8 -14 0 -26 q-8 -13 0 -22"/><path class="f-v f-v2" d="M124 70 q8 -14 0 -26 q-8 -13 0 -22"/><path class="f-v f-v3" d="M204 72 q8 -14 0 -26 q-8 -13 0 -22"/><path class="f-v f-v4" d="M280 74 q8 -14 0 -26 q-8 -13 0 -22"/></g></svg></div>
         <div class="eyebrow text-water-deep mb-4">Fangoterapia naturale</div>
         <h3 class="font-display text-2xl text-water-deep mb-4">La piccola officina chimica.</h3>
         <p class="text-sm text-charcoal-soft leading-relaxed mb-5">
           Fanghi termali o naturali, applicati su zone mirate o estese. Minerali, calore lento, occlusione cutanea: tre meccanismi che lavorano in profondità su circolazione, articolazioni e tessuti molli. La scelta del tipo di fango e della modalità dipende dalla lettura del momento, mai a tabella.
         </p>
-        <div class="text-xs text-charcoal-soft/70 uppercase tracking-wider border-t border-water-turquoise/20 pt-3">Durata · 20–45 min</div>
+        <div class="text-xs text-charcoal-soft uppercase tracking-wider border-t border-water-turquoise/20 pt-3">Durata · 20–45 min</div>
       </div>
 
       <!-- 03 ARGILLOTERAPIA -->
       <div class="pratica-card bg-water-mist p-8">
-        <div class="pratica-numero">03</div>
+        <div class="pratica-numero" aria-hidden="true" data-n="03"></div>
         <div class="scena-idro"><img class="scena-idro-foto" src="./images/idro/argilla.webp" alt="Terra screpolata dal sole: l'argilla che asciuga" width="760" height="276" loading="lazy" decoding="async"><svg viewBox="0 0 320 116" class="scena-idro-svg sc-argilla" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a-luce-g" x1="0" x2="1"><stop offset="0" stop-color="#EEF3F6" stop-opacity="0"/><stop offset=".45" stop-color="#EEF3F6" stop-opacity=".30"/><stop offset="1" stop-color="#EEF3F6" stop-opacity="0"/></linearGradient></defs><rect class="a-luce" x="-160" y="-6" width="160" height="128" fill="url(#a-luce-g)"/><g class="a-crepe" stroke="#EEF3F6" fill="none" stroke-linecap="round" opacity=".7"><path class="a-c a-c1" d="M46 -4 l10 32 l-8 26 l14 30" stroke-width="1" pathLength="1"/><path class="a-c a-c2" d="M172 -4 l-8 34 l12 24 l-6 32" stroke-width=".9" pathLength="1"/><path class="a-c a-c3" d="M262 -4 l9 30 l-11 28 l8 28" stroke-width="1" pathLength="1"/></g></svg></div>
         <div class="eyebrow text-water-deep mb-4">Argilloterapia</div>
         <h3 class="font-display text-2xl text-water-deep mb-4">La pratica più antica.</h3>
         <p class="text-sm text-charcoal-soft leading-relaxed mb-5">
           Argilla verde, bianca o rossa, in uso da prima della scrittura. La verde drena, la bianca calma, la rossa scalda. Si applica con pennello o a mani nude, e si lascia agire il tempo giusto. Una delle pratiche più semplici da raccontare, una delle più precise da fare bene.
         </p>
-        <div class="text-xs text-charcoal-soft/70 uppercase tracking-wider border-t border-water-turquoise/20 pt-3">Durata · 20–60 min</div>
+        <div class="text-xs text-charcoal-soft uppercase tracking-wider border-t border-water-turquoise/20 pt-3">Durata · 20–60 min</div>
       </div>
 
       <!-- 04 TERRA VERGINE -->
       <div class="pratica-card bg-water-mist p-8">
-        <div class="pratica-numero">04</div>
+        <div class="pratica-numero" aria-hidden="true" data-n="04"></div>
         <div class="scena-idro"><img class="scena-idro-foto" src="./images/idro/terra.webp" alt="Mani che raccolgono terra scura e viva" width="760" height="276" loading="lazy" decoding="async"><svg viewBox="0 0 320 116" class="scena-idro-svg sc-terra" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g class="t-vita" fill="#EEF3F6"><circle class="t-v t-v1" cx="44" cy="30" r="1.9"/><circle class="t-v t-v2" cx="86" cy="22" r="1.9"/><circle class="t-v t-v3" cx="132" cy="34" r="1.9"/><circle class="t-v t-v4" cx="186" cy="20" r="1.9"/><circle class="t-v t-v5" cx="232" cy="30" r="1.9"/><circle class="t-v t-v6" cx="274" cy="24" r="1.9"/><circle class="t-v t-v7" cx="302" cy="36" r="1.9"/></g><g class="t-fili" stroke="#A8CFC9" fill="none" stroke-linecap="round" opacity=".5"><path class="t-r t-r1" d="M44 30 q22 -6 42 -8" stroke-width=".8" pathLength="1"/><path class="t-r t-r2" d="M86 22 q24 8 46 12" stroke-width=".8" pathLength="1"/><path class="t-r t-r3" d="M132 34 q28 -12 54 -14" stroke-width=".8" pathLength="1"/><path class="t-r t-r4" d="M186 20 q24 6 46 10" stroke-width=".8" pathLength="1"/><path class="t-r t-r5" d="M232 30 q22 -4 42 -6" stroke-width=".8" pathLength="1"/></g></svg></div>
         <div class="eyebrow text-water-deep mb-4">Terra vergine</div>
         <h3 class="font-display text-2xl text-water-deep mb-4">Quello che il fango industriale non ha.</h3>
         <p class="text-sm text-charcoal-soft leading-relaxed mb-5">
           Terra naturale non lavorata, scelta da zone specifiche. È una pratica meno conosciuta ma di grande forza, parte della tradizione di Manuel Lezaeta Acharán. Si usa principalmente per pediluvi e impacchi, e ha proprietà che il fango trattato industrialmente perde nel processo.
         </p>
-        <div class="text-xs text-charcoal-soft/70 uppercase tracking-wider border-t border-water-turquoise/20 pt-3">Solo su casi specifici</div>
+        <div class="text-xs text-charcoal-soft uppercase tracking-wider border-t border-water-turquoise/20 pt-3">Solo su casi specifici</div>
       </div>
 
       <!-- 05 EDUCAZIONE A CASA -->
       <div class="pratica-card bg-water-mist p-8">
-        <div class="pratica-numero">05</div>
+        <div class="pratica-numero" aria-hidden="true" data-n="05"></div>
         <div class="scena-idro"><img class="scena-idro-foto" src="./images/idro/casa.webp" alt="Acqua che scorre sulle mani: il gesto quotidiano" width="760" height="276" loading="lazy" decoding="async"><svg viewBox="0 0 320 116" class="scena-idro-svg sc-casa" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g class="c-cerchi" stroke="#EEF3F6" fill="none"><ellipse class="c-e c-e1" cx="150" cy="96" rx="26" ry="7" stroke-width="1.2"/><ellipse class="c-e c-e2" cx="150" cy="96" rx="26" ry="7" stroke-width="1"/><ellipse class="c-e c-e3" cx="150" cy="96" rx="26" ry="7" stroke-width=".85"/></g><g class="c-giorni" stroke="#EEF3F6" stroke-width="2.2" stroke-linecap="round"><path class="c-g c-g1" d="M32 16 v20"/><path class="c-g c-g2" d="M70 16 v20"/><path class="c-g c-g3" d="M108 16 v20"/><path class="c-g c-g4" d="M146 16 v20"/><path class="c-g c-g5" d="M184 16 v20"/><path class="c-g c-g6" d="M222 16 v20"/><path class="c-g c-g7" d="M260 16 v20"/></g></svg></div>
         <div class="eyebrow text-water-deep mb-4">Pratiche casalinghe</div>
         <h3 class="font-display text-2xl text-water-deep mb-4">Il gesto quotidiano.</h3>
         <p class="text-sm text-charcoal-soft leading-relaxed mb-5">
           La parte più importante. Kneipp stesso lo diceva: le applicazioni sono nulla se non diventano abitudine. Ogni cliente riceve una selezione di pratiche semplici, adatte alla propria stagione e condizione, da integrare nella vita di tutti i giorni.
         </p>
-        <div class="text-xs text-charcoal-soft/70 uppercase tracking-wider border-t border-water-turquoise/20 pt-3">Dentro ogni percorso naturopatico</div>
+        <div class="text-xs text-charcoal-soft uppercase tracking-wider border-t border-water-turquoise/20 pt-3">Dentro ogni percorso naturopatico</div>
       </div>
 
     </div>
@@ -1356,10 +1358,10 @@
     <div class="pt-8 border-t border-ivory/15 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs opacity-60">
       <div class="max-w-3xl leading-relaxed">© <span id="year"></span> Cristian Bresadola · NosLab S.a.s. di Bresadola Cristian · sede legale Via Nazionale 10, 38027 Terzolas (TN) · P.IVA e C.F. 02839670227 · REA TN-253605 · PEC info@pec.noslab.it<br>Professione non organizzata in ordini o collegi, esercitata ai sensi della Legge 14 gennaio 2013, n. 4</div>
       <div class="flex flex-shrink-0 gap-6">
-        <a href="ildegarda.html" class="hover:opacity-100 opacity-80">Ildegarda</a>
-        <a href="privacy-policy.html" class="hover:opacity-100 opacity-80">Privacy Policy</a>
-        <a href="cookie-policy.html" class="hover:opacity-100 opacity-80">Cookie Policy</a>
-        <a href="https://arkana.cristianbresadola.com" rel="noopener" class="opacity-50 hover:opacity-100" style="opacity: 0.5;">Area riservata</a>
+        <a href="ildegarda.html" class="hover:opacity-100 opacity-85">Ildegarda</a>
+        <a href="privacy-policy.html" class="hover:opacity-100 opacity-85">Privacy Policy</a>
+        <a href="cookie-policy.html" class="hover:opacity-100 opacity-85">Cookie Policy</a>
+        <a href="https://arkana.cristianbresadola.com" rel="noopener" style="opacity: 0.85;">Area riservata</a>
       </div>
     </div>
     <!-- Firma di produzione · NosLab S.a.s. -->
