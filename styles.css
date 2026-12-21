@@ -24,6 +24,8 @@
   /* Per i testi piccoli su fondo chiaro serve 4,5:1: il bruno della firma dei fiori di Bach e un oro della stessa tinta, misurati sui fondi più scuri del sito (azzurro #C9DCE5 e crema #E8E4D9). Le decorazioni (◆, frecce, emoji) restano nei toni chiari. */
   --salt-deep: #8A4A19;
   --gold-deep: #825D22;
+  /* Sale pallido, per i testi piccoli sul petrolio medio (bg-petrol-light, #2C5A5F), dove anche il sale chiaro si ferma a 3,28:1: #EFC098 fa 4,63:1 (21/12/2026). */
+  --salt-pale: #EFC098;
   --charcoal: #2A2A2A;
   --charcoal-soft: #4A4A4A;
   --sage: #8A9B86;
@@ -108,6 +110,7 @@ body {
 .text-salt { color: var(--salt-glow); }
 .text-salt-ink { color: var(--salt-ink); }
 .text-salt-deep { color: var(--salt-deep); }
+.text-salt-pale { color: var(--salt-pale); }
 .text-sage { color: var(--sage); }
 .text-forest { color: var(--forest); }
 

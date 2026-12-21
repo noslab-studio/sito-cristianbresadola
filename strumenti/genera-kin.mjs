@@ -243,7 +243,7 @@ ${navHtml}
       </div>
       <label class="kc-alba justify-center mt-4"><input type="checkbox" name="alba" value="1"><span>Sono nato/a prima delle 7:00 del mattino</span></label>
     </form>
-    <p class="mt-10 text-sm opacity-70">Vuoi tutta la Croce, con i cinque glifi e il loro dialogo? <a href="/croce-maya.html" class="text-salt underline">La lettura completa</a>.</p>
+    <p class="mt-10 text-sm"><span class="opacity-70">Vuoi tutta la Croce, con i cinque glifi e il loro dialogo?</span> <a href="/croce-maya.html" class="text-salt underline">La lettura completa</a>.</p>
   </div>
 </section>
 </main>
