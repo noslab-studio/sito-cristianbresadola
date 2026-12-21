@@ -285,9 +285,12 @@
     --forest: #2D5139;
     --forest-soft: #3F6B4D;
     --salt-glow: #E59856;
-    /* Sale e oro scuri, per i titoli su fondo chiaro: almeno 3:1 anche sopra le filigrane (misurati il 21/12/2026). Il sale chiaro e l'oro #D4A55B restano per i fondi scuri. */
-    --salt-ink: #C46A1E;
+    /* Sale e oro scuri, per i titoli su fondo chiaro: almeno 3:1 anche sopra le filigrane, misurati pixel per pixel il 21/12/2026 (il sale era #C46A1E, ma a 375 px il logo in filigrana lo portava a 2,995:1; #BE671D fa 3,16:1). Il sale chiaro e l'oro #D4A55B restano per i fondi scuri. */
+    --salt-ink: #BE671D;
     --gold-ink: #9A6E28;
+    /* Per i testi piccoli su fondo chiaro serve 4,5:1: il bruno della firma dei fiori di Bach e un oro della stessa tinta, misurati sui fondi più scuri del sito (azzurro #C9DCE5 e crema #E8E4D9). Le decorazioni (◆, frecce, emoji) restano nei toni chiari. */
+    --salt-deep: #8A4A19;
+    --gold-deep: #825D22;
     --charcoal: #2A2A2A;
     --charcoal-soft: #4A4A4A;
     --sage: #8A9B86;
@@ -346,6 +349,7 @@
   .text-charcoal-soft { color: var(--charcoal-soft); }
   .text-salt { color: var(--salt-glow); }
   .text-salt-ink { color: var(--salt-ink); }
+  .text-salt-deep { color: var(--salt-deep); }
   .text-sage { color: var(--sage); }
   .text-forest { color: var(--forest); }
 
@@ -1874,7 +1878,7 @@
         </h2>
       </div>
       <a href="https://g.page/r/CZZHpNsQiEf_EAE/review" target="_blank" rel="noopener" class="btn-secondary">
-        <span class="text-salt">★★★★★</span>
+        <span class="text-salt-ink" aria-hidden="true">★★★★★</span>
         5.0 · 21 recensioni Google
       </a>
     </div>
@@ -1882,7 +1886,7 @@
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       
       <div class="testi-card bg-ivory p-8 border border-petrol/10">
-        <div class="flex gap-1 text-salt text-sm mb-5">★★★★★</div>
+        <div class="flex gap-1 text-salt-ink text-sm mb-5" role="img" aria-label="Cinque stelle su cinque">★★★★★</div>
         <blockquote class="testimonial mb-6">
           Non una semplice interpretazione simbolica, ma un vero viaggio dentro me stessa. Mi sono sentita vista, accolta, accompagnata. Senza giudizio.
         </blockquote>
@@ -1890,7 +1894,7 @@
       </div>
 
       <div class="testi-card bg-ivory p-8 border border-petrol/10">
-        <div class="flex gap-1 text-salt text-sm mb-5">★★★★★</div>
+        <div class="flex gap-1 text-salt-ink text-sm mb-5" role="img" aria-label="Cinque stelle su cinque">★★★★★</div>
         <blockquote class="testimonial mb-6">
           Un lavoro curato nei dettagli. Non solo uno strumento di auto-conoscenza, ma una vera mappa che aiuta a riconoscere le energie, le inclinazioni, i talenti.
         </blockquote>
@@ -1898,7 +1902,7 @@
       </div>
 
       <div class="testi-card bg-ivory p-8 border border-petrol/10">
-        <div class="flex gap-1 text-salt text-sm mb-5">★★★★★</div>
+        <div class="flex gap-1 text-salt-ink text-sm mb-5" role="img" aria-label="Cinque stelle su cinque">★★★★★</div>
         <blockquote class="testimonial mb-6">
           In Cristian grande professionalità e competenza si uniscono a una profonda empatia. Un punto di riferimento attento e premuroso.
         </blockquote>
