@@ -976,7 +976,8 @@
           </div>
           <div>
             <span class="eyebrow block text-petrol mb-1">Recensioni Google</span>
-            <a href="https://g.page/r/CZZHpNsQiEf_EAE" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-gold transition" aria-label="Vedi la scheda Google con 21 recensioni a 5 stelle">⭐ 5.0 · 21 recensioni Google</a>
+            <!-- Il nome del link è la sua scritta (WCAG 2.5.3, 22/12/2026): l'aria-label di prima, «Vedi la scheda Google con 21 recensioni a 5 stelle», non conteneva «5.0 · 21 recensioni Google», e chi comanda a voce dice quello che legge. La stella è un disegno, e il lettore di schermo non la nomina. -->
+            <a href="https://g.page/r/CZZHpNsQiEf_EAE" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-gold transition"><span aria-hidden="true">⭐</span> 5.0 · 21 recensioni Google</a>
           </div>
         </div>
       </div>
@@ -1271,7 +1272,8 @@
   <div class="bussola-widget__bg" aria-hidden="true"></div>
   <div class="bussola-widget__inner">
 
-    <a href="bussola.html" class="bussola-widget__link" aria-label="Apri La Bussola dell'Anima di oggi">
+    <!-- Il nome del link viene dal suo contenuto, che si vede tutto (WCAG 2.5.3, 22/12/2026): l'aria-label di prima, «Apri La Bussola dell'Anima di oggi», scavalcava la scritta della card e non conteneva nemmeno quella del suo invito, «Apri la Bussola di oggi». -->
+    <a href="bussola.html" class="bussola-widget__link">
 
       <div class="bussola-widget__glyph" id="bw-glyph-wrap">
         <span class="bussola-widget__tone" id="bw-tone">
@@ -2357,14 +2359,29 @@
 (function() {
   var banner = document.getElementById('cookieBanner');
   var accepted = localStorage.getItem('cookieNotice_v1');
+  // Finché il banner è aperto, <html> ha la classe banner-aperto e in --banner-h lo spazio che il banner occupa dal fondo dello schermo: styles.css lo riserva allo scorrimento, così l'elemento a fuoco si ferma sopra il banner e non dietro (22/12/2026). Si rimisura quando il banner cambia misura (testo che va a capo, zoom) e quando cambia la finestra (rotazione).
+  var radice = document.documentElement;
+  var osserva = null;
+  function misura() {
+    radice.style.setProperty('--banner-h', Math.max(0, Math.ceil(window.innerHeight - banner.getBoundingClientRect().top)) + 'px');
+  }
   if (!accepted && banner) {
-    setTimeout(function() { banner.style.display = 'block'; }, 800);
+    setTimeout(function() {
+      banner.style.display = 'block';
+      radice.classList.add('banner-aperto');
+      misura();
+      if (window.ResizeObserver) { osserva = new ResizeObserver(misura); osserva.observe(banner); }
+      window.addEventListener('resize', misura);
+    }, 800);
   }
   var btn = document.getElementById('cookieAccept');
   if (btn) {
     btn.addEventListener('click', function() {
       localStorage.setItem('cookieNotice_v1', 'yes');
       banner.style.display = 'none';
+      radice.classList.remove('banner-aperto');
+      if (osserva) osserva.disconnect();
+      window.removeEventListener('resize', misura);
     });
   }
 })();
