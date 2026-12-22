@@ -259,9 +259,7 @@
 }
 </script>
 
-<!-- Le due facce che si vedono sopra la piega partono subito, insieme al CSS, invece di aspettare che il CSS sia letto (13/12/2026). MISURATO con la traccia di Lighthouse: il titolo h1 diventa LCP solo quando Fraunces arriva e lo ridisegna, quindi ogni millisecondo dei caratteri finiva nell'LCP. Solo queste due: dritto, latin. -->
-<link rel="preload" href="/fonts/fraunces-v40-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/dm-sans-v17-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Qui i due caratteri dritti avevano il preload, dal 13/12/2026: senza, quando arrivava Fraunces il titolo si ridisegnava e si spostava. Dal 22/12/2026 non serve più: il carattere di riserva in styles.css ha le stesse misure e il titolo resta fermo. MISURATO con Lighthouse da telefono, tre giri alternati: senza preload l'LCP passa da 2,7 a 2,1 s e il voto da 96 a 99. -->
 <link rel="stylesheet" href="tailwind.css">
 <link rel="stylesheet" href="styles.css">
 
@@ -288,8 +286,6 @@
     --sage: #8A9B86;
     /* Salvia scuro, per i testi piccoli su fondo chiaro: #8A9B86 si fermava fra 2,34 e 2,95:1, #5A6957 (stessa tinta) fa 4,64:1 sul frost (21/12/2026). Sullo scuro il salvia resta #8A9B86. */
     --sage-deep: #5A6957;
-    --display:'Fraunces','Iowan Old Style',Georgia,serif;
-    --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   }
 
   * { box-sizing: border-box; }
