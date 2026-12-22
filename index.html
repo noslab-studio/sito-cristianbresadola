@@ -584,18 +584,6 @@
   /* Il logo in filigrana dietro l'hero e dietro l'invito finale (13/12/2026). Era logo.jpg, 1200x1216 e 124 KB, e sul telefono era l'elemento LCP della pagina: il piu' grande disegnato sopra la piega, anche se si vede al 4%. Ora e' una copia quadrata in grigio di 300 px, 8,5 KB: a quell'opacita' la differenza non si vede. max-width:none perche' sul telefono il riquadro assoluto (right:-10rem) lascia 572 px, e il max-width:100% del Tailwind precompilato schiacciava il cerchio di 600 px in un'ellisse 572x600, che Lighthouse segnava in image-aspect-ratio. Esce dalla sezione, che ha overflow-hidden. */
   .logo-decoro { max-width: none; }
 
-  /* Quote styling */
-  blockquote.testimonial {
-    border-left: 2px solid var(--petrol);
-    padding-left: 1.5rem;
-    font-family:var(--display);
-    font-weight: 300;
-    font-style: italic;
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: var(--charcoal-soft);
-  }
-
   /* Mobile menu */
   .mobile-menu { display: none; }
   .mobile-menu.open { display: block; }
@@ -620,14 +608,6 @@
     inset: 0;
     border: 1px solid rgba(238, 243, 246, 0.3);
     pointer-events: none;
-  }
-
-  /* Hover reveal per testimonianze */
-  .testi-card {
-    transition: all 0.4s ease;
-  }
-  .testi-card:hover {
-    transform: translateY(-2px);
   }
 
   /* Footer social icons */
@@ -1868,55 +1848,49 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════
-     TESTIMONIANZE
+     TESTIMONIANZE · le voci le scrive la build
+     Disegno del 22/12/2026: un quaderno, una voce sotto l'altra con la firma, e accanto la riga su come le verifico (Codice del Consumo, art. 22 c. 4-bis) con i due inviti. Niente stelle per voce: il voto lo danno solo le recensioni di Google, che restano col loro link.
 ═══════════════════════════════════════════════ -->
-<section class="py-24 lg:py-32 bg-ivory-warm">
+<section class="py-24 lg:py-32 bg-ivory-warm" aria-labelledby="testimonianze-titolo">
   <div class="max-w-7xl mx-auto px-6 lg:px-12">
-    
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16">
-      <div>
-        <div class="flex items-center gap-4 mb-6">
+    <div class="testi-quaderno">
+
+      <div class="testi-titolo">
+        <div class="mb-6">
           <span class="eyebrow text-petrol">Testimonianze</span>
         </div>
-        <h2 class="display-title text-4xl md:text-5xl text-petrol max-w-2xl">
+        <h2 id="testimonianze-titolo" class="display-title text-4xl md:text-5xl text-petrol">
           Cosa dicono le persone<br>
-          <span class="display-italic">che hanno lavorato con me.</span>
+          <span class="display-italic">che hanno lavorato con me</span>
         </h2>
       </div>
-      <a href="https://g.page/r/CZZHpNsQiEf_EAE/review" target="_blank" rel="noopener" class="btn-secondary">
-        <span class="text-salt-ink" aria-hidden="true">★★★★★</span>
-        5.0 · 21 recensioni Google
-      </a>
-    </div>
 
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      
-      <div class="testi-card bg-ivory p-8 border border-petrol/10">
-        <div class="flex gap-1 text-salt-ink text-sm mb-5" role="img" aria-label="Cinque stelle su cinque">★★★★★</div>
-        <blockquote class="testimonial mb-6">
-          Non una semplice interpretazione simbolica, ma un vero viaggio dentro me stessa. Mi sono sentita vista, accolta, accompagnata. Senza giudizio.
-        </blockquote>
-        <div class="text-xs text-charcoal-soft uppercase tracking-wider">G.M. · Consulto Croce Maya</div>
-      </div>
+      <ul class="testi-elenco">
+        <!-- testimonianze:inizio · da qui alla fine le riscrive strumenti/genera-testimonianze.mjs a ogni build, dalle testimonianze pubblicate: non correggerle a mano -->
+        <li><figure>
+          <blockquote class="testi-voce"><p>«Non una semplice interpretazione simbolica, ma un vero viaggio dentro me stessa. Mi sono sentita vista, accolta, accompagnata. Senza giudizio.»</p></blockquote>
+          <figcaption class="testi-firma">G.M. · <a href="croce-maya.html">Consulto Croce Maya</a></figcaption>
+        </figure></li>
+        <li><figure>
+          <blockquote class="testi-voce"><p>«Un lavoro curato nei dettagli. Non solo uno strumento di auto-conoscenza, ma una vera mappa che aiuta a riconoscere le energie, le inclinazioni, i talenti.»</p></blockquote>
+          <figcaption class="testi-firma">F.C. · <a href="croce-maya.html">Consulto Croce Maya</a></figcaption>
+        </figure></li>
+        <li><figure>
+          <blockquote class="testi-voce"><p>«In Cristian grande professionalità e competenza si uniscono a una profonda empatia. Un punto di riferimento attento e premuroso.»</p></blockquote>
+          <figcaption class="testi-firma">S.T. · <a href="formazione.html">Corso di formazione</a></figcaption>
+        </figure></li>
+        <!-- testimonianze:fine -->
+      </ul>
 
-      <div class="testi-card bg-ivory p-8 border border-petrol/10">
-        <div class="flex gap-1 text-salt-ink text-sm mb-5" role="img" aria-label="Cinque stelle su cinque">★★★★★</div>
-        <blockquote class="testimonial mb-6">
-          Un lavoro curato nei dettagli. Non solo uno strumento di auto-conoscenza, ma una vera mappa che aiuta a riconoscere le energie, le inclinazioni, i talenti.
-        </blockquote>
-        <div class="text-xs text-charcoal-soft uppercase tracking-wider">F.C. · Consulto Croce Maya</div>
-      </div>
-
-      <div class="testi-card bg-ivory p-8 border border-petrol/10">
-        <div class="flex gap-1 text-salt-ink text-sm mb-5" role="img" aria-label="Cinque stelle su cinque">★★★★★</div>
-        <blockquote class="testimonial mb-6">
-          In Cristian grande professionalità e competenza si uniscono a una profonda empatia. Un punto di riferimento attento e premuroso.
-        </blockquote>
-        <div class="text-xs text-charcoal-soft uppercase tracking-wider">S.T. · Allieva in formazione</div>
+      <div class="testi-nota">
+        <p class="testi-verifica">Pubblico solo testimonianze di persone che sono state da me: le riconosco dal link personale che mando dopo una seduta o un corso, oppure dall'email, che confronto con le mie schede. Non ne cambio il testo. Le pubblico tutte, tranne quelle che parlano di guarire da una malattia: la naturopatia non è una professione sanitaria e non tratta malattie.</p>
+        <div class="testi-azioni">
+          <a class="btn-secondary" href="testimonianza.html">Lascia una testimonianza</a>
+          <a class="testi-google" href="https://g.page/r/CZZHpNsQiEf_EAE/review" target="_blank" rel="noopener"><span class="text-salt-ink" aria-hidden="true">★★★★★</span>5,0 · 21 recensioni su Google</a>
+        </div>
       </div>
 
     </div>
-
   </div>
 </section>
 

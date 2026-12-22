@@ -35,10 +35,15 @@
 #   sotto un anno, X-Frame-Options diverso da DENY, nosniff o Referrer-Policy tolti, una funzione negata in
 #   Permissions-Policy che si riapre. Le cinque intestazioni sorvegliate stanno una volta sola nel blocco
 #   for = "/*", ognuna su una riga. La controprova: node scripts/controlli.mjs.
+# Aggiornamento 22/12/2026: prima della CSP la build scrive nella home le testimonianze pubblicate
+#   (strumenti/genera-testimonianze.mjs), e nei due moduli l'elenco dei servizi. Viene prima perché la CSP
+#   si calcola sull'HTML finito. Una build parte anche quando una testimonianza entra o esce dal sito: la
+#   chiama il database con un build hook. In produzione, se Supabase non risponde, la build si ferma e resta
+#   online il deploy di prima; se il database non ha ancora la migrazione, la home tiene le testimonianze del repo.
 
 [build]
   publish = "."
-  command = "node scripts/csp.mjs"
+  command = "node strumenti/genera-testimonianze.mjs && node scripts/csp.mjs"
 
 # Pretty URLs: serve /contatti.html anche su /contatti
 [build.processing]
@@ -248,6 +253,30 @@
 
 [[headers]]
   for = "/pagamento-annullato"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Le due pagine delle testimonianze (22/12/2026). testimonianza.html è il modulo e il link personale, e
+# approva-testimonianza.html la moderazione, che apre solo Cristian: nessuna delle due serve a chi cerca,
+# e i loro indirizzi portano un codice. noindex anche nell'intestazione, nelle due forme dei pretty URL,
+# oltre al meta nella pagina. Fuori dalla sitemap.
+[[headers]]
+  for = "/testimonianza.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/testimonianza"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/approva-testimonianza.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/approva-testimonianza"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
