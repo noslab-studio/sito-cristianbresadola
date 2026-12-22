@@ -247,7 +247,9 @@ async function rpc(nome, argomenti) {
       signal: taglio.signal,
     });
   } catch (e) {
-    throw new Error('Non riesco a raggiungere il server: controlla la connessione e riprova.');
+    const rete = new Error('Non riesco a raggiungere il server: controlla la connessione e riprova.');
+    rete.rete = true;
+    throw rete;
   } finally {
     clearTimeout(timer);
   }
@@ -434,8 +436,8 @@ async function leggiInvito() {
   try {
     d = await rpc('invito_testimonianza', { p_token: token });
   } catch (e) {
-    // Il collegamento che non risponde non è un link sbagliato: si dice com'è, e si lascia riprovare.
-    avviso(['Non riesco a raggiungere il server: controlla la connessione e riprova.']);
+    // Il collegamento che non risponde non è un link sbagliato: si dice com'è, e si lascia riprovare. Se la rete c'è e sbaglia il server (il 504 a freddo del gateway), la colpa non è della connessione di chi legge.
+    avviso([e.rete ? e.message : 'Il server in questo momento non risponde come dovrebbe. Riprova fra un minuto, oppure scrivimi a info@cristianbresadola.com.']);
     $('attacco').hidden = true;
     $('modulo').hidden = true;
     const ancora = document.createElement('button');
