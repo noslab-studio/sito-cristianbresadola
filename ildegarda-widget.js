@@ -105,13 +105,14 @@
     '}',
 
     /* bolla */
+    // --ildegarda-alza lo mette styles.css mentre il banner dei cookie e' aperto e le sta sotto (sul telefono): la bolla sale sopra il banner invece di coprirne il pulsante (22/12/2026). Le proprieta' personalizzate passano l'ombra anche con all: initial sull'host.
     '.bolla {',
-    '  position: fixed; right: 24px; bottom: 24px;',
+    '  position: fixed; right: 24px; bottom: calc(24px + var(--ildegarda-alza, 0px));',
     '  width: 60px; height: 60px; border-radius: 50%;',
     '  border: 1px solid rgba(255,255,255,.35); padding: 0; margin: 0;',
     '  background: var(--petrol); cursor: pointer; overflow: visible;',
     '  box-shadow: 0 6px 24px rgba(27,58,62,.32);',
-    '  transition: transform .22s ease, box-shadow .22s ease;',
+    '  transition: transform .22s ease, box-shadow .22s ease, bottom .22s ease;',
     '}',
     '.bolla:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(27,58,62,.42); }',
     '.bolla:focus-visible { outline: 2px solid var(--salt-glow); outline-offset: 3px; }',
@@ -130,6 +131,8 @@
     '  pointer-events: none;',
     '}',
     '.pallino[hidden] { display: none; }',
+    // La cifra sta nel CSS e non nel testo del pulsante (22/12/2026): da testo, il nome «Apri la chat con Ildegarda» non conteneva la scritta che si vede nella bolla, e axe lo segnalava (WCAG 2.5.3). Il pallino e' un richiamo e non un nome: per il lettore di schermo era gia' aria-hidden.
+    '.pallino::before { content: "1"; }',
 
     /* pannello */
     '.pannello {',
@@ -309,7 +312,7 @@
     // basso, il pannello sbordava dall'alto e sembrava gigante. Fissando sia
     // top sia bottom e' il browser a calcolare l'altezza, e segue l'area reale.
     '@media (max-width: 600px) {',
-    '  .bolla { right: 16px; bottom: 16px; width: 54px; height: 54px; }',
+    '  .bolla { right: 16px; bottom: calc(16px + var(--ildegarda-alza, 0px)); width: 54px; height: 54px; }',
     // Ripiego se visualViewport non c'e': pannello ancorato in basso che
     // occupa poco meno di tre quarti dello schermo, non tutto. Le misure
     // esatte le mette comunque il JS.
@@ -345,7 +348,7 @@
     wrap.innerHTML = [
       '<button class="bolla" type="button" aria-label="Apri la chat con Ildegarda">',
       '  <img alt="" src="' + AVATAR + '" width="60" height="60">',
-      '  <span class="pallino" aria-hidden="true">1</span>',
+      '  <span class="pallino" aria-hidden="true"></span>',
       '</button>',
       '<section class="pannello" role="dialog" aria-modal="false" aria-label="Chat con Ildegarda" hidden>',
       '  <header class="testata">',

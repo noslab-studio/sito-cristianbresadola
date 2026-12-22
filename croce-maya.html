@@ -933,14 +933,29 @@
 (function() {
   var banner = document.getElementById('cookieBanner');
   var accepted = localStorage.getItem('cookieNotice_v1');
+  // Finché il banner è aperto, <html> ha la classe banner-aperto e in --banner-h lo spazio che il banner occupa dal fondo dello schermo: styles.css lo riserva allo scorrimento, così l'elemento a fuoco si ferma sopra il banner e non dietro (22/12/2026). Si rimisura quando il banner cambia misura (testo che va a capo, zoom) e quando cambia la finestra (rotazione).
+  var radice = document.documentElement;
+  var osserva = null;
+  function misura() {
+    radice.style.setProperty('--banner-h', Math.max(0, Math.ceil(window.innerHeight - banner.getBoundingClientRect().top)) + 'px');
+  }
   if (!accepted && banner) {
-    setTimeout(function() { banner.style.display = 'block'; }, 800);
+    setTimeout(function() {
+      banner.style.display = 'block';
+      radice.classList.add('banner-aperto');
+      misura();
+      if (window.ResizeObserver) { osserva = new ResizeObserver(misura); osserva.observe(banner); }
+      window.addEventListener('resize', misura);
+    }, 800);
   }
   var btn = document.getElementById('cookieAccept');
   if (btn) {
     btn.addEventListener('click', function() {
       localStorage.setItem('cookieNotice_v1', 'yes');
       banner.style.display = 'none';
+      radice.classList.remove('banner-aperto');
+      if (osserva) osserva.disconnect();
+      window.removeEventListener('resize', misura);
     });
   }
 })();
