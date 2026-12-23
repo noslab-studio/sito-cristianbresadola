@@ -84,6 +84,12 @@ body {
   overflow-x: hidden;
 }
 
+/* La filigrana del logo dietro le copertine e gli inviti finali. E' decorazione, quindi sta nello sfondo e non in un <img>: era logo.jpg (1200x1216, 121 KB) in sei punti e la copia grigia da 300 px e 8 KB in due, nella home dal 13/12/2026. Dal 23/12/2026 e' la copia ovunque: al 4-5% di opacita' la differenza non si vede. NON METTERCI UNA COPIA PIU' GRANDE: a 300 px resta piu' piccola del titolo e non diventa l'elemento LCP della pagina. */
+.filigrana { background: url(/images/logo-decoro-300.webp) center / 100% 100% no-repeat; }
+/* <picture> serve solo a scegliere il file: per l'impaginazione conta l'<img> che contiene. <source> va nascosto a mano, perché il browser non lo fa: dentro una griglia diventava una casella vuota. */
+picture { display: contents; }
+picture > source { display: none; }
+
 /* Typography */
 .font-display { font-family: var(--display); font-optical-sizing: auto; }
 .display-title {
