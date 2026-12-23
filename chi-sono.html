@@ -160,6 +160,8 @@
 </script>
 
 
+<!-- La filigrana dietro il titolo: il perché è accanto a .filigrana in styles.css. -->
+<link rel="preload" as="image" href="/images/logo-decoro-300.webp">
 <link rel="stylesheet" href="tailwind.css">
 <link rel="stylesheet" href="styles.css">
 
@@ -685,7 +687,7 @@
 <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
   
   <div class="absolute -top-20 -left-40 opacity-[0.04] pointer-events-none slow-float">
-    <img src="./images/logo.jpg" width="1200" height="1216" alt="" class="w-[500px] h-[500px] rounded-full">
+    <div class="filigrana w-[500px] h-[500px] rounded-full"></div>
   </div>
 
   <div class="max-w-7xl mx-auto px-6 lg:px-12 relative">
@@ -724,7 +726,10 @@
       <div class="lg:col-span-6 reveal reveal-2">
         <div class="relative">
           <div class="image-frame aspect-[4/5] rounded-sm overflow-hidden bg-petrol/5">
-            <img src="./images/hero-cristian.jpg" width="799" height="1270" alt="Cristian Bresadola" class="w-full h-full object-cover">
+            <picture>
+              <source type="image/avif" srcset="./images/hero-cristian-4x5-640.avif 640w, ./images/hero-cristian-4x5-799.avif 799w" sizes="(min-width: 1280px) 568px, (min-width: 1024px) 43vw, calc(100vw - 48px)">
+              <img src="./images/hero-cristian-4x5-640.webp" srcset="./images/hero-cristian-4x5-640.webp 640w, ./images/hero-cristian-4x5-799.webp 799w" sizes="(min-width: 1280px) 568px, (min-width: 1024px) 43vw, calc(100vw - 48px)" width="799" height="999" alt="Cristian Bresadola" class="w-full h-full object-cover">
+            </picture>
           </div>
         </div>
       </div>
@@ -1033,7 +1038,7 @@
 <section class="py-24 lg:py-32 bg-petrol text-ivory on-dark relative overflow-hidden">
   
   <div class="absolute -right-40 top-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none">
-    <img src="./images/logo.jpg" width="1200" height="1216" alt="" class="w-[500px] h-[500px] rounded-full" loading="lazy">
+    <div class="filigrana w-[500px] h-[500px] rounded-full"></div>
   </div>
 
   <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center relative">

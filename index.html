@@ -567,8 +567,6 @@
   }
   .slow-float { animation: slowFloat 6s ease-in-out infinite; }
 
-  /* Il logo in filigrana dietro l'hero e dietro l'invito finale (13/12/2026). Era logo.jpg, 1200x1216 e 124 KB, e sul telefono era l'elemento LCP della pagina: il piu' grande disegnato sopra la piega, anche se si vede al 4%. Ora e' una copia quadrata in grigio di 300 px, 8,5 KB: a quell'opacita' la differenza non si vede. max-width:none perche' sul telefono il riquadro assoluto (right:-10rem) lascia 572 px, e il max-width:100% del Tailwind precompilato schiacciava il cerchio di 600 px in un'ellisse 572x600, che Lighthouse segnava in image-aspect-ratio. Esce dalla sezione, che ha overflow-hidden. */
-  .logo-decoro { max-width: none; }
 
   /* Quote styling */
   blockquote.testimonial {
@@ -919,7 +917,7 @@
   
   <!-- Decorative logo mark background -->
   <div class="absolute -top-20 -right-40 opacity-[0.04] pointer-events-none slow-float">
-    <img src="./images/logo-decoro-300.webp" alt="" width="300" height="300" decoding="async" class="logo-decoro w-[600px] h-[600px] rounded-full">
+    <div class="filigrana w-[600px] h-[600px] rounded-full"></div>
   </div>
 
   <div class="max-w-7xl mx-auto px-6 lg:px-12 relative">
@@ -1555,12 +1553,15 @@
   
   <!-- Foto acqua di sfondo -->
   <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 640px)" srcset="./images/goccia-in-acqua-telefono-680.webp" width="680" height="840">
     <img src="./images/goccia-in-acqua.webp"
          alt=""
          width="1400" height="840"
          class="w-full h-full object-cover"
          style="opacity: 0.3;"
          loading="lazy" decoding="async">
+    </picture>
   </div>
   
   <!-- Overlay gradient per leggibilità -->
@@ -1664,7 +1665,9 @@
            style="border: 1px solid rgba(212,165,91,0.3); box-shadow: 0 8px 24px rgba(27,58,62,0.08); border-radius: 12px; overflow: hidden;">
           
           <div style="aspect-ratio: 16/10; background: #1B3A3E; position: relative; overflow: hidden;">
-            <img src="./images/riflessologia-plantare-mappa.jpg"
+            <img src="./images/riflessologia-plantare-mappa-760.webp"
+                 srcset="./images/riflessologia-plantare-mappa-480.webp 480w, ./images/riflessologia-plantare-mappa-760.webp 760w, ./images/riflessologia-plantare-mappa-1100.webp 1100w"
+                 sizes="(min-width: 1280px) 463px, (min-width: 1024px) 35vw, calc(100vw - 50px)"
                  alt="Mappa della visione plantare dei punti riflessi"
                  width="1100" height="1173"
                  style="width:100%; height:100%; object-fit:cover; object-position:center;"
@@ -1796,11 +1799,15 @@
         <div class="relative max-w-xs mx-auto lg:max-w-none">
           <!-- Copertina con leggera ombra dorata -->
           <div class="relative" style="filter: drop-shadow(0 20px 40px rgba(229, 152, 86, 0.15)) drop-shadow(0 0 60px rgba(74, 95, 184, 0.3));">
-            <img src="./images/croce_maya_esempio.jpg"
+            <picture>
+              <source type="image/avif" srcset="./images/croce_maya_esempio-320.avif 320w, ./images/croce_maya_esempio-640.avif 640w, ./images/croce_maya_esempio-960.avif 960w, ./images/croce_maya_esempio-1240.avif 1240w" sizes="(min-width: 1280px) 260px, (min-width: 1024px) 196px, 320px">
+              <img src="./images/croce_maya_esempio-640.webp"
+                 srcset="./images/croce_maya_esempio-320.webp 320w, ./images/croce_maya_esempio-640.webp 640w, ./images/croce_maya_esempio-960.webp 960w, ./images/croce_maya_esempio-1240.webp 1240w" sizes="(min-width: 1280px) 260px, (min-width: 1024px) 196px, 320px"
                  alt="Esempio di copertina di una lettura della Croce Maya"
-                 width="1240" height="1768"
+                 width="1240" height="1768" style="aspect-ratio: 1240 / 1768"
                  class="w-full h-auto"
                  loading="lazy" decoding="async">
+            </picture>
           </div>
           <!-- Caption sotto -->
           <p class="text-center text-[11px] uppercase tracking-[0.2em] opacity-50 mt-4">
@@ -2086,11 +2093,11 @@
     <div class="grid md:grid-cols-2 gap-5 mb-16">
       
       <div class="cromo-image aspect-[4/5] overflow-hidden">
-        <img src="./images/studio-accoglienza.jpg" alt="Studio di Trento, accoglienza" width="1400" height="1050" loading="lazy" decoding="async" class="w-full h-full object-cover">
+        <img src="./images/studio-accoglienza-4x5-640.webp" srcset="./images/studio-accoglienza-4x5-640.webp 640w, ./images/studio-accoglienza-4x5-840.webp 840w" sizes="(min-width: 1280px) 582px, (min-width: 768px) 45vw, calc(100vw - 48px)" alt="Studio di Trento, accoglienza" width="840" height="1050" loading="lazy" decoding="async" class="w-full h-full object-cover">
       </div>
 
       <div class="cromo-image aspect-[4/5] overflow-hidden">
-        <img src="./images/studio-lettino.jpg" alt="Studio di Trento, sala trattamenti con cromoterapia" width="1400" height="1050" loading="lazy" decoding="async" class="w-full h-full object-cover">
+        <img src="./images/studio-lettino-4x5-640.webp" srcset="./images/studio-lettino-4x5-640.webp 640w, ./images/studio-lettino-4x5-840.webp 840w" sizes="(min-width: 1280px) 582px, (min-width: 768px) 45vw, calc(100vw - 48px)" alt="Studio di Trento, sala trattamenti con cromoterapia" width="840" height="1050" loading="lazy" decoding="async" class="w-full h-full object-cover">
       </div>
 
     </div>
@@ -2173,7 +2180,7 @@
 <section class="py-24 lg:py-32 bg-petrol text-ivory on-dark relative overflow-hidden">
   
   <div class="absolute -right-40 top-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none">
-    <img src="./images/logo-decoro-300.webp" alt="" width="300" height="300" loading="lazy" decoding="async" class="logo-decoro w-[500px] h-[500px] rounded-full">
+    <div class="filigrana w-[500px] h-[500px] rounded-full"></div>
   </div>
 
   <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center relative">
