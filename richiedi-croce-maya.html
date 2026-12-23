@@ -313,7 +313,8 @@ textarea.form-input { resize: vertical; min-height: 6rem; font-family: inherit; 
             <div>
               <label class="form-label" for="f-telefono">Telefono / WhatsApp</label>
               <input type="tel" id="f-telefono" name="telefono" maxlength="40" class="form-input" placeholder="+39 ...">
-              <span class="form-help">Facoltativo, per accordarci sul contributo</span>
+              <!-- Diceva «per accordarci sul contributo»: dal 5/10/2026 il prezzo è scritto (80 €) e non c'è più niente da accordare. Stessa frase del campo gemello nella pagina della miscela. -->
+              <span class="form-help">Facoltativo, per scriverti su WhatsApp</span>
             </div>
           </div>
 
@@ -500,12 +501,12 @@ textarea.form-input { resize: vertical; min-height: 6rem; font-family: inherit; 
           <!-- IL COSTO PRIMA DI INVIARE (5/10/2026). Cristian: «prima di inviare
                il modulo serve visualizzare il costo». Il prezzo e' quello del
                listino di arkana-pagamento (public.listino, codice croce_maya): se
-               cambia la', va cambiato anche qui, nei tre punti di questa pagina. -->
+               cambia la', va cambiato anche qui, nei tre punti di questa pagina.
+               L'ultima frase è per chi ha appena scritto un codice nel campo qui sopra: lo sconto non si toglie qui, si toglie dal link, e il conto lo fa il server quando Cristian lo crea. -->
           <div class="info-box" style="margin-top: 1.25rem;">
             <div class="info-title">Il costo</div>
             <p class="info-text">
-              <strong>80 €</strong>. Non paghi adesso: dopo aver letto la richiesta ti mando
-              io un link per pagare con la carta.
+              <strong>80 €</strong>. Non paghi adesso: dopo aver letto la richiesta ti mando io un link per pagare con la carta. Se hai un codice sconto valido, lo applico lì.
             </p>
           </div>
 
@@ -533,7 +534,8 @@ textarea.form-input { resize: vertical; min-height: 6rem; font-family: inherit; 
             <span class="display-italic">Grazie</span>, ho ricevuto la tua richiesta
           </h2>
           <p style="font-size: 1.05rem; color: var(--charcoal-soft, #4A4A4A); line-height: 1.7; max-width: 36rem; margin: 0 auto 2rem;">
-            Entro 3 giorni ti scrivo via email con il link per pagare gli 80 €.
+            <!-- La coda dopo la virgola compare solo se la richiesta è partita con un codice (la accende l'invio): senza, «gli 80 €» farebbe credere a chi ha un codice buono che lo sconto si è perso per strada. -->
+            Entro 3 giorni ti scrivo via email con il link per pagare gli 80 €<span id="successo-codice" hidden>, meno lo sconto del tuo codice</span>.
             Dopo il pagamento inizio la preparazione e ti consegno il PDF entro 2-3 settimane.
           </p>
           <p style="font-family:var(--display); font-style: italic; font-size: 0.95rem; color: var(--salt-deep, #8A4A19);">
@@ -809,6 +811,7 @@ textarea.form-input { resize: vertical; min-height: 6rem; font-family: inherit; 
   //
   // A schermo non compare nessuna cifra, per decisione di Cristian: qui si dice
   // soltanto se il codice vale. Lo sconto nasce dopo, quando lo riscatta lui.
+  // Dal 5/10/2026 il riscatto avviene quando Cristian crea in Arkana il link di pagamento, 80 € meno lo sconto, e il conto lo fa il server. Le frasi qui sotto parlavano di un «contributo» da concordare: non c'è più niente da concordare, e dicono dove finisce il codice, cioè nel link.
   //
   // E la terza regola, che vale quanto le altre due: MAI un campo morto. Se la
   // verifica non si può fare (funzione irraggiungibile, rete caduta), il codice non
@@ -823,7 +826,7 @@ textarea.form-input { resize: vertical; min-height: 6rem; font-family: inherit; 
   // compila deve sapere che la richiesta non è bloccata, e deve saperlo con le
   // stesse parole ogni volta.
   const INVITO_A_PROSEGUIRE =
-    'Puoi inviare la richiesta lo stesso: partirà senza codice, e ne parliamo quando ti scrivo per il contributo.';
+    'Puoi inviare la richiesta lo stesso: partirà senza codice, e ne parliamo quando ti scrivo per il pagamento.';
 
   const MESSAGGIO_INCERTO =
     'Non riesco a controllare il codice in questo momento, ed è un problema mio, non del codice che hai scritto. ' +
@@ -945,7 +948,8 @@ textarea.form-input { resize: vertical; min-height: 6rem; font-family: inherit; 
       if (codice === '' || ambito === '') return esitoIncerto();
       return {
         stato: 'ok',
-        mostrato: 'Il codice risulta valido adesso. Non resta bloccato da parte: lo applico quando concordiamo il contributo, e se nel frattempo cambiasse qualcosa te lo dico io.',
+        // Nessuna cifra nemmeno qui, per la decisione scritta sopra: il prezzo pieno sta nel riquadro «Il costo», lo sconto lo calcola il server.
+        mostrato: 'Il codice risulta valido adesso. Lo applico al link per pagare che ti mando: lì trovi il prezzo già scontato. Non resta bloccato da parte: se nel frattempo cambiasse qualcosa, te lo dico io.',
         codice: codice,
         ambito: ambito
       };
@@ -1085,8 +1089,7 @@ textarea.form-input { resize: vertical; min-height: 6rem; font-family: inherit; 
         // della verifica, che sarebbero due campi che questa pagina non può
         // garantire; un nome che promette più di quanto mantiene è il difetto
         // stesso da cui nasce questo blocco. Il codice è nella forma del listino
-        // perché è quella che Cristian avrà davanti in Cassa, e lì lo verifica
-        // per davvero.
+        // perché è quella che Cristian avrà davanti in Arkana: la scheda della richiesta lo mette già nel campo del codice del link di pagamento, ma vale solo se lui preme il bottone, ed è lì che il server lo verifica per davvero. Il nome da_verificare_in_cassa resta com'è: le richieste già arrivate lo portano così.
         couponDichiarato = {
           codice_dichiarato: esitoDelCoupon.codice,
           ambito: esitoDelCoupon.ambito,
@@ -1152,6 +1155,7 @@ textarea.form-input { resize: vertical; min-height: 6rem; font-family: inherit; 
       });
       if (error) throw error;
       const richiestaId = data && data.id ? data.id : null;
+      document.getElementById('successo-codice').hidden = !couponDichiarato;
       showStep('success');
       if (window.dataLayer) {
         window.dataLayer.push({ event: 'croce_maya_richiesta', richiesta_id: richiestaId });
