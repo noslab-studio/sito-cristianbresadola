@@ -677,5 +677,5 @@ details.faq-item div.faq-answer {
   filter: sepia(0.18) contrast(1.04) brightness(1.02);
 }
 
-/* L'ancora della privacy a cui rimandano le due pagine delle testimonianze (22/12/2026): la barra in cima è fissa, e senza margine il titolo del punto 2.7 finirebbe sotto di lei. */
-#testimonianze { scroll-margin-top: 7rem; }
+/* L'ancora della privacy a cui rimandano le due pagine delle testimonianze (22/12/2026): il titolo del punto 2.7 si ferma 7rem sotto il bordo, cioè 2rem sotto la barra. Il scroll-padding-top della barra (in cima a questo file) si somma, quindi qui va tolto; lo 0px vale per una pagina senza barra, dove --testata-h non c'è. */
+#testimonianze { scroll-margin-top: calc(7rem - var(--testata-h, 0px)); }
