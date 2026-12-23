@@ -2,12 +2,34 @@
    cristianbresadola.com · stylesheet condiviso
 ═══════════════════════════════════════════════ */
 
+/* I CARATTERI DAL SITO, NON DA GOOGLE FONTS. Dal 13/12/2026 nella home, dal 22/12/2026 in tutte le pagine. MISURATO con Lighthouse da telefono: il foglio di fonts.googleapis.com bloccava il primo disegno, e prima di disegnare il browser doveva aprire due connessioni nuove (googleapis per il CSS, gstatic per i file). Sono le stesse facce che Google serviva a Chrome, stessi file e stessi unicode-range, con la cache di un anno in /fonts/* (netlify.toml) e la versione nel nome del file. Nessuna pagina ha il preload dei caratteri, e non va rimesso senza misurare. MISURATO il 22/12/2026, Lighthouse da telefono: con il preload l'LCP stimato peggiorava fino a 0,6 s, perché Lighthouse mette nel conto dell'LCP ogni richiesta finita prima, e i due file pesano 127 KB; che il testo non si sposti all'arrivo dei caratteri lo assicurano le regole di riserva qui sotto. I corsivi si scaricano solo se un testo li usa. Cinque pagine non leggono questo foglio (bussola, conferma-iscrizione, disiscritto, disiscrivi, iscritto) e hanno una copia delle stesse righe in linea: se cambia un file, si cambia anche lì. */
+@font-face{font-family:'DM Sans';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/dm-sans-v17-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'DM Sans';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/dm-sans-v17-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/dm-sans-v17-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/dm-sans-v17-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-v40-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-v40-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-v40-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-v40-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+/* I CARATTERI DI RISERVA (22/12/2026). Finché i woff2 non arrivano il testo si legge con un carattere già presente sul dispositivo; se è più largo o più stretto le righe vanno a capo altrove e all'arrivo del carattere vero la pagina si sposta. Queste regole danno al carattere di sistema la larghezza e l'altezza di riga di Fraunces e DM Sans: size-adjust è il rapporto di larghezza MISURATO sui testi veri di 30 pagine, a 390 e 1440 px, con le loro dimensioni e i loro pesi, e l'altezza è quella del carattere vero divisa per size-adjust. Fraunces ha tre famiglie perché i sostituti sono larghi in modo diverso: Iowan Old Style e Georgia (Apple e Windows), Noto Serif (Android), Liberation Serif e Times (Linux, dove gira anche PageSpeed); una famiglia che non trova il suo carattere viene saltata. L'intervallo di caratteri è solo lettere e punteggiatura, perché le frecce → non sono in DM Sans e devono restare quelle del sistema. I pesi si fermano a 500 apposta, così un grassetto chiesto prima dell'arrivo resta grassetto. Se si cambia uno dei due caratteri, i numeri vanno rimisurati. Le cinque pagine con la copia in linea hanno anche queste regole. */
+@font-face{font-family:'DM Sans di riserva';font-style:normal;font-weight:300 500;src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Roboto'),local('Roboto-Regular');size-adjust:102.4%;ascent-override:96.9%;descent-override:30.3%;line-gap-override:0%;unicode-range:U+0-FF,U+2010-2026}
+@font-face{font-family:'Fraunces di riserva';font-style:normal;font-weight:300;src:local('Iowan Old Style Roman'),local('IowanOldStyle-Roman'),local('Georgia');size-adjust:100.2%;ascent-override:97.6%;descent-override:25.4%;line-gap-override:0%;unicode-range:U+0-FF,U+2010-2026}
+@font-face{font-family:'Fraunces di riserva';font-style:normal;font-weight:400 500;src:local('Iowan Old Style Roman'),local('IowanOldStyle-Roman'),local('Georgia');size-adjust:103.9%;ascent-override:94.1%;descent-override:24.5%;line-gap-override:0%;unicode-range:U+0-FF,U+2010-2026}
+@font-face{font-family:'Fraunces di riserva';font-style:italic;font-weight:300 500;src:local('Iowan Old Style Italic'),local('IowanOldStyle-Italic'),local('Georgia Italic'),local('Georgia-Italic');size-adjust:104.4%;ascent-override:93.7%;descent-override:24.4%;line-gap-override:0%;unicode-range:U+0-FF,U+2010-2026}
+@font-face{font-family:'Fraunces di riserva Android';font-style:normal;font-weight:300;src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');size-adjust:93.3%;ascent-override:104.8%;descent-override:27.3%;line-gap-override:0%;unicode-range:U+0-FF,U+2010-2026}
+@font-face{font-family:'Fraunces di riserva Android';font-style:normal;font-weight:400 500;src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');size-adjust:96.7%;ascent-override:101.1%;descent-override:26.4%;line-gap-override:0%;unicode-range:U+0-FF,U+2010-2026}
+@font-face{font-family:'Fraunces di riserva Android';font-style:italic;font-weight:300 500;src:local('Noto Serif Italic'),local('NotoSerif-Italic');size-adjust:97.4%;ascent-override:100.4%;descent-override:26.2%;line-gap-override:0%;unicode-range:U+0-FF,U+2010-2026}
+@font-face{font-family:'Fraunces di riserva Linux';font-style:normal;font-weight:300;src:local('Liberation Serif'),local('LiberationSerif'),local('Times New Roman'),local('TimesNewRomanPSMT');size-adjust:110.3%;ascent-override:88.7%;descent-override:23.1%;line-gap-override:0%;unicode-range:U+0-FF,U+2010-2026}
+@font-face{font-family:'Fraunces di riserva Linux';font-style:normal;font-weight:400 500;src:local('Liberation Serif'),local('LiberationSerif'),local('Times New Roman'),local('TimesNewRomanPSMT');size-adjust:114.4%;ascent-override:85.5%;descent-override:22.3%;line-gap-override:0%;unicode-range:U+0-FF,U+2010-2026}
+@font-face{font-family:'Fraunces di riserva Linux';font-style:italic;font-weight:300 500;src:local('Liberation Serif Italic'),local('LiberationSerif-Italic'),local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT');size-adjust:114.6%;ascent-override:85.3%;descent-override:22.3%;line-gap-override:0%;unicode-range:U+0-FF,U+2010-2026}
+
 :root {
   /* Tipografia: unico punto di verita' per tutto il sito.
      Fallback: Iowan Old Style e' presente su iOS/macOS ed e' molto vicino a Fraunces,
      cosi' se il webfont tarda la pagina non ripiega su Times. */
-  --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-  --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Fraunces', 'Fraunces di riserva', 'Fraunces di riserva Android', 'Fraunces di riserva Linux', 'Iowan Old Style', Georgia, serif;
+  --body: 'DM Sans', 'DM Sans di riserva', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ivory: #EEF3F6;
   --ivory-warm: #C9DCE5;
@@ -51,6 +73,30 @@ html { scroll-behavior: smooth; }
    questo file, scavalca anche questa regola (oggi index, chi-sono, bussola). */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* Il logo in filigrana che ondeggia dietro i titoli della home e di Chi sono: un'animazione infinita, quindi con «riduci movimento» si ferma (WCAG 2.2.2, collaudo del 22/12/2026). L'!important serve perché le due pagine riscrivono .slow-float nel loro <style>, che arriva dopo questo file. */
+  .slow-float { animation: none !important; }
+}
+
+/* LA BARRA IN CIMA NON COPRE IL FUOCO (22/12/2026). nav.main-nav è fissa (adesiva in tre pagine) e alta 73 px: tornando indietro con Maiusc+Tab il browser portava l'elemento a fuoco appena dentro lo schermo, cioè sotto la barra, e il collaudo della skill siti-accessibili lo ha visto in home a 375 e a 1440 px (WCAG 2.4.11). scroll-padding-top fa fermare lo scorrimento più in basso, e vale anche per le ancore e per scrollIntoView. La regola vale solo dove la barra c'è: le pagine «foglio» che leggono questo file senza avere la barra (conferma-iscrizione, iscritto, pagamento-*, 404) restano come sono. Uno scroll-margin-top messo a un'ancora si somma a questo, quindi si scrive come calc(<spazio voluto> - var(--testata-h)). */
+html:has(nav.main-nav) { --testata-h: 5rem; scroll-padding-top: var(--testata-h); }
+
+/* IL BANNER DEI COOKIE NON COPRE IL FUOCO (22/12/2026). Il banner è fisso in fondo e al telefono è alto più di 200 px: il collaudo lo ha visto coprire l'elemento a fuoco a 375x812 e, a 320x256 (lo zoom al 400%), quasi a ogni fermata. Finché è aperto, il suo script mette banner-aperto su <html> e scrive in --banner-h lo spazio che occupa dal fondo dello schermo. Allora lo scorrimento verso l'elemento a fuoco si ferma sopra il banner e sopra la bolla di Ildegarda; il footer si allunga, perché gli ultimi link non potrebbero salire più su; e dove i due si sovrappongono (sotto i 700 px) la bolla sale sopra il banner, invece di stargli davanti accanto a «Ho capito». Sugli schermi bassi il banner esce dal fisso e va in fondo alla pagina, dopo il footer, dove non copre niente: fisso occuperebbe quasi tutta l'altezza. È la ricetta 1 della skill; gli !important battono lo stile in linea del banner. */
+@media (min-height: 481px) {
+  html.banner-aperto { scroll-padding-bottom: calc(var(--banner-h, 0px) + 5rem); }
+  html.banner-aperto body > footer::after { content: ""; display: block; height: calc(var(--banner-h, 0px) + 5rem); }
+}
+@media (min-height: 481px) and (max-width: 700px) {
+  html.banner-aperto { --ildegarda-alza: var(--banner-h, 0px); }
+}
+/* In fondo alla pagina il banner tiene sotto i pulsanti lo spazio della bolla di Ildegarda, che resta fissa nell'angolo: senza, a 320x256 la bolla si posava su «Ho capito», l'ultima cosa della pagina, che non poteva salire più su. E lo scorrimento si ferma sopra la bolla: tornando indietro dal banner, i link in fondo al footer erano già in vista e restavano sotto di lei («Area riservata» in croce-maya). */
+@media (max-height: 480px) {
+  #cookieBanner { position: static !important; max-width: none !important; box-shadow: none !important; padding-bottom: 6rem !important; }
+  html.banner-aperto { scroll-padding-bottom: 5rem; }
+}
+
+/* In stampa niente di fisso sopra il testo (22/12/2026): la barra e il banner si ripetevano su ogni foglio, e la bolla di Ildegarda con loro. */
+@media print {
+  nav.main-nav, #cookieBanner, #ildegarda-widget { display: none !important; }
 }
 
 body {
@@ -61,6 +107,12 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
 }
+
+/* La filigrana del logo dietro le copertine e gli inviti finali. E' decorazione, quindi sta nello sfondo e non in un <img>: era logo.jpg (1200x1216, 121 KB) in sei punti e la copia grigia da 300 px e 8 KB in due, nella home dal 13/12/2026. Dal 23/12/2026 e' la copia ovunque: al 4-5% di opacita' la differenza non si vede. In Chi sono da telefono e' lei l'elemento LCP, e uno sfondo il browser lo scopre solo dopo aver letto il CSS: per questo quella pagina la chiede in anticipo con un preload. MISURATO: 98 in tre giri su tre, contro 93-98 senza. */
+.filigrana { background: url(/images/logo-decoro-300.webp) center / 100% 100% no-repeat; }
+/* <picture> serve solo a scegliere il file: per l'impaginazione conta l'<img> che contiene. <source> va nascosto a mano, perché il browser non lo fa: dentro una griglia diventava una casella vuota. */
+picture { display: contents; }
+picture > source { display: none; }
 
 /* Typography */
 .font-display { font-family: var(--display); font-optical-sizing: auto; }

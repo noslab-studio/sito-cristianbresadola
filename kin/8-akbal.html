@@ -37,9 +37,6 @@
 <meta name="twitter:image" content="https://cristianbresadola.com/kin/og/8-akbal.jpg">
 <meta name="twitter:image:alt" content="8 Ak&#39;bal: La Casa-Caverna che integra la Saggezza degli Antenati.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/tailwind.css">
 <link rel="stylesheet" href="/styles.css">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="69393e29-836e-41c0-9526-8824b2312fd8" data-exclude-search="true"></script>
@@ -362,8 +359,25 @@
   </div>
 </footer>
 
-<script defer src="/noslab-badge.js"></script>
-<script src="/ildegarda-widget.js" defer></script>
+<!-- Ildegarda e il badge NosLab arrivano dopo il load, come nella home dal 13/12/2026: caricati in defer finivano prima che la pagina si dicesse pronta, e Lighthouse contava nell'LCP anche l'avatar di Ildegarda (50 KB a priorità alta). L'elenco è nell'attributo, così lo script è uguale in ogni pagina e la CSP ha un solo hash. -->
+<script data-dopo-il-load="/ildegarda-widget.js /noslab-badge.js">
+(function () {
+  var elenco = document.currentScript.getAttribute('data-dopo-il-load').split(' ');
+  function carica() {
+    elenco.forEach(function (src) {
+      var s = document.createElement('script');
+      s.src = src;
+      document.body.appendChild(s);
+    });
+  }
+  function dopo() {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(carica, { timeout: 2000 });
+    else window.setTimeout(carica, 200);
+  }
+  if (document.readyState === 'complete') dopo();
+  else window.addEventListener('load', dopo);
+})();
+</script>
 <script type="application/json" id="kc-dati">{"url":"https://cristianbresadola.com/kin/8-akbal","testo":"8 Ak'bal: La Casa-Caverna che integra la Saggezza degli Antenati. Scopri gratis il tuo Kin di nascita."}</script>
 <script>
 (function(){

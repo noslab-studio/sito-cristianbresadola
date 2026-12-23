@@ -81,9 +81,6 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../tailwind.css">
 <link rel="stylesheet" href="../styles.css">
@@ -92,10 +89,6 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="69393e29-836e-41c0-9526-8824b2312fd8" data-exclude-search="true"></script>
 
 <style>
-  :root{
-    --display:'Fraunces','Iowan Old Style',Georgia,serif;
-    --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  }
   /* Stili specifici dell'articolo */
   .art-hero{
     padding:120px 20px 50px 20px;
@@ -701,7 +694,7 @@
     <figure class="rfl-figure">
       <div class="rfl-image-wrap"
            data-blocca="contextmenu dragstart selectstart">
-        <img src="../images/riflessologia-plantare-mappa.jpg" width="1100" height="1173"
+        <img src="../images/riflessologia-plantare-mappa-760.webp" srcset="../images/riflessologia-plantare-mappa-480.webp 480w, ../images/riflessologia-plantare-mappa-760.webp 760w, ../images/riflessologia-plantare-mappa-1100.webp 1100w" sizes="(min-width: 720px) 720px, 100vw" width="1100" height="1173" style="aspect-ratio: 1100 / 1173"
              alt="Mappa della visione plantare dei punti riflessi - materiale didattico Punto Riflesso"
              class="rfl-image"
              draggable="false"
@@ -841,7 +834,7 @@
 
     <!-- Author box -->
     <div class="art-author">
-      <img src="../images/logo.jpg" width="1200" height="1216" alt="Cristian Bresadola" loading="lazy">
+      <img src="../images/logo-192.webp" width="192" height="192" alt="Cristian Bresadola" loading="lazy">
       <div>
         <p class="art-author__name">Cristian Bresadola</p>
         <p class="art-author__role">Naturopata · Riflessologo · Cultore della tradizione</p>
@@ -918,7 +911,25 @@
 </script>
 
 
-<script defer src="/noslab-badge.js"></script>
+<!-- Ildegarda e il badge NosLab arrivano dopo il load, come nella home dal 13/12/2026: caricati in defer finivano prima che la pagina si dicesse pronta, e Lighthouse contava nell'LCP anche l'avatar di Ildegarda (50 KB a priorità alta). L'elenco è nell'attributo, così lo script è uguale in ogni pagina e la CSP ha un solo hash. -->
+<script data-dopo-il-load="/noslab-badge.js">
+(function () {
+  var elenco = document.currentScript.getAttribute('data-dopo-il-load').split(' ');
+  function carica() {
+    elenco.forEach(function (src) {
+      var s = document.createElement('script');
+      s.src = src;
+      document.body.appendChild(s);
+    });
+  }
+  function dopo() {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(carica, { timeout: 2000 });
+    else window.setTimeout(carica, 200);
+  }
+  if (document.readyState === 'complete') dopo();
+  else window.addEventListener('load', dopo);
+})();
+</script>
 <script src="/gestori.js" defer></script>
 </body>
 </html>

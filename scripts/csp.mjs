@@ -43,8 +43,9 @@ const SUPABASE = 'https://okasxfvoyihovohlaypz.supabase.co';
 const DIRETTIVE = [
   ["default-src", "'none'"],
   ["script-src", "'self' https://cloud.umami.is"],
-  ["style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"],
-  ["font-src", "'self' https://fonts.gstatic.com data:"],
+  // Fraunces e DM Sans arrivano dal sito in tutte le pagine dal 22/12/2026 (styles.css, /fonts/): Google Fonts esce dalla policy.
+  ["style-src", "'self' 'unsafe-inline'"],
+  ["font-src", "'self' data:"],
   ["img-src", "'self' data: https:"],
   ["connect-src", `'self' ${SUPABASE} https://cloud.umami.is https://api-gateway.umami.dev https://gateway.umami.is`],
   ["frame-src", "https://www.google.com https://www.youtube-nocookie.com"],

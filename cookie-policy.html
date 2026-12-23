@@ -43,17 +43,10 @@
 <meta name="twitter:description" content="Informativa sull'uso dei cookie e delle tecnologie simili nel sito cristianbresadola.com.">
 <meta name="twitter:image" content="https://cristianbresadola.com/images/og-image.jpg">
 <meta name="twitter:image:alt" content="Cristian Bresadola · Naturopata, Riflessologo, Formatore">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tailwind.css">
 <link rel="stylesheet" href="styles.css">
 
 <style>
-  :root {
-    --display:'Fraunces','Iowan Old Style',Georgia,serif;
-    --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  }
   .legal-content { max-width: 820px; }
   .legal-content h2 { font-family:var(--display); color: var(--petrol); font-size: 1.75rem; font-weight: 400; margin-top: 3rem; margin-bottom: 1rem; letter-spacing: -0.02em; }
   .legal-content p, .legal-content li { color: var(--charcoal-soft); line-height: 1.75; margin-bottom: 1rem; font-size: 0.97rem; }
@@ -480,23 +473,55 @@
 (function() {
   var banner = document.getElementById('cookieBanner');
   var accepted = localStorage.getItem('cookieNotice_v1');
+  // Finché il banner è aperto, <html> ha la classe banner-aperto e in --banner-h lo spazio che il banner occupa dal fondo dello schermo: styles.css lo riserva allo scorrimento, così l'elemento a fuoco si ferma sopra il banner e non dietro (22/12/2026). Si rimisura quando il banner cambia misura (testo che va a capo, zoom) e quando cambia la finestra (rotazione).
+  var radice = document.documentElement;
+  var osserva = null;
+  function misura() {
+    radice.style.setProperty('--banner-h', Math.max(0, Math.ceil(window.innerHeight - banner.getBoundingClientRect().top)) + 'px');
+  }
   if (!accepted && banner) {
-    setTimeout(function() { banner.style.display = 'block'; }, 800);
+    setTimeout(function() {
+      banner.style.display = 'block';
+      radice.classList.add('banner-aperto');
+      misura();
+      if (window.ResizeObserver) { osserva = new ResizeObserver(misura); osserva.observe(banner); }
+      window.addEventListener('resize', misura);
+    }, 800);
   }
   var btn = document.getElementById('cookieAccept');
   if (btn) {
     btn.addEventListener('click', function() {
       localStorage.setItem('cookieNotice_v1', 'yes');
       banner.style.display = 'none';
+      radice.classList.remove('banner-aperto');
+      if (osserva) osserva.disconnect();
+      window.removeEventListener('resize', misura);
     });
   }
 })();
 </script>
 
 
-<script defer src="/noslab-badge.js"></script>
 
 <!-- Ildegarda - assistente AI -->
-<script src="/ildegarda-widget.js" defer></script>
+<!-- Ildegarda e il badge NosLab arrivano dopo il load, come nella home dal 13/12/2026: caricati in defer finivano prima che la pagina si dicesse pronta, e Lighthouse contava nell'LCP anche l'avatar di Ildegarda (50 KB a priorità alta). L'elenco è nell'attributo, così lo script è uguale in ogni pagina e la CSP ha un solo hash. -->
+<script data-dopo-il-load="/ildegarda-widget.js /noslab-badge.js">
+(function () {
+  var elenco = document.currentScript.getAttribute('data-dopo-il-load').split(' ');
+  function carica() {
+    elenco.forEach(function (src) {
+      var s = document.createElement('script');
+      s.src = src;
+      document.body.appendChild(s);
+    });
+  }
+  function dopo() {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(carica, { timeout: 2000 });
+    else window.setTimeout(carica, 200);
+  }
+  if (document.readyState === 'complete') dopo();
+  else window.addEventListener('load', dopo);
+})();
+</script>
 </body>
 </html>

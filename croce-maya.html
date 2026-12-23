@@ -44,9 +44,6 @@
 <meta name="twitter:image" content="https://cristianbresadola.com/images/og-image.jpg">
 <meta name="twitter:image:alt" content="Cristian Bresadola · Naturopata, Riflessologo, Formatore">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="tailwind.css">
 <link rel="stylesheet" href="styles.css">
@@ -366,7 +363,10 @@
       </div>
       <div class="lg:col-span-5 reveal reveal-2">
         <div class="relative" style="filter: drop-shadow(0 20px 40px rgba(229, 152, 86, 0.2)) drop-shadow(0 0 60px rgba(74, 95, 184, 0.35));">
-          <img src="./images/croce_maya_esempio.jpg" width="1240" height="1768" alt="Esempio di copertina della Lettura della Croce Maya" class="w-full h-auto">
+          <picture>
+            <source type="image/avif" srcset="./images/croce_maya_esempio-320.avif 320w, ./images/croce_maya_esempio-640.avif 640w, ./images/croce_maya_esempio-960.avif 960w, ./images/croce_maya_esempio-1240.avif 1240w" sizes="(min-width: 1280px) 465px, (min-width: 1024px) 36vw, calc(100vw - 48px)">
+            <img src="./images/croce_maya_esempio-640.webp" srcset="./images/croce_maya_esempio-320.webp 320w, ./images/croce_maya_esempio-640.webp 640w, ./images/croce_maya_esempio-960.webp 960w, ./images/croce_maya_esempio-1240.webp 1240w" sizes="(min-width: 1280px) 465px, (min-width: 1024px) 36vw, calc(100vw - 48px)" width="1240" height="1768" style="aspect-ratio: 1240 / 1768" alt="Esempio di copertina della Lettura della Croce Maya" class="w-full h-auto">
+          </picture>
         </div>
         <p class="text-center text-[11px] uppercase tracking-[0.2em] opacity-50 mt-4">Esempio di copertina · Ogni lettura è unica</p>
       </div>
@@ -819,7 +819,7 @@
 <!-- CTA FINALE -->
 <section class="py-24 lg:py-32 bg-petrol text-ivory on-dark relative overflow-hidden">
   <div class="absolute -right-40 top-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none">
-    <img src="./images/logo.jpg" width="1200" height="1216" alt="" class="w-[500px] h-[500px] rounded-full" loading="lazy">
+    <div class="filigrana w-[500px] h-[500px] rounded-full"></div>
   </div>
   <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center relative">
     <div class="flex justify-center mb-8"><div class="separator-line"></div></div>
@@ -933,14 +933,29 @@
 (function() {
   var banner = document.getElementById('cookieBanner');
   var accepted = localStorage.getItem('cookieNotice_v1');
+  // Finché il banner è aperto, <html> ha la classe banner-aperto e in --banner-h lo spazio che il banner occupa dal fondo dello schermo: styles.css lo riserva allo scorrimento, così l'elemento a fuoco si ferma sopra il banner e non dietro (22/12/2026). Si rimisura quando il banner cambia misura (testo che va a capo, zoom) e quando cambia la finestra (rotazione).
+  var radice = document.documentElement;
+  var osserva = null;
+  function misura() {
+    radice.style.setProperty('--banner-h', Math.max(0, Math.ceil(window.innerHeight - banner.getBoundingClientRect().top)) + 'px');
+  }
   if (!accepted && banner) {
-    setTimeout(function() { banner.style.display = 'block'; }, 800);
+    setTimeout(function() {
+      banner.style.display = 'block';
+      radice.classList.add('banner-aperto');
+      misura();
+      if (window.ResizeObserver) { osserva = new ResizeObserver(misura); osserva.observe(banner); }
+      window.addEventListener('resize', misura);
+    }, 800);
   }
   var btn = document.getElementById('cookieAccept');
   if (btn) {
     btn.addEventListener('click', function() {
       localStorage.setItem('cookieNotice_v1', 'yes');
       banner.style.display = 'none';
+      radice.classList.remove('banner-aperto');
+      if (osserva) osserva.disconnect();
+      window.removeEventListener('resize', misura);
     });
   }
 })();
@@ -996,14 +1011,15 @@
 </div>
 
 <style>
-  :root{
-    --display:'Fraunces','Iowan Old Style',Georgia,serif;
-    --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  }
   /* Sticky bar in cima · la nav del sito si sposta sotto */
   .main-nav { top: 48px !important; }
   body { padding-top: 48px; }
+  /* Qui le barre fisse in cima sono due, quindi lo spazio che styles.css riserva allo scorrimento (--testata-h, 22/12/2026) cresce dell'altezza di questa: senza, tornando indietro con Maiusc+Tab l'elemento a fuoco finiva ancora sotto la barra del menu. */
+  html:has(#stickyBarCroceMaya) { --testata-h: calc(5rem + 48px); }
+  /* In stampa questa barra sparisce come quella del menu (styles.css), e con lei lo spazio che le si lasciava in cima. */
+  @media print { #stickyBarCroceMaya { display: none !important; } body { padding-top: 0; } }
   @media (max-width: 640px) {
+    html:has(#stickyBarCroceMaya) { --testata-h: calc(5rem + 44px); }
     .main-nav { top: 44px !important; }
     body { padding-top: 44px; }
     #stickyBarCroceMaya .sticky-text-desktop { display: none !important; }
@@ -1111,10 +1127,27 @@
 </style>
 
 
-<script defer src="/noslab-badge.js"></script>
 
 <!-- Ildegarda - assistente AI -->
-<script src="/ildegarda-widget.js" defer></script>
+<!-- Ildegarda e il badge NosLab arrivano dopo il load, come nella home dal 13/12/2026: caricati in defer finivano prima che la pagina si dicesse pronta, e Lighthouse contava nell'LCP anche l'avatar di Ildegarda (50 KB a priorità alta). L'elenco è nell'attributo, così lo script è uguale in ogni pagina e la CSP ha un solo hash. -->
+<script data-dopo-il-load="/ildegarda-widget.js /noslab-badge.js">
+(function () {
+  var elenco = document.currentScript.getAttribute('data-dopo-il-load').split(' ');
+  function carica() {
+    elenco.forEach(function (src) {
+      var s = document.createElement('script');
+      s.src = src;
+      document.body.appendChild(s);
+    });
+  }
+  function dopo() {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(carica, { timeout: 2000 });
+    else window.setTimeout(carica, 200);
+  }
+  if (document.readyState === 'complete') dopo();
+  else window.addEventListener('load', dopo);
+})();
+</script>
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
