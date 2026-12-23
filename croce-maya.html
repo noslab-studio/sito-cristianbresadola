@@ -933,14 +933,29 @@
 (function() {
   var banner = document.getElementById('cookieBanner');
   var accepted = localStorage.getItem('cookieNotice_v1');
+  // Finché il banner è aperto, <html> ha la classe banner-aperto e in --banner-h lo spazio che il banner occupa dal fondo dello schermo: styles.css lo riserva allo scorrimento, così l'elemento a fuoco si ferma sopra il banner e non dietro (22/12/2026). Si rimisura quando il banner cambia misura (testo che va a capo, zoom) e quando cambia la finestra (rotazione).
+  var radice = document.documentElement;
+  var osserva = null;
+  function misura() {
+    radice.style.setProperty('--banner-h', Math.max(0, Math.ceil(window.innerHeight - banner.getBoundingClientRect().top)) + 'px');
+  }
   if (!accepted && banner) {
-    setTimeout(function() { banner.style.display = 'block'; }, 800);
+    setTimeout(function() {
+      banner.style.display = 'block';
+      radice.classList.add('banner-aperto');
+      misura();
+      if (window.ResizeObserver) { osserva = new ResizeObserver(misura); osserva.observe(banner); }
+      window.addEventListener('resize', misura);
+    }, 800);
   }
   var btn = document.getElementById('cookieAccept');
   if (btn) {
     btn.addEventListener('click', function() {
       localStorage.setItem('cookieNotice_v1', 'yes');
       banner.style.display = 'none';
+      radice.classList.remove('banner-aperto');
+      if (osserva) osserva.disconnect();
+      window.removeEventListener('resize', misura);
     });
   }
 })();
@@ -999,7 +1014,12 @@
   /* Sticky bar in cima · la nav del sito si sposta sotto */
   .main-nav { top: 48px !important; }
   body { padding-top: 48px; }
+  /* Qui le barre fisse in cima sono due, quindi lo spazio che styles.css riserva allo scorrimento (--testata-h, 22/12/2026) cresce dell'altezza di questa: senza, tornando indietro con Maiusc+Tab l'elemento a fuoco finiva ancora sotto la barra del menu. */
+  html:has(#stickyBarCroceMaya) { --testata-h: calc(5rem + 48px); }
+  /* In stampa questa barra sparisce come quella del menu (styles.css), e con lei lo spazio che le si lasciava in cima. */
+  @media print { #stickyBarCroceMaya { display: none !important; } body { padding-top: 0; } }
   @media (max-width: 640px) {
+    html:has(#stickyBarCroceMaya) { --testata-h: calc(5rem + 44px); }
     .main-nav { top: 44px !important; }
     body { padding-top: 44px; }
     #stickyBarCroceMaya .sticky-text-desktop { display: none !important; }
