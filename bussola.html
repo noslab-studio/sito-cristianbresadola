@@ -359,6 +359,7 @@
     pointer-events:none;
     opacity:.32;
     z-index:1;
+    transform:translate(-50%,-50%); /* anche fuori dall'animazione (23/12/2026): con «riduci movimento» la rotazione si ferma, e senza questa riga l'immagine finiva in basso a destra */
     transform-origin:center center;
     animation:hunab-rotate 90s linear infinite;
     object-fit:contain;
