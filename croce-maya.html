@@ -175,6 +175,24 @@
   ]
 }
 </script>
+<style>
+  /* Stanno qui e non in fondo alla pagina, accanto alla barra (23/12/2026): lette dopo il primo disegno, spingevano giù di 44 px tutto quello che si era già visto. */
+  /* Sticky bar in cima · la nav del sito si sposta sotto */
+  .main-nav { top: 48px !important; }
+  body { padding-top: 48px; }
+  /* Qui le barre fisse in cima sono due, quindi lo spazio che styles.css riserva allo scorrimento (--testata-h, 22/12/2026) cresce dell'altezza di questa: senza, tornando indietro con Maiusc+Tab l'elemento a fuoco finiva ancora sotto la barra del menu. */
+  html:has(#stickyBarCroceMaya) { --testata-h: calc(5rem + 48px); }
+  /* In stampa questa barra sparisce come quella del menu (styles.css), e con lei lo spazio che le si lasciava in cima. */
+  @media print { #stickyBarCroceMaya { display: none !important; } body { padding-top: 0; } }
+  @media (max-width: 640px) {
+    html:has(#stickyBarCroceMaya) { --testata-h: calc(5rem + 44px); }
+    .main-nav { top: 44px !important; }
+    body { padding-top: 44px; }
+    #stickyBarCroceMaya .sticky-text-desktop { display: none !important; }
+    #stickyBarCroceMaya .sticky-cta-desktop { display: none !important; }
+    #stickyBarCroceMaya .sticky-cta-mobile { display: inline !important; }
+  }
+</style>
 </head>
 <body class="paper-bg">
 
@@ -939,14 +957,13 @@
   function misura() {
     radice.style.setProperty('--banner-h', Math.max(0, Math.ceil(window.innerHeight - banner.getBoundingClientRect().top)) + 'px');
   }
+  // Compare subito, con la pagina (23/12/2026). Prima aspettava 800 ms: a chi entra per la prima volta con una rete veloce diventava il blocco più grande comparso sullo schermo, e il tempo dell'elemento principale (LCP) passava da 0,3 a 1,1 secondi.
   if (!accepted && banner) {
-    setTimeout(function() {
-      banner.style.display = 'block';
-      radice.classList.add('banner-aperto');
-      misura();
-      if (window.ResizeObserver) { osserva = new ResizeObserver(misura); osserva.observe(banner); }
-      window.addEventListener('resize', misura);
-    }, 800);
+    banner.style.display = 'block';
+    radice.classList.add('banner-aperto');
+    misura();
+    if (window.ResizeObserver) { osserva = new ResizeObserver(misura); osserva.observe(banner); }
+    window.addEventListener('resize', misura);
   }
   var btn = document.getElementById('cookieAccept');
   if (btn) {
@@ -1011,22 +1028,6 @@
 </div>
 
 <style>
-  /* Sticky bar in cima · la nav del sito si sposta sotto */
-  .main-nav { top: 48px !important; }
-  body { padding-top: 48px; }
-  /* Qui le barre fisse in cima sono due, quindi lo spazio che styles.css riserva allo scorrimento (--testata-h, 22/12/2026) cresce dell'altezza di questa: senza, tornando indietro con Maiusc+Tab l'elemento a fuoco finiva ancora sotto la barra del menu. */
-  html:has(#stickyBarCroceMaya) { --testata-h: calc(5rem + 48px); }
-  /* In stampa questa barra sparisce come quella del menu (styles.css), e con lei lo spazio che le si lasciava in cima. */
-  @media print { #stickyBarCroceMaya { display: none !important; } body { padding-top: 0; } }
-  @media (max-width: 640px) {
-    html:has(#stickyBarCroceMaya) { --testata-h: calc(5rem + 44px); }
-    .main-nav { top: 44px !important; }
-    body { padding-top: 44px; }
-    #stickyBarCroceMaya .sticky-text-desktop { display: none !important; }
-    #stickyBarCroceMaya .sticky-cta-desktop { display: none !important; }
-    #stickyBarCroceMaya .sticky-cta-mobile { display: inline !important; }
-  }
-
 /* ═══════════════════════════════════════════════════════════════════
    IL KIN DEL CUORE
    ═══════════════════════════════════════════════════════════════════ */

@@ -1298,14 +1298,13 @@
   function misura() {
     radice.style.setProperty('--banner-h', Math.max(0, Math.ceil(window.innerHeight - banner.getBoundingClientRect().top)) + 'px');
   }
+  // Compare subito, con la pagina (23/12/2026). Prima aspettava 800 ms: a chi entra per la prima volta con una rete veloce diventava il blocco più grande comparso sullo schermo, e il tempo dell'elemento principale (LCP) passava da 0,3 a 1,1 secondi.
   if (!accepted && banner) {
-    setTimeout(function() {
-      banner.style.display = 'block';
-      radice.classList.add('banner-aperto');
-      misura();
-      if (window.ResizeObserver) { osserva = new ResizeObserver(misura); osserva.observe(banner); }
-      window.addEventListener('resize', misura);
-    }, 800);
+    banner.style.display = 'block';
+    radice.classList.add('banner-aperto');
+    misura();
+    if (window.ResizeObserver) { osserva = new ResizeObserver(misura); osserva.observe(banner); }
+    window.addEventListener('resize', misura);
   }
   var btn = document.getElementById('cookieAccept');
   if (btn) {

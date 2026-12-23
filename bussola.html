@@ -262,15 +262,8 @@
     position:relative;
     display:flex;align-items:center;justify-content:center;
     overflow:hidden;
-  }
-  .hero::before{
-    content:"";
-    position:absolute;
-    top:50%;left:50%;
-    transform:translate(-50%,-50%);
-    width:140%;height:140%;
-    background:radial-gradient(ellipse at center, rgba(212,165,91,0.10) 0%, transparent 55%);
-    pointer-events:none;
+    /* L'alone dorato dietro la ruota è uno sfondo e non un ::before centrato con top:50% (23/12/2026): quando arrivano titolo e citazione la sezione si allunga, e l'elemento centrato scivolava in basso. Era quasi tutto lo spostamento della pagina (CLS 0,083 al telefono, e 0,48 su uno schermo da 360). */
+    background:radial-gradient(ellipse at center, rgba(212,165,91,0.10) 0%, transparent 55%) center / 140% 140% no-repeat;
   }
   .hero__inner{
     position:relative;
@@ -471,6 +464,7 @@
      soltanto la barra di caricamento, senza parole dentro il titolo. */
   .hero__title-kin{
     display:block;
+    min-height:1.3em;
   }
   .hero__title-kin .skeleton{
     width:min(22ch, 80%);
@@ -484,7 +478,16 @@
     color:var(--ivory-soft);
     max-width:560px;margin:0 auto 2rem;
     line-height:1.55;
+    min-height:4.65em;
     opacity:.85;
+  }
+  /* Titolo e citazione arrivano dal database: le altezze minime sono le righe che occupa il testo più corto dei 260 giorni a quella larghezza (misurato il 23/12/2026), così il pulsante sotto non salta e non resta mai spazio vuoto in più. */
+  @media (max-width:600px){
+    .hero__quote{min-height:6.2em}
+  }
+  @media (max-width:440px){
+    .hero__title-kin{min-height:2.6em}
+    .hero__quote{min-height:7.75em}
   }
   .hero__scroll{
     display:inline-flex;align-items:center;gap:.6rem;
