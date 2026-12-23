@@ -634,6 +634,8 @@
     font-size:1.05rem;
     opacity:.9;
   }
+  .wave__phase-desc p + p{margin-top:.5rem}
+  .wave__phase-desc strong{color:var(--gold-bright);font-weight:500}
   .wave__caption{
     text-align:center;
     color:var(--ivory-soft);
@@ -1828,7 +1830,7 @@
     }
     clearSkeleton($('wave-name'), escape(record.fase_onda_nome || ''));
     if(record.fase_onda_descrizione){
-      $('wave-desc').textContent = record.fase_onda_descrizione;
+      $('wave-desc').innerHTML = renderMarkdown(record.fase_onda_descrizione); // il titolo della fase arriva fra due asterischi
     }
   }
 
