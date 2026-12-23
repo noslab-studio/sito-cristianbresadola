@@ -29,8 +29,8 @@ for (const [da, nome, larghezze, ritaglio, q, qa] of COPIE) for (const w of larg
   await scrivi(base().webp({ quality: q, effort: 6, smartSubsample: true }), `${nome}-${w}.webp`, da);
   if (qa) await scrivi(base().avif({ quality: qa, effort: 6, chromaSubsampling: '4:4:4' }), `${nome}-${w}.avif`, da);
 }
-// L'Hunab Ku della Bussola è un disegno in una tinta sola, mostrato al 32%: si tiene la trasparenza e si toglie la grana del colore, che da sola pesava quasi tutto il file. Fuori dal cerchio non c'è disegno.
+// L'Hunab Ku della Bussola è un disegno in una tinta sola, mostrato al 32%: si tiene la trasparenza e si toglie la grana del colore, che da sola pesava quasi tutto il file. Fuori dal cerchio non c'è disegno. La trasparenza a qualità 70 invece di 90 (23/12/2026) porta il file da 32 a 12 KB, e sul fondo della pagina il colore cambia al massimo di 3 livelli su 255.
 { const da = 'hunab-ku.png', w = 512; const { data, info } = await sharp(I + da).resize(w).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   let n = 0; const c = [0, 0, 0]; for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 200) { n++; for (let k = 0; k < 3; k++) c[k] += data[i + k]; } const tinta = c.map(x => Math.round(x / n));
   for (let y = 0; y < info.height; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; for (let k = 0; k < 3; k++) data[i + k] = tinta[k]; if (Math.hypot(x - w / 2 + .5, y - info.height / 2 + .5) > w / 2) data[i + 3] = 0; }
-  await scrivi(sharp(data, { raw: { width: w, height: info.height, channels: 4 } }).webp({ quality: 100, alphaQuality: 90, effort: 6 }), 'hunab-ku-512.webp', da); }
+  await scrivi(sharp(data, { raw: { width: w, height: info.height, channels: 4 } }).webp({ quality: 100, alphaQuality: 70, effort: 6 }), 'hunab-ku-tinta-512.webp', da); }
