@@ -120,6 +120,14 @@
   .bivio-nota{font-size:.88rem;color:var(--charcoal-soft);
     background:var(--ivory);border-radius:8px;padding:.8rem 1rem;margin-bottom:1.2rem}
 
+  /* IL COSTO (5/10/2026, sul sito dal 23/12). Stessi nomi e stessi colori del riquadro «Il costo» della miscela e della Croce Maya, così chi passa da una pagina all'altra riconosce il prezzo; gli angoli sono quelli di questa pagina, come per .gia e .avvertenza. */
+  .info-box{background:var(--ivory);border-left:3px solid var(--salt-glow);
+    padding:.85rem 1rem;border-radius:0 8px 8px 0;margin-bottom:1.2rem}
+  .info-title{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--petrol);margin-bottom:.35rem;font-weight:600}
+  .info-text{font-size:.92rem;color:var(--charcoal-soft);margin-bottom:0}
+  .info-text b{color:var(--petrol-dark)}
+
   .coda{margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid var(--frost);
     font-size:.85rem;color:var(--charcoal-soft)}
   .coda a{color:var(--salt-glow-deep)}
@@ -187,6 +195,12 @@
     <div id="rete-nota" class="bivio-nota" hidden>
       Non riesco a collegarmi per riconoscerti — sarà un momento di rete.
       <b>Puoi prenotare lo stesso</b>: il link qui sotto funziona.
+    </div>
+
+    <!-- IL PREZZO PRIMA DI SCEGLIERE (5/10/2026, confermato da Cristian il 22/11). «60 € a trattamento», non più all'ora: è il prezzo della voce 'seduta' del listino di arkana-pagamento (public.listino), e se cambia là va cambiato anche qui. Sta in cima e non accanto ai bottoni perché chi arriva per la prima volta passa dalla scheda del primo contatto: sotto «Ci siamo già visti» lo leggerebbe come una cosa dei clienti di casa, o non lo leggerebbe affatto. Scritto nell'HTML e non dallo script, come la miscela qui sotto: resta anche quando la rete cade. -->
+    <div class="info-box">
+      <div class="info-title">Il costo</div>
+      <p class="info-text">Ogni trattamento costa <b>60&nbsp;€</b>. Paghi in studio, oppure con la carta dal link che ti mando.</p>
     </div>
 
     <!-- IL BIVIO PER CHI ARRIVA SENZA LINK, cioè da «Prenota» nel menù.
