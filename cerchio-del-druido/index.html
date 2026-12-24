@@ -690,6 +690,23 @@
     g.appendChild(r);
   };
 
+  // Le foto alla misura in cui si vedono (24/12/2026): le riduce Supabase, e il
+  // browser sceglie. Le stesse larghezze e la stessa «vista» le scrive il bordo
+  // (cerchio-og.ts, dove c'e' il perche'): se cambiano solo qui, la foto si
+  // scarica due volte. Se la riduzione non risponde (quota finita, opzione
+  // spenta) si toglie srcset e il browser torna all'originale, che sta in src.
+  const vestiFoto = function(img, url, vista){
+    if (url.indexOf(SB + '/storage/v1/object/public/') === 0 && url.indexOf('?') < 0) {
+      const ridotta = url.replace('/object/public/', '/render/image/public/');
+      img.addEventListener('error', function(){ img.removeAttribute('srcset'); }, { once: true });
+      img.sizes = vista;
+      img.srcset = [400, 700, 900, 1200, 1800].map(function(l){
+        return ridotta + '?width=' + l + '&quality=75&resize=contain ' + l + 'w';
+      }).join(', ');
+    }
+    img.src = url;
+  };
+
   const segnale = (typeof AbortSignal !== 'undefined' && AbortSignal.timeout)
     ? { signal: AbortSignal.timeout(15000) } : {};
   fetch(SB + '/rest/v1/articoli_cerchio'
@@ -729,9 +746,9 @@
         cornice.className = 'cerchio-card__image';
         if (a.copertina_url && /^https:\/\/okasxfvoyihovohlaypz\.supabase\.co\//.test(a.copertina_url)) {
           const img = document.createElement('img');
-          img.src = a.copertina_url;
           img.alt = a.titolo;
           img.loading = 'lazy';
+          vestiFoto(img, a.copertina_url, '(min-width:1000px) 343px, (min-width:700px) calc(50vw - 36px), calc(100vw - 42px)');
           cornice.appendChild(img);
         } else {
           const segnaposto = document.createElement('div');
