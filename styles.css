@@ -306,16 +306,17 @@ nav.main-nav {
   pointer-events: none;
 }
 
-/* Animations */
+/* L'INGRESSO DEI TITOLI (home, Chi sono, Croce Maya, Idroterapia, Riflessologia). Salgono di 20 px senza dissolvenza: partendo da opacità 0 il browser non li contava come contenuto visibile finché l'animazione non finiva, e la pagina risultava pronta fino a un secondo dopo. Scelta di Cristian per la home il 13/12/2026, estesa alle altre il 25/12. Sta solo qui: le copie che c'erano in home e in Chi sono sono state tolte. Con «riduci movimento» non parte. */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(20px); }
+  to { transform: translateY(0); }
 }
 .reveal { animation: fadeUp 0.9s ease-out both; }
 .reveal-1 { animation-delay: 0.1s; }
 .reveal-2 { animation-delay: 0.25s; }
 .reveal-3 { animation-delay: 0.4s; }
 .reveal-4 { animation-delay: 0.55s; }
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
 
 @keyframes slowFloat {
   0%, 100% { transform: translateY(0); }
