@@ -2387,7 +2387,7 @@
 </script>
 
 <!-- Ildegarda (assistente AI) e il badge NosLab del footer arrivano dopo il load (13/12/2026). MISURATO con la traccia di Lighthouse: caricati in defer finivano prima che il titolo diventasse LCP, e il widget si porta dietro un avatar da 50 KB con priorita' alta, quindi Lighthouse li contava nell'LCP della pagina insieme ai caratteri e al ritratto. Nessuno dei due serve al primo sguardo: la bolla di Ildegarda compare un attimo dopo, il badge sta in fondo al footer. Entrambi si agganciano da soli quando arrivano (il widget al body, il badge come custom element), e nessun elemento della home apre Ildegarda da un link. -->
-<script data-dopo-il-load="/ildegarda-widget.js /noslab-badge.js">
+<script data-dopo-il-load="/ildegarda-widget.js /noslab-badge.js /auguri.js">
 (function () {
   var elenco = document.currentScript.getAttribute('data-dopo-il-load').split(' ');
   function carica() {
