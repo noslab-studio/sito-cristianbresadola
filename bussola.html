@@ -317,8 +317,10 @@
   }
   .glyph-wheel__petal{
     position:absolute;top:50%;left:50%;
-    width:64px;height:64px;
-    margin:-32px 0 0 -32px;
+    /* Venti tondi su una ruota larga 88vw distano 12,1vw l'uno dall'altro: sotto i 530 px, a misura fissa, si accavallavano (26/12/2026). */
+    --lato:min(64px, 11.6vw);
+    width:var(--lato);height:var(--lato);
+    margin:calc(var(--lato) / -2) 0 0 calc(var(--lato) / -2);
     border-radius:50%;
     background:rgba(27,58,62,0.7);
     box-shadow:
@@ -389,7 +391,8 @@
       0 0 0 2px var(--gold),
       0 0 36px rgba(212,165,91,0.55),
       inset 0 0 18px rgba(212,165,91,0.25);
-    width:82px;height:82px;margin:-41px 0 0 -41px;
+    --lato:min(82px, 14.9vw);
+    z-index:1; /* il segno di oggi sta sopra i vicini */
   }
   .glyph-wheel__petal.is-today img{
     filter:brightness(1.25) contrast(1.05) drop-shadow(0 0 6px rgba(212,165,91,0.5));
