@@ -89,6 +89,12 @@
   status = 404
   force = true
 
+# LE CARD DEI KIN HANNO CAMBIATO CARTELLA (26/12/2026): quelle vecchie avevano i glifi con la filigrana di un'agenzia. I link già condivisi e le anteprime che i social rileggono puntano ancora a /kin/og/.
+[[redirects]]
+  from = "/kin/og/*"
+  to = "/kin/card/:splat"
+  status = 301
+
 [[redirects]]
   from = "/README.md"
   to = "/404.html"
@@ -183,9 +189,10 @@
 # Le card OG dei 260 kin (02/09/2026). Si rigenerano solo se cambia il
 # disegno, e i crawler dei social le scaricano a ogni condivisione: la
 # cache lunga qui pesa davvero. Se un giorno il disegno cambia, si cambia
-# anche il nome del file, non si conta sulla scadenza.
+# anche il nome del file, non si conta sulla scadenza. È successo il
+# 26/12/2026 coi glifi disegnati da noi: da /kin/og/ a /kin/card/.
 [[headers]]
-  for = "/kin/og/*"
+  for = "/kin/card/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 

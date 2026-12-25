@@ -4,7 +4,7 @@
 //  Uso:
 //    node strumenti/genera-kin.mjs                 → scrive kin/<slug>.html
 //    node strumenti/genera-kin.mjs --og <cartella>  → in più converte le card
-//                     kin-<n>.png (2400×1260) di <cartella> in kin/og/<slug>.jpg
+//                     kin-<n>.png (2400×1260) di <cartella> in kin/card/<slug>.jpg
 //
 //  PERCHÉ 260 PAGINE STATICHE. I crawler di Facebook, WhatsApp e LinkedIn non
 //  eseguono JavaScript e non leggono i parametri dell'URL: l'anteprima di un
@@ -53,6 +53,9 @@ function slugKin(tono, yucateco) {
   return `${tono}-${nome}`;
 }
 
+/** I glifi sono disegnati da noi (strumenti/glifi.mjs): il nome viene dall'indirizzo nel database, che punta ancora ai vecchi PNG con la filigrana (26/12/2026). */
+const glifoNostro = u => String(u || '').replace(/^.*\/glifi-maya\/(\d\d_[a-z]+)\.png$/, '/images/glifi/$1.svg');
+
 /** Il titolo poetico che va in pagina è la parte dopo il "·". */
 function descrittore(titolo) {
   const i = (titolo || '').indexOf('·');
@@ -98,7 +101,7 @@ const footerHtml = assoluti(ritaglia(croceMaya, '<footer', '</footer>', 'il foot
 function pagina(k) {
   const slug = slugKin(k.tono, k.nome_glifo_yucateco);
   const url = `${SITO}/kin/${slug}`;
-  const og = `${SITO}/kin/og/${slug}.jpg`;
+  const og = `${SITO}/kin/card/${slug}.jpg`;
   const nome = `${k.tono} ${k.nome_glifo_yucateco}`;
   const frase = descrittore(k.titolo_kin);
   const titoloPagina = `${nome} · Il mio Kin del Cuore`;
@@ -170,7 +173,7 @@ function pagina(k) {
     background:radial-gradient(circle at 50% 42%,#16332F 0%,#0C1F22 66%,#08181A 100%);
     box-shadow:0 0 0 2px rgba(229,152,86,.75),0 0 0 11px rgba(18,40,43,.7),0 24px 70px rgba(0,0,0,.45),inset 0 0 60px rgba(0,0,0,.45)}
   .kc-portale::before{content:'';position:absolute;inset:18px;border-radius:50%;border:1px solid rgba(219,231,236,.12)}
-  .kc-portale img{width:72%;height:72%;object-fit:contain;filter:invert(1) brightness(1.4);mix-blend-mode:screen}
+  .kc-portale img{width:72%;height:72%;object-fit:contain}
   .kc-kin{font-family:var(--display);font-weight:330;font-size:clamp(4rem,10vw,7rem);line-height:.9;letter-spacing:-.01em}
   .kc-kin em{font-style:italic;color:var(--salt)}
   .kc-frase{font-family:var(--display);font-style:italic;font-weight:330;font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.22;
@@ -215,7 +218,7 @@ ${navHtml}
       </div>
       <div>
         <div class="kc-portale">
-          ${k.immagine_glifo_url ? `<img src="${esc(k.immagine_glifo_url)}" alt="Glifo maya ${esc(k.nome_glifo_yucateco)}" width="300" height="300" loading="eager" decoding="async">` : ''}
+          ${k.immagine_glifo_url ? `<img src="${esc(glifoNostro(k.immagine_glifo_url))}" alt="Glifo maya ${esc(k.nome_glifo_yucateco)}" width="300" height="300" loading="eager" decoding="async">` : ''}
         </div>
       </div>
     </div>
@@ -303,7 +306,7 @@ const righe = await r.json();
 if (righe.length !== 260) throw new Error(`Attese 260 righe, ricevute ${righe.length}`);
 
 const dirKin = join(RADICE, 'kin');
-const dirOg = join(dirKin, 'og');
+const dirOg = join(dirKin, 'card');
 mkdirSync(dirOg, { recursive: true });
 
 const slugs = new Set();
@@ -327,5 +330,5 @@ for (const k of righe) {
 
 console.log(`  ${righe.length} pagine scritte in kin/`);
 if (ogDir) {
-  console.log(`  ${ogFatte} immagini OG scritte in kin/og/` + (ogMancanti.length ? `  (MANCANTI: ${ogMancanti.join(', ')})` : ''));
+  console.log(`  ${ogFatte} immagini OG scritte in kin/card/` + (ogMancanti.length ? `  (MANCANTI: ${ogMancanti.join(', ')})` : ''));
 }

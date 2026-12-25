@@ -1517,7 +1517,8 @@
           const img = document.createElement('img');
           img.loading = 'lazy';
           img.alt = kin.nome_glifo_yucateco || '';
-          img.src = kin.immagine_glifo_url;
+          // I glifi sono disegnati da noi (strumenti/glifi.mjs): il nome del file viene dall'indirizzo nel database, che punta ancora ai vecchi PNG con la filigrana (26/12/2026).
+          img.src = kin.immagine_glifo_url.replace(/^.*\/glifi-maya\/(\d\d_[a-z]+)\.png$/, '/images/glifi/$1.svg');
           imgWrap.replaceChildren(img);
         }
       } catch(err){
