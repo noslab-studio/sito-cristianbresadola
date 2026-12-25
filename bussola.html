@@ -1706,6 +1706,9 @@
     el.innerHTML = html;
   }
 
+  // I glifi sono disegnati da noi (strumenti/glifi.mjs): il nome del file viene dall'indirizzo nel database, che punta ancora ai vecchi PNG con la filigrana (26/12/2026).
+  const glifoNostro = u => String(u || '').replace(/^.*\/glifi-maya\/(\d\d_[a-z]+)\.png$/, '/images/glifi/$1.svg');
+
   function escape(str){
     if(!str) return '';
     return String(str)
@@ -1865,7 +1868,7 @@
              aria-label="Apri descrizione di ${escape(g.nome_glifo_yucateco)}"
              style="left:${x}%;top:${y}%;"
              title="${label}">
-          <img src="${escape(g.immagine_glifo_url)}" alt="${escape(g.nome_glifo_yucateco)}" loading="lazy">
+          <img src="${escape(glifoNostro(g.immagine_glifo_url))}" alt="${escape(g.nome_glifo_yucateco)}" loading="lazy">
         </div>
       `;
     }).join('');
@@ -1875,7 +1878,7 @@
     $('tzolkin-grid').innerHTML = allGlyphs.map(g => `
       <div class="tzolkin__cell" data-glyph-num="${g.numero_glifo}" tabindex="0" role="button" aria-label="Apri descrizione di ${escape(g.nome_glifo_yucateco)}">
         <div class="tzolkin__cell-img">
-          <img src="${escape(g.immagine_glifo_url)}" alt="${escape(g.nome_glifo_yucateco)}" loading="lazy">
+          <img src="${escape(glifoNostro(g.immagine_glifo_url))}" alt="${escape(g.nome_glifo_yucateco)}" loading="lazy">
         </div>
         <div class="tzolkin__cell-num">Glifo ${g.numero_glifo}</div>
         <div class="tzolkin__cell-name">${escape(g.nome_glifo_yucateco)}</div>
@@ -1891,7 +1894,7 @@
     if(!g) return;
 
     const modal = $('glyph-modal');
-    $('modal-img').src = g.immagine_glifo_url;
+    $('modal-img').src = glifoNostro(g.immagine_glifo_url);
     $('modal-img').alt = g.nome_glifo_yucateco || '';
     $('modal-num').textContent = `Glifo ${g.numero_glifo}`;
     $('modal-name').textContent = g.nome_glifo_yucateco || '';

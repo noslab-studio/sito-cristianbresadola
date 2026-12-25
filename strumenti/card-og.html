@@ -1,7 +1,7 @@
 <!--
   TEMPLATE DELLA CARD OG DEI 260 KIN (02/09/2026)
   Questa pagina disegna UNA card 1200x630 leggendo i dati del kin dalla
-  tabella bussola_anima_giorni (?kin=N). Le 260 immagini in /kin/og/ sono
+  tabella bussola_anima_giorni (?kin=N). Le 260 immagini in /kin/card/ sono
   fotografie di questa pagina fatte con Chrome headless e poi ridotte da
   strumenti/genera-kin.mjs --og <cartella>.
 
@@ -61,7 +61,6 @@
     border:1px solid rgba(219,231,236,.12)}
   .portale img{
     width:300px; height:300px; object-fit:contain;
-    filter:invert(1) brightness(1.4); mix-blend-mode:screen;
   }
 
   .contenuto{position:absolute; inset:0; padding:64px 76px; display:flex; flex-direction:column; z-index:3}
@@ -160,7 +159,7 @@
     if(desc.length>58) tit.classList.add('lunghissimo');
     else if(desc.length>42) tit.classList.add('lungo');
     const g = document.getElementById('glifo');
-    if(row.immagine_glifo_url){ await new Promise((ok)=>{ g.onload=ok; g.onerror=ok; g.src=row.immagine_glifo_url; }); }
+    if(row.immagine_glifo_url){ await new Promise((ok)=>{ g.onload=ok; g.onerror=ok; g.src=row.immagine_glifo_url.replace(/^.*\/glifi-maya\/(\d\d_[a-z]+)\.png$/, '/images/glifi/$1.svg'); }); }
     document.documentElement.dataset.pronto = '1';
   }catch(e){
     document.body.innerHTML = '<div class="err">'+e.message+'</div>';
