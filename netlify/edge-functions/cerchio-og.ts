@@ -44,7 +44,7 @@ import type { Config, Context } from "@netlify/edge-functions";
 const SB = "https://okasxfvoyihovohlaypz.supabase.co";
 const CHIAVE = "sb_publishable__JK1dgzDVfrFmMETc3z-sA_HjMiueOS";
 const SITO = "https://cristianbresadola.com";
-const OG_GENERICA = SITO + "/images/cerchio-og.png";
+const OG_GENERICA = SITO + "/images/cerchio-og.jpg";
 const VETRINA = "/cerchio-del-druido/";
 // Lo stesso controllo sta in sitemap-cerchio.ts: un indirizzo che qui
 // verrebbe rimandato alla vetrina, nella sitemap non si elenca.
@@ -59,8 +59,8 @@ const DAL_NOSTRO_SB = /^https:\/\/okasxfvoyihovohlaypz\.supabase\.co\//;
 // sono incluse 100 immagini diverse al mese, e il Cerchio ne ha sette.
 // Larghezze e «sizes» stanno anche nei due script, vetrina e articolo.html, e
 // DEVONO restare uguali: se cambiano solo qui, il browser sceglie due misure
-// diverse e la stessa foto si scarica due volte. L'originale resta in src, nei
-// dati strutturati e nell'og:image.
+// diverse e la stessa foto si scarica due volte. L'originale resta in src e nei
+// dati strutturati; per l'og:image vedi perSocial.
 const FOTO_PUBBLICHE = SB + "/storage/v1/object/public/";
 const LARGHEZZE = [400, 700, 900, 1200, 1800];
 const VISTA_SCHEDA = "(min-width:1000px) 343px, (min-width:700px) calc(50vw - 36px), calc(100vw - 42px)";
@@ -118,6 +118,14 @@ function misure(url: string, vista: string): string {
   const ridotta = url.replace("/object/public/", "/render/image/public/");
   const elenco = LARGHEZZE.map((l) => `${ridotta}?width=${l}&quality=75&resize=contain ${l}w`).join(", ");
   return ` srcset="${esc(elenco)}" sizes="${esc(vista)}"`;
+}
+
+// La foto per chi condivide l'articolo (25/12/2026). WhatsApp vuole un'anteprima
+// sotto i 600 KB, e la copertina dei tarocchi ne pesava 3743: si manda la stessa
+// riduzione a 1200 px che usa la pagina, in JPEG a chi non chiede il WebP.
+function perSocial(url: string): string {
+  if (!url.startsWith(FOTO_PUBBLICHE) || url.includes("?")) return url;
+  return url.replace("/object/public/", "/render/image/public/") + "?width=1200&quality=75&resize=contain";
 }
 
 // La risposta di context.next() ha le intestazioni immutabili: se ne fa
@@ -315,14 +323,14 @@ async function articolo(indirizzo: URL, context: Context): Promise<Response> {
     `<meta property="og:url" content="${esc(url)}">`,
     `<meta property="og:title" content="${esc(a.titolo)}">`,
     `<meta property="og:description" content="${esc(descrizione)}">`,
-    `<meta property="og:image" content="${esc(immagine)}">`,
+    `<meta property="og:image" content="${esc(perSocial(immagine))}">`,
     a.pubblicato_at ? `<meta property="article:published_time" content="${esc(a.pubblicato_at)}">` : "",
     a.occhiello ? `<meta property="article:section" content="${esc(a.occhiello)}">` : "",
     `<meta property="article:author" content="Cristian Bresadola">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(a.titolo)}">`,
     `<meta name="twitter:description" content="${esc(descrizione)}">`,
-    `<meta name="twitter:image" content="${esc(immagine)}">`,
+    `<meta name="twitter:image" content="${esc(perSocial(immagine))}">`,
     // Dentro <script> il «<» diventa \u003c: un «</script>» scritto in un
     // titolo chiuderebbe il blocco, e il resto finirebbe nella pagina.
     `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
