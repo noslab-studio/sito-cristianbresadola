@@ -331,20 +331,24 @@ nav.main-nav {
   opacity: 0.5;
 }
 
-/* Testimonials */
-blockquote.testimonial {
-  border-left: 2px solid var(--petrol);
-  padding-left: 1.5rem;
-  font-family: var(--display);
-  font-weight: 300;
-  font-style: italic;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: var(--charcoal-soft);
+/* Le testimonianze della home (22/12/2026). Un quaderno: il titolo e la riga sulla verifica a sinistra, le voci una sotto l'altra a destra, separate da un filo. Sul telefono una colonna sola, nell'ordine titolo, voci, riga. Le voci le scrive la build (strumenti/genera-testimonianze.mjs). Niente corsivo: le citazioni si riconoscono dalle virgolette e dal carattere dei titoli, perché il sito non usa corsivi (26/07/2026). */
+.testi-quaderno { display: grid; row-gap: 2.5rem; grid-template-areas: "titolo" "elenco" "nota"; }
+@media (min-width: 1024px) {
+  .testi-quaderno { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; grid-template-areas: "titolo elenco" "nota elenco"; column-gap: 5rem; row-gap: 2rem; align-items: start; }
 }
-
-.testi-card { transition: all 0.4s ease; }
-.testi-card:hover { transform: translateY(-2px); }
+.testi-quaderno > .testi-titolo { grid-area: titolo; }
+.testi-quaderno > .testi-elenco { grid-area: elenco; }
+.testi-quaderno > .testi-nota { grid-area: nota; display: grid; gap: 1.75rem; }
+.testi-elenco { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(27, 58, 62, 0.2); }
+.testi-elenco > li { padding: 2rem 0; border-bottom: 1px solid rgba(27, 58, 62, 0.2); }
+.testi-voce { font-family: var(--display); font-weight: 300; font-size: 1.2rem; line-height: 1.55; color: var(--charcoal); max-width: 36em; }
+@media (min-width: 768px) { .testi-voce { font-size: 1.35rem; } }
+.testi-firma { margin-top: 0.9rem; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--charcoal-soft); font-weight: 500; }
+.testi-firma a { color: var(--petrol); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.testi-verifica { font-size: 0.9rem; line-height: 1.65; color: var(--charcoal-soft); max-width: 36em; }
+.testi-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.testi-google { font-size: 0.9rem; font-weight: 500; color: var(--petrol); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.testi-google span { display: inline-block; margin-right: 0.35rem; letter-spacing: 0.08em; text-decoration: none; }
 
 /* Discipline card */
 .discipline-card {
@@ -672,3 +676,6 @@ details.faq-item div.faq-answer {
 .hero-ritratto {
   filter: sepia(0.18) contrast(1.04) brightness(1.02);
 }
+
+/* L'ancora della privacy a cui rimandano le due pagine delle testimonianze (22/12/2026): il titolo del punto 2.7 si ferma 7rem sotto il bordo, cioè 2rem sotto la barra. Il scroll-padding-top della barra (in cima a questo file) si somma, quindi qui va tolto; lo 0px vale per una pagina senza barra, dove --testata-h non c'è. */
+#testimonianze { scroll-margin-top: calc(7rem - var(--testata-h, 0px)); }
