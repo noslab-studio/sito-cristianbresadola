@@ -34,10 +34,9 @@
   var K_CONSENSO = 'ildegarda_consenso';
   var K_VISTO = 'ildegarda_gia_aperta';
 
-  // Numero WhatsApp di Cristian, gia' pubblico sul sito. Il messaggio
-  // precompilato e' lo stesso che aveva il vecchio pulsante fluttuante.
+  // Numero WhatsApp di Cristian, gia' pubblico sul sito. Il messaggio precompilato non dice piu' «arrivo dal tuo sito»: il monitor dei lead di NosLab leggeva la parola «sito» come una richiesta di siti web a NosLab. Il codice [CB] in fondo gli dice che la chat parte da cristianbresadola.com: sulla scheda resta solo il sito, mai il testo.
   var WHATSAPP = 'https://wa.me/393396383790?text=' + encodeURIComponent(
-    'Ciao Cristian, arrivo dal tuo sito. Vorrei sapere di piu’ sui tuoi servizi.');
+    'Ciao Cristian, vorrei sapere di piu’ sui tuoi servizi. [CB]');
 
   // Nota di apertura, non è Ildegarda che parla.
   //
