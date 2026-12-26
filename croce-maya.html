@@ -1288,7 +1288,8 @@
 
     const g = $('kin-glifo');
     if (k.immagine_glifo_url) {
-      g.src = k.immagine_glifo_url;
+      // I glifi sono disegnati da noi (strumenti/glifi.mjs): il nome del file viene dall'indirizzo nel database, che punta ancora ai vecchi PNG con la filigrana (26/12/2026).
+      g.src = k.immagine_glifo_url.replace(/^.*\/glifi-maya\/(\d\d_[a-z]+)\.png$/, '/images/glifi/$1.svg');
       g.alt = 'Glifo maya ' + (k.nome_glifo_yucateco || '') + ', kin ' + k.numero_kin;
       g.hidden = false;
     } else { g.hidden = true; }
