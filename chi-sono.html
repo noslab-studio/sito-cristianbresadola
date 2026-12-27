@@ -303,14 +303,38 @@
     position: relative;
     padding-left: 2.5rem;
     padding-bottom: 3.5rem;
-    border-left: 1px solid rgba(27, 58, 62, 0.15);
+    border-left: 0;
   }
   .timeline-item:last-child { padding-bottom: 0; }
+
+  /* IL CAMMINO NON LINEARE (27/12/2026). La linea fra una tappa e l'altra curva appena, come dice il titolo, e si riempie mentre si legge: arriva dove sono arrivati gli occhi, a due terzi dello schermo, e torna indietro se si torna indietro. La muove lo scorrimento, senza script. Chi ha chiesto meno movimento e i browser che non conoscono view-timeline vedono la linea chiara e i punti pieni. */
+  .cammino {
+    position: absolute;
+    left: -10px; top: calc(.3rem + 5px);
+    width: 20px; height: 100%;
+    fill: none; stroke: rgba(27, 58, 62, .2); stroke-width: 1px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .cammino path { vector-effect: non-scaling-stroke; }
+  .timeline-item:last-child .cammino { height: calc(100% - .3rem - 5px); }
+  .cammino-fatto { display: none; stroke: var(--petrol); stroke-width: 1.5px; }
+  @supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .timeline-item { view-timeline: --tappa block; view-timeline-inset: 66% 34%; }
+      .cammino-fatto { display: block; animation: cammino-avanza linear both; animation-timeline: --tappa; animation-range: cover 0% cover 100%; }
+      .timeline-item::before { animation: cammino-arriva linear both; animation-timeline: --tappa; animation-range: cover 0% cover 5%; }
+    }
+  }
+  @keyframes cammino-avanza { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes cammino-arriva { from { background: var(--ivory); box-shadow: inset 0 0 0 1px rgba(27, 58, 62, .45); } }
+
   .timeline-item::before {
     content: '';
     position: absolute;
-    left: -6px;
+    left: -5.5px;
     top: 0.3rem;
+    z-index: 1;
     width: 11px; height: 11px;
     border-radius: 50%;
     background: var(--petrol);
@@ -416,6 +440,13 @@
     stroke-dashoffset: 0; opacity: 1; animation: none;
   }
   .flex.gap-3:hover .segno-pratica { transform: none; }
+}
+
+/* Sulla carta non c'è scorrimento: i segni si stampano già disegnati. */
+@media print {
+  .js-anima .segno-pratica *, .js-anima .segno-visibile .segno-pratica * {
+    stroke-dashoffset: 0; opacity: 1; animation: none;
+  }
 }
 
 /* E se il JavaScript non gira, i segni non restano invisibili per sempre:
@@ -796,6 +827,7 @@
 
         <!-- 01 Accademia Ildegarda -->
         <div class="timeline-item highlight">
+          <svg class="cammino" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C20 33 20 67 10 100"/></svg><svg class="cammino cammino-fatto" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C20 33 20 67 10 100"/></svg>
           <span class="timeline-year">2016–2020</span>
           <h3 class="font-display text-2xl lg:text-3xl text-petrol mb-3">Naturopatia & Medicina Tradizionale Cinese</h3>
           <p class="text-charcoal-soft leading-relaxed mb-3">
@@ -808,6 +840,7 @@
 
         <!-- 02 Fucinalchemica -->
         <div class="timeline-item">
+          <svg class="cammino" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C0 33 0 67 10 100"/></svg><svg class="cammino cammino-fatto" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C0 33 0 67 10 100"/></svg>
           <span class="timeline-year">2020–2023</span>
           <h3 class="font-display text-2xl lg:text-3xl text-petrol mb-3">Psicogenealogia & Costellazioni Familiari</h3>
           <p class="text-charcoal-soft leading-relaxed mb-3">
@@ -820,6 +853,7 @@
 
         <!-- 03 Psicologia -->
         <div class="timeline-item">
+          <svg class="cammino" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C20 33 20 67 10 100"/></svg><svg class="cammino cammino-fatto" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C20 33 20 67 10 100"/></svg>
           <span class="timeline-year">In corso</span>
           <h3 class="font-display text-2xl lg:text-3xl text-petrol mb-3">Psicologia</h3>
           <p class="text-charcoal-soft leading-relaxed">
@@ -829,6 +863,7 @@
 
         <!-- 04 Breuss -->
         <div class="timeline-item">
+          <svg class="cammino" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C0 33 0 67 10 100"/></svg><svg class="cammino cammino-fatto" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C0 33 0 67 10 100"/></svg>
           <span class="timeline-year">Formazione specifica</span>
           <h3 class="font-display text-2xl lg:text-3xl text-petrol mb-3">Massaggio Breuss</h3>
           <p class="text-charcoal-soft leading-relaxed">
@@ -838,6 +873,7 @@
 
         <!-- 05 Altri percorsi -->
         <div class="timeline-item">
+          <svg class="cammino" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C20 33 20 67 10 100"/></svg><svg class="cammino cammino-fatto" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C20 33 20 67 10 100"/></svg>
           <span class="timeline-year">Altri percorsi formativi</span>
           <h3 class="font-display text-2xl lg:text-3xl text-petrol mb-5">Il resto del bagaglio</h3>
           <p class="text-charcoal-soft leading-relaxed mb-5">
@@ -1241,13 +1277,16 @@
   if (!('IntersectionObserver' in window)) return;
   // Da qui in poi si sa rimetterli: solo adesso li si puo' nascondere.
   document.documentElement.classList.add('js-anima');
-  // E una rete: se dopo tre secondi qualcuno non e' ancora stato acceso
-  // (un osservatore che non scatta, una pagina mai scorsa), si smette di
-  // nasconderli. Meglio un disegno comparso senza grazia che un buco.
-  setTimeout(function () {
+  // E una rete: se dopo tre secondi l'osservatore non ha ancora dato segno di
+  // vita si smette di nasconderli. Meglio un disegno comparso senza grazia che
+  // un buco. Il primo avviso arriva subito, anche per i segni fuori schermo, e
+  // spegne la rete: fino al 27/12/2026 scattava comunque, e chi arrivava qui
+  // dopo tre secondi, cioè quasi tutti, trovava i segni già fermi.
+  var rete = setTimeout(function () {
     document.documentElement.classList.remove('js-anima');
   }, 3000);
   var occhio = new IntersectionObserver(function (righe) {
+    clearTimeout(rete);
     righe.forEach(function (r) {
       if (!r.isIntersecting) return;
       r.target.classList.add('segno-visibile');
