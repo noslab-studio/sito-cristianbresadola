@@ -67,7 +67,8 @@ bussola.html            La Bussola dell'Anima (newsletter)
 styles.css              design system: variabili colore e tipografia
 tailwind.css            utility
 ildegarda-widget.js     widget di chat (vedi sotto)
-netlify.toml            header di sicurezza, pretty URLs, cache, redirect 301
+netlify.toml            header di sicurezza, pretty URLs, cache, redirect 301,
+                        e la build: testimonianze, poi CSP
 sitemap.xml             solo le pagine indicizzabili; i lastmod seguono la data
                         dell'ultimo commit che ha toccato il file
 images/ favicons/       risorse statiche
@@ -101,6 +102,19 @@ Per accenderlo su una pagina che ancora non ce l'ha basta una riga prima di
 Si inietta in uno shadow root, quindi non interferisce con gli stili della pagina, e
 chiede il consenso prima di inviare qualunque cosa. Il backend accetta chiamate solo
 dai domini del sito.
+
+---
+
+## Testimonianze
+
+Dal 22/12/2026 la sezione «Testimonianze» della home non si scrive a mano. Le voci le scrive la build, con `strumenti/genera-testimonianze.mjs`, fra i commenti `testimonianze:inizio` e `testimonianze:fine` di `index.html`; lo stesso script riscrive l'elenco dei servizi nelle tendine di `testimonianza.html` e `approva-testimonianza.html`, fra `servizi:inizio` e `servizi:fine`. Quello che sta lì dentro nel repo è la copia di riserva: si correggono i dati nel database, non l'HTML.
+
+- **Come entrano.** Dal link personale `testimonianza.html?t=…` che Cristian manda da Arkana dopo una seduta o un corso, oppure dal modulo aperto, la stessa pagina senza codice, che chiede anche l'email per riconoscere un cliente vero. Nessuna delle due mette niente sul sito.
+- **Come escono.** A ogni testimonianza nuova Cristian riceve un avviso (push di Arkana e Telegram) con il link `approva-testimonianza.html?t=…`. Quando preme «Pubblica», o toglie una testimonianza dal sito, il database chiama il build hook di Netlify e la home si riscrive in un paio di minuti.
+- **Il database.** Tabelle, RPC, avvisi e build hook sono nella migrazione `20261222120000_le_testimonianze.sql` del repo `ildegarda`. La tabella delle testimonianze non si legge con la chiave pubblica: il sito passa solo dalle RPC.
+- **Se Supabase non risponde** durante una build di produzione, la build si ferma e resta online il deploy di prima. Se il database non ha ancora la migrazione, la home tiene le testimonianze del repo. Nelle anteprime e in locale lo script avvisa e va avanti.
+- **Per provarlo senza rete:** `node strumenti/genera-testimonianze.mjs --da prova.json` legge un file con `{"pubblicate": […], "servizi": […]}`; con `--stampa` stampa le voci e non scrive niente.
+- **La riga sotto le testimonianze** dice come le verifico: la chiede il Codice del Consumo (art. 22, comma 4-bis, dal D.Lgs. 26/2023) a chi pubblica recensioni. Se cambia il modo di verificarle, la riga va cambiata, e con lei il punto 2.7 della privacy.
 
 ---
 

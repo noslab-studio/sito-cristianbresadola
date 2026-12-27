@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una testimonianza da leggere · Cristian Bresadola</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- Il codice nell'indirizzo apre la moderazione: non esce mai in un referrer. -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicons/favicon-48x48.png">
+<link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+<!--
+  LA MODERAZIONE DELLE TESTIMONIANZE (22/12/2026). La apre solo Cristian, dal link che gli arriva sul telefono (push di Arkana e Telegram) quando una testimonianza entra o viene riscritta. Il codice nell'indirizzo è di quella testimonianza sola: 64 caratteri a caso, come i link personali dei clienti.
+
+  COSA SI DECIDE. Pubblica, chiedi di cambiarla, non pubblicare; e per una già sul sito, toglila. Le iniziali e il servizio si correggono, il testo no: una testimonianza ritoccata non è più di chi la firma.
+
+  CHI L'HA SCRITTA. Dal link personale lo si sa già. Dal modulo aperto il database cerca l'email fra le schede e dice a chi corrisponde: è un aiuto, non una prova, perché l'email la scrive chi compila, e la pagina lo dice. Se l'email non è in nessuna scheda, si pubblica solo spuntando «La conosco».
+
+  DOPO «PUBBLICA» il database chiama il build hook di Netlify, e la home si riscrive in un paio di minuti. L'email del modulo si cancella in quel momento.
+
+  RPC: testimonianza_da_moderare e modera_testimonianza, migrazione 20261222120000_le_testimonianze.sql nel repo ildegarda.
+-->
+<style>
+  :root{
+    --petrol:#1B3A3E; --petrol-dark:#12282B; --salt-glow:#E59856;
+    --ivory:#EEF3F6; --frost:#DBE7EC; --charcoal:#2A2A2A; --charcoal-soft:#4A4A4A;
+    --bordo-campo:#6B7E85;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* hidden deve vincere sui display:flex delle classi qui sotto: senza, un blocco nascosto dallo script resterebbe a vista. */
+  [hidden]{display:none !important}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    background:var(--ivory); color:var(--charcoal); line-height:1.65;
+    padding:2rem 1rem 4rem;
+  }
+  .foglio{max-width:560px;margin:0 auto;background:#fff;border-radius:10px;
+    padding:2rem 1.6rem 2.2rem;border:1px solid var(--frost)}
+  .marchio{text-align:center;margin-bottom:1.6rem}
+  .marchio a{color:inherit;text-decoration:none;display:inline-block}
+  .marchio img{width:64px;height:auto;display:block;margin:0 auto .7rem}
+  .marchio .mestiere{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#5A6957}
+  .torna{max-width:560px;margin:0 auto .7rem;font-size:.9rem}
+  .torna a{color:var(--petrol);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;padding:.35rem 0}
+  .torna a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--petrol);outline-offset:2px;border-radius:4px}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:1.65rem;
+    line-height:1.25;color:var(--petrol);margin-bottom:1rem}
+  h1:focus{outline:none}
+  p{margin-bottom:.9rem}
+  a{color:var(--petrol)}
+  .fine{font-size:.9rem;color:var(--charcoal-soft)}
+
+  .voce{font-family:Georgia,'Times New Roman',serif;font-size:1.15rem;line-height:1.6;
+    padding:1rem 1.1rem;background:var(--ivory);border-radius:8px;margin:1.2rem 0 .5rem;white-space:pre-line}
+  .campo{margin-top:1.2rem}
+  .campo label{display:block;font-weight:600;color:var(--petrol);margin-bottom:.35rem}
+  .campo input,.campo select,.campo textarea{display:block;width:100%;font:inherit;font-size:1rem;
+    color:var(--charcoal);background:#fff;border:1px solid var(--bordo-campo);border-radius:8px;padding:.65rem .8rem}
+  .campo textarea{min-height:7rem;resize:vertical}
+  .aiuto{display:block;font-size:.85rem;color:var(--charcoal-soft);margin-top:.35rem}
+  .casella{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem 1rem;
+    border:1px solid var(--frost);border-radius:8px;margin-top:1.2rem;cursor:pointer}
+  .casella input{margin-top:.2rem;width:20px;height:20px;flex-shrink:0;accent-color:var(--petrol)}
+
+  button{font:inherit;cursor:pointer;border-radius:8px}
+  .bottoni{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+  .primo{padding:.8rem 1.2rem;border:0;background:var(--salt-glow);color:var(--petrol-dark);font-weight:700}
+  .secondo{padding:.75rem 1rem;border:1px solid var(--petrol);background:#fff;color:var(--petrol);font-weight:600}
+  button[aria-disabled="true"]{opacity:.6;cursor:default}
+
+  .avviso{padding:.85rem 1rem;border-radius:8px;margin:1rem 0;font-size:.92rem}
+  .avviso p:last-child{margin-bottom:0}
+  .avviso.male{background:#FBEAEA;color:#8C1C12;border-left:3px solid #8C1C12}
+  .avviso.bene{background:#E8F0EA;color:#2D5139;border-left:3px solid #2D5139}
+  .avviso.nota{background:var(--ivory);color:var(--charcoal);border-left:3px solid var(--petrol)}
+  .avviso blockquote{margin:.5rem 0 .7rem;padding-left:.8rem;border-left:2px solid var(--bordo-campo)}
+  #caricamento{text-align:center;color:var(--charcoal-soft);padding:2rem 0}
+</style>
+</head>
+<body>
+<nav class="torna" aria-label="Sito">
+  <a href="/"><span aria-hidden="true">&larr;</span> Torna al sito</a>
+</nav>
+<main class="foglio">
+  <div class="marchio">
+    <!-- Il nome del link viene dal suo contenuto, così contiene anche la scritta che si vede (WCAG 2.5.3): chi lo comanda a voce dice quello che legge. -->
+    <a href="/">
+      <img src="/images/cerchio-logo-256.png" alt="Cristian Bresadola, torna alla home del sito" width="64" height="64">
+      <div class="mestiere">Naturopata &middot; Riflessologo</div>
+    </a>
+  </div>
+
+  <div id="caricamento">Un momento…</div>
+
+  <div id="rotto" hidden>
+    <h1 id="rotto-titolo" tabindex="-1">Non la trovo</h1>
+    <p id="rotto-testo">Questa testimonianza non c'è più: forse è stata ritirata.</p>
+  </div>
+
+  <div id="pagina" hidden>
+    <h1 id="titolo" tabindex="-1">Una testimonianza da leggere</h1>
+    <p id="provenienza"></p>
+    <p id="email-riga" hidden>Email: <a id="email-link" href="#"></a></p>
+
+    <blockquote class="voce" id="testo"></blockquote>
+    <p class="fine">Il testo non si modifica: se va cambiato, chiedilo a chi l'ha scritto.</p>
+
+    <div id="stato" class="avviso nota" hidden></div>
+
+    <form id="decisione" novalidate>
+      <div class="campo">
+        <label for="f-iniziali">Iniziali</label>
+        <input id="f-iniziali" name="iniziali" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="aiuto-iniziali">
+        <span class="aiuto" id="aiuto-iniziali">Da una a tre lettere. Correggile se chi ha scritto ha messo il nome.</span>
+      </div>
+
+      <div class="campo">
+        <label for="f-servizio">Servizio</label>
+        <select id="f-servizio" name="servizio">
+            <!-- servizi:inizio · le voci le riscrive strumenti/genera-testimonianze.mjs a ogni build, dalla tabella testimonianze_servizi -->
+            <option value="riflessologia">Riflessologia plantare</option>
+            <option value="croce_maya">Consulto Croce Maya</option>
+            <option value="fiori_di_bach">Fiori di Bach</option>
+            <option value="naturopatia">Consulenza naturopatica</option>
+            <option value="idroterapia">Idroterapia</option>
+            <option value="massaggio_olistico">Massaggio olistico</option>
+            <option value="tecnica_metamorfica">Tecnica metamorfica</option>
+            <option value="formazione">Corso di formazione</option>
+            <!-- servizi:fine -->
+        </select>
+      </div>
+
+      <label class="casella" id="casella-conosciuta" hidden>
+        <input type="checkbox" id="c-conosciuta">
+        <span>La conosco, è stata da me</span>
+      </label>
+
+      <div class="bottoni" id="bottoni-decisione">
+        <button type="button" class="primo" id="pubblica">Pubblica</button>
+        <button type="button" class="secondo" id="riformula">Chiedi di cambiarla</button>
+        <button type="button" class="secondo" id="scarta">Non pubblicare</button>
+      </div>
+
+      <div id="pannello-nota" hidden>
+        <div class="campo">
+          <label for="f-nota">Cosa va cambiato</label>
+          <textarea id="f-nota" name="nota" maxlength="600" aria-describedby="aiuto-nota"></textarea>
+          <span class="aiuto" id="aiuto-nota">La persona lo legge sopra il suo testo.</span>
+        </div>
+        <div class="bottoni">
+          <button type="button" class="primo" id="manda-nota">Manda la richiesta</button>
+          <button type="button" class="secondo" id="annulla-nota">Lascia stare</button>
+        </div>
+      </div>
+
+      <div class="bottoni" id="bottoni-sul-sito" hidden>
+        <button type="button" class="secondo" id="togli">Toglila dal sito</button>
+      </div>
+
+      <div id="errore" class="avviso male" role="alert" hidden></div>
+    </form>
+  </div>
+
+  <div id="fatto" hidden>
+    <h1 id="fatto-titolo" tabindex="-1">Fatto</h1>
+    <div class="avviso bene" id="fatto-testo"></div>
+    <p id="fatto-email" hidden></p>
+  </div>
+</main>
+
+<script type="module">
+const SUPABASE_URL = 'https://okasxfvoyihovohlaypz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable__JK1dgzDVfrFmMETc3z-sA_HjMiueOS';
+const ATTESA_MASSIMA_MS = 15000;
+const $ = (id) => document.getElementById(id);
+const token = new URLSearchParams(location.search).get('t') || '';
+let t = null;
+let inCorso = false;
+
+async function rpc(nome, argomenti) {
+  const taglio = new AbortController();
+  const timer = setTimeout(() => taglio.abort(), ATTESA_MASSIMA_MS);
+  let r;
+  try {
+    r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${nome}`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(argomenti),
+      signal: taglio.signal,
+    });
+  } catch (e) {
+    throw new Error('Non riesco a raggiungere il server: controlla la connessione e riprova.');
+  } finally {
+    clearTimeout(timer);
+  }
+  let corpo = null;
+  try { corpo = await r.json(); } catch (e) { corpo = null; }
+  if (!r.ok) throw new Error((corpo && corpo.code === '22023' && corpo.message) || `Il server ha risposto con un errore (codice ${r.status}). Riprova fra un minuto.`);
+  return corpo;
+}
+
+function mostra(id) {
+  for (const s of ['caricamento', 'rotto', 'pagina', 'fatto']) $(s).hidden = (s !== id);
+}
+
+const giorno = (iso) => {
+  const d = new Date(iso);
+  const conAnno = d.getFullYear() !== new Date().getFullYear();
+  return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: conAnno ? 'numeric' : undefined, timeZone: 'Europe/Rome' });
+};
+// «Giulia M.» finisce già col punto: la frase non ne aggiunge un secondo.
+const conPunto = (frase) => (frase.endsWith('.') ? frase : frase + '.');
+
+function avviso(righe, citazione) {
+  const box = $('stato');
+  box.replaceChildren();
+  // «§» segna il posto della citazione (la nota di Cristian), sempre come testo.
+  for (const r of righe) {
+    if (r === '§') {
+      if (!citazione) continue;
+      const q = document.createElement('blockquote');
+      q.textContent = citazione;
+      box.append(q);
+    } else {
+      const p = document.createElement('p');
+      p.textContent = r;
+      box.append(p);
+    }
+  }
+  box.hidden = false;
+}
+
+function disegna() {
+  // Da dove viene, e chi l'ha scritta per quanto se ne sa.
+  if (t.provenienza === 'invito') {
+    $('provenienza').textContent = conPunto(`Dal link personale di ${t.scheda || 'una persona che hai invitato'}`);
+  } else if (t.provenienza === 'storica') {
+    $('provenienza').textContent = 'Una delle tre testimonianze che erano già sul sito prima del modulo.';
+  } else if (t.scheda) {
+    $('provenienza').textContent = `Dal modulo del sito. ${conPunto(`L'email corrisponde alla scheda di ${t.scheda}`)} L'email la scrive chi compila: se non te l'aspettavi, chiedi conferma prima di pubblicare.`;
+  } else {
+    $('provenienza').textContent = "Dal modulo del sito. L'email non è in nessuna scheda.";
+  }
+  if (t.email) {
+    $('email-link').textContent = t.email;
+    $('email-link').href = 'mailto:' + t.email;
+    $('email-riga').hidden = false;
+  }
+  // La casella serve solo quando nessuno ha riconosciuto chi scrive: dal modulo, con un'email che non è in nessuna scheda.
+  $('casella-conosciuta').hidden = !(t.provenienza === 'modulo' && !t.scheda);
+
+  $('testo').textContent = `«${t.testo}»`;
+  $('f-iniziali').value = t.iniziali || '';
+  $('f-servizio').value = t.servizio;
+
+  const sulSito = t.stato === 'pubblicata';
+  $('bottoni-decisione').hidden = sulSito;
+  $('bottoni-sul-sito').hidden = !sulSito;
+  $('f-iniziali').disabled = sulSito;
+  $('f-servizio').disabled = sulSito;
+  if (sulSito) avviso([`È sul sito dal ${giorno(t.pubblicata_at)}.`]);
+  else if (t.stato === 'da_riformulare') avviso(['Hai chiesto di cambiarla:', '§', 'Quando arriva la nuova versione ti avviso di nuovo.'], t.nota);
+  else if (t.stato === 'scartata') avviso(['Avevi deciso di non pubblicarla. Puoi ancora cambiare idea: fra trenta giorni dalla decisione si cancella da sola.']);
+}
+
+function fatto(titolo, testo) {
+  $('fatto-titolo').textContent = titolo;
+  $('fatto-testo').textContent = testo;
+  mostra('fatto');
+  $('fatto-titolo').focus();
+}
+
+async function decidi(azione, bottone, extra = {}) {
+  if (inCorso) return;
+  inCorso = true;
+  $('errore').hidden = true;
+  bottone.setAttribute('aria-disabled', 'true');
+  try {
+    await rpc('modera_testimonianza', {
+      p_token: token, p_azione: azione,
+      p_iniziali: $('f-iniziali').value.trim() || null,
+      p_servizio: $('f-servizio').value || null,
+      p_nota: null,
+      p_conosciuta: $('c-conosciuta').checked,
+      ...extra,
+    });
+    return true;
+  } catch (e) {
+    $('errore').textContent = e.message;
+    $('errore').hidden = false;
+    return false;
+  } finally {
+    inCorso = false;
+    bottone.removeAttribute('aria-disabled');
+  }
+}
+
+$('pubblica').addEventListener('click', async () => {
+  if (await decidi('pubblica', $('pubblica'))) fatto('Pubblicata', 'Il sito si aggiorna da solo in un paio di minuti.');
+});
+$('scarta').addEventListener('click', async () => {
+  if (await decidi('scarta', $('scarta'))) fatto('Non la pubblichi', 'Se cambi idea la ritrovi a questo link per trenta giorni, poi si cancella da sola.');
+});
+$('togli').addEventListener('click', async () => {
+  if (await decidi('togli', $('togli'))) fatto('Tolta dal sito', 'Il sito si aggiorna da solo in un paio di minuti.');
+});
+$('riformula').addEventListener('click', () => {
+  $('bottoni-decisione').hidden = true;
+  $('pannello-nota').hidden = false;
+  $('f-nota').focus();
+});
+$('annulla-nota').addEventListener('click', () => {
+  $('pannello-nota').hidden = true;
+  $('bottoni-decisione').hidden = false;
+  $('riformula').focus();
+});
+$('manda-nota').addEventListener('click', async () => {
+  const nota = $('f-nota').value.trim();
+  if (!(await decidi('riformula', $('manda-nota'), { p_nota: nota }))) return;
+  if (t.provenienza === 'invito') {
+    fatto('Richiesta mandata', 'La persona la legge sopra il suo testo quando riapre il link.');
+  } else {
+    // Dal modulo non c'è un link da riaprire: la richiesta la porta un'email, già scritta.
+    fatto('Richiesta salvata', "Dal modulo non c'è un link da riaprire: la richiesta va scritta all'email di chi l'ha mandata.");
+    const a = document.createElement('a');
+    a.href = `mailto:${t.email}?subject=${encodeURIComponent('La tua testimonianza')}&body=${encodeURIComponent(`Grazie per la testimonianza. Prima di pubblicarla ti chiedo di cambiare una cosa: ${nota}\n\nPuoi rimandarla da qui: https://cristianbresadola.com/testimonianza\n\nCristian`)}`;
+    a.textContent = `Scrivi a ${t.email}`;
+    $('fatto-email').replaceChildren(a);
+    $('fatto-email').hidden = false;
+  }
+});
+
+if (!/^[0-9a-f]{64}$/.test(token)) {
+  mostra('rotto');
+} else {
+  try {
+    t = await rpc('testimonianza_da_moderare', { p_token: token });
+    if (!t || !t.trovata) { mostra('rotto'); }
+    else { disegna(); mostra('pagina'); $('titolo').focus(); }
+  } catch (e) {
+    $('rotto-titolo').textContent = 'Non riesco a leggerla';
+    $('rotto-testo').textContent = e.message;
+    mostra('rotto');
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lascia una testimonianza · Cristian Bresadola</title>
+<meta name="description" content="Se hai fatto con me una seduta, un consulto o un corso, puoi scrivere qui com'è andata. La leggo io prima che vada sul sito, firmata solo con le tue iniziali.">
+<link rel="canonical" href="https://cristianbresadola.com/testimonianza.html">
+<meta name="robots" content="noindex, nofollow">
+<!-- Il link personale porta un codice nell'indirizzo: nessun referrer, a nessuno, nemmeno al sito stesso. -->
+<meta name="referrer" content="no-referrer">
+<!-- L'anteprima del link, come per consenso.html e prenota.html: il link personale arriva su WhatsApp, e senza titolo e immagine sembra un link sospetto. og:url è l'indirizzo senza il codice. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cristian Bresadola">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://cristianbresadola.com/testimonianza.html">
+<meta property="og:title" content="Lascia una testimonianza · Cristian Bresadola">
+<meta property="og:description" content="Qualche riga su com'è andata, firmata solo con le tue iniziali. La leggo io prima che vada sul sito.">
+<meta property="og:image" content="https://cristianbresadola.com/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lascia una testimonianza · Cristian Bresadola">
+<meta name="twitter:description" content="Qualche riga su com'è andata, firmata solo con le tue iniziali. La leggo io prima che vada sul sito.">
+<meta name="twitter:image" content="https://cristianbresadola.com/images/og-image.jpg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicons/favicon-48x48.png">
+<link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+<!--
+  LA PAGINA DELLE TESTIMONIANZE (22/12/2026). Una pagina, due porte.
+
+  SENZA CODICE è il modulo aperto, quello del pulsante nella home: testo, iniziali, servizio ed email. L'email serve solo a Cristian per riconoscere un cliente vero prima di pubblicare, e il database la cancella appena lui decide.
+
+  CON IL CODICE (?t=…, 64 caratteri) è il link personale che Cristian manda da Arkana dopo una seduta o un corso. Il link è già la prova che la persona è stata da lui: niente email, niente servizio da scegliere. Riaprendolo si vede a che punto è la testimonianza, si corregge se Cristian ha chiesto di cambiare qualcosa, e la si ritira.
+
+  NIENTE COMPARE SUL SITO da qui. La pagina scrive nel database con le RPC della migrazione 20261222120000_le_testimonianze.sql (repo ildegarda); Cristian legge dal link di moderazione, e solo quando preme «Pubblica» la build di Netlify riscrive la home (strumenti/genera-testimonianze.mjs).
+
+  CONTRO LO SPAM: il campo trappola, un tempo minimo di compilazione e, dal lato server, il limitatore con tre tetti. Nessun CAPTCHA di terzi. Un invio fermato dalla trappola o dal tempo riceve il grazie e non parte: a un programma non si spiega perché.
+
+  La cornice è quella di prenota.html e consenso.html: un foglio, il ritorno al sito in cima, i caratteri di sistema.
+-->
+<style>
+  :root{
+    --petrol:#1B3A3E; --petrol-dark:#12282B; --salt-glow:#E59856;
+    --salt-glow-deep:#A65D22; --forest:#2D5139;
+    --ivory:#EEF3F6; --frost:#DBE7EC; --charcoal:#2A2A2A; --charcoal-soft:#4A4A4A;
+    /* Il bordo dei campi: 3:1 sul bianco (WCAG 1.4.11), il frost delle cornici si vedrebbe appena. */
+    --bordo-campo:#6B7E85;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* hidden deve vincere sui display:flex delle classi qui sotto: senza, un blocco nascosto dallo script resterebbe a vista. */
+  [hidden]{display:none !important}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    background:var(--ivory); color:var(--charcoal); line-height:1.65;
+    padding:2rem 1rem 4rem;
+  }
+  .foglio{max-width:560px;margin:0 auto;background:#fff;border-radius:10px;
+    padding:2rem 1.6rem 2.2rem;border:1px solid var(--frost)}
+  .marchio{text-align:center;margin-bottom:1.6rem}
+  .marchio a{color:inherit;text-decoration:none;display:inline-block}
+  .marchio img{width:64px;height:auto;display:block;margin:0 auto .7rem}
+  .marchio .mestiere{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#5A6957}
+  .torna{max-width:560px;margin:0 auto .7rem;font-size:.9rem}
+  .torna a{color:var(--petrol);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;padding:.35rem 0}
+  .torna a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--petrol);outline-offset:2px;border-radius:4px}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:1.65rem;
+    line-height:1.25;color:var(--petrol);margin-bottom:1rem}
+  h1:focus{outline:none}
+  p{margin-bottom:.9rem}
+  a{color:var(--petrol)}
+  .fine{font-size:.9rem;color:var(--charcoal-soft)}
+
+  .campo{margin-top:1.3rem}
+  .campo label{display:block;font-weight:600;color:var(--petrol);margin-bottom:.35rem}
+  .campo input,.campo select,.campo textarea{display:block;width:100%;font:inherit;font-size:1rem;
+    color:var(--charcoal);background:#fff;border:1px solid var(--bordo-campo);border-radius:8px;padding:.65rem .8rem}
+  .campo textarea{min-height:9.5rem;resize:vertical;line-height:1.55}
+  .campo [aria-invalid="true"]{border-color:#8C1C12;border-width:2px}
+  .aiuto{display:block;font-size:.85rem;color:var(--charcoal-soft);margin-top:.35rem}
+  .contatore{text-align:right}
+  .errore-campo{display:block;font-size:.88rem;color:#8C1C12;font-weight:600;margin-top:.35rem}
+
+  .casella{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem 1rem;
+    border:1px solid var(--frost);border-radius:8px;margin-top:.8rem;cursor:pointer;font-size:.92rem}
+  .casella:first-of-type{margin-top:1.6rem}
+  .casella input{margin-top:.2rem;width:20px;height:20px;flex-shrink:0;accent-color:var(--petrol)}
+  .casella.errata{border-color:#8C1C12;border-width:2px}
+
+  button{font:inherit;cursor:pointer;border-radius:8px}
+  .primo{display:block;width:100%;padding:.9rem;border:0;background:var(--salt-glow);
+    color:var(--petrol-dark);font-size:1rem;font-weight:700;margin-top:1.4rem}
+  .secondo{padding:.7rem 1rem;border:1px solid var(--petrol);background:#fff;color:var(--petrol);font-size:.95rem;font-weight:600}
+  button[aria-disabled="true"]{opacity:.6;cursor:default}
+  .bottoni{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+
+  .avviso{padding:.85rem 1rem;border-radius:8px;margin:0 0 1.2rem;font-size:.92rem}
+  .avviso p:last-child{margin-bottom:0}
+  .avviso.male{background:#FBEAEA;color:#8C1C12;border-left:3px solid #8C1C12}
+  .avviso.bene{background:#E8F0EA;color:#2D5139;border-left:3px solid #2D5139}
+  .avviso.nota{background:var(--ivory);color:var(--charcoal);border-left:3px solid var(--petrol)}
+  .avviso blockquote{margin:.5rem 0 .7rem;padding-left:.8rem;border-left:2px solid var(--bordo-campo);color:var(--charcoal)}
+  .ritiro{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--frost)}
+  .ns-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;overflow:hidden}
+  /* Alta quanto lo schermo: mentre l'invito si carica il piede resta fuori vista, e quando arriva il modulo non salta (CLS da 0,099 a 0 al telefono). */
+  #caricamento{text-align:center;color:var(--charcoal-soft);padding:2rem 0;min-height:100vh;min-height:100svh}
+</style>
+</head>
+<body>
+<nav class="torna" aria-label="Sito">
+  <a href="/"><span aria-hidden="true">&larr;</span> Torna al sito</a>
+</nav>
+<main class="foglio">
+  <div class="marchio">
+    <!-- Il nome del link viene dal suo contenuto, così contiene anche la scritta che si vede (WCAG 2.5.3): chi lo comanda a voce dice quello che legge. -->
+    <a href="/">
+      <img src="/images/cerchio-logo-256.png" alt="Cristian Bresadola, torna alla home del sito" width="64" height="64">
+      <div class="mestiere">Naturopata &middot; Riflessologo</div>
+    </a>
+  </div>
+
+  <div id="caricamento" hidden>Un momento…</div>
+
+  <!-- La pagina nasce come modulo aperto, già visibile: chi arriva dal pulsante della home non aspetta niente. Con un codice nell'indirizzo lo script la ridisegna dopo aver chiesto al database. -->
+  <div id="pagina">
+    <h1 id="titolo" tabindex="-1">Lascia una testimonianza</h1>
+    <p id="attacco">Se hai fatto con me una seduta, un consulto o un corso, puoi scrivere qui com'è andata. La leggo io prima che vada sul sito, firmata solo con le tue iniziali e il servizio. L'email serve a me per riconoscerti e non compare da nessuna parte.</p>
+
+    <div id="stato" class="avviso nota" hidden></div>
+
+    <noscript><p class="avviso nota">Per mandare la testimonianza da qui serve JavaScript. Se è spento puoi scrivermela a <a href="mailto:info@cristianbresadola.com">info@cristianbresadola.com</a>.</p></noscript>
+
+    <form id="modulo" novalidate>
+      <div class="campo">
+        <label for="f-testo">Com'è andata</label>
+        <textarea id="f-testo" name="testo" maxlength="600" required aria-describedby="aiuto-testo contatore-testo"></textarea>
+        <span class="aiuto contatore" id="contatore-testo">0 su 600 caratteri</span>
+        <span class="aiuto" id="aiuto-testo">Da 30 a 600 caratteri. Il testo sarà pubblico: lascia fuori i nomi di malattie, di farmaci e di altre persone. Le frasi che parlano di guarire da una malattia non le posso pubblicare, perché la naturopatia non è una professione sanitaria e non tratta malattie.</span>
+        <span class="errore-campo" id="errore-testo" hidden></span>
+      </div>
+
+      <div class="campo">
+        <label for="f-iniziali">Le tue iniziali</label>
+        <input id="f-iniziali" name="iniziali" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="aiuto-iniziali">
+        <span class="aiuto" id="aiuto-iniziali">Per esempio G.M. Sul sito compaiono solo queste, mai il nome.</span>
+        <span class="errore-campo" id="errore-iniziali" hidden></span>
+      </div>
+
+      <div id="solo-modulo">
+        <div class="campo">
+          <label for="f-servizio">Il servizio</label>
+          <select id="f-servizio" name="servizio" required aria-describedby="aiuto-servizio">
+            <option value="">Scegli il servizio</option>
+            <!-- servizi:inizio · le voci le riscrive strumenti/genera-testimonianze.mjs a ogni build, dalla tabella testimonianze_servizi -->
+            <option value="riflessologia">Riflessologia plantare</option>
+            <option value="croce_maya">Consulto Croce Maya</option>
+            <option value="fiori_di_bach">Fiori di Bach</option>
+            <option value="naturopatia">Consulenza naturopatica</option>
+            <option value="idroterapia">Idroterapia</option>
+            <option value="massaggio_olistico">Massaggio olistico</option>
+            <option value="tecnica_metamorfica">Tecnica metamorfica</option>
+            <option value="formazione">Corso di formazione</option>
+            <!-- servizi:fine -->
+          </select>
+          <span class="aiuto" id="aiuto-servizio">Compare accanto alle iniziali.</span>
+          <span class="errore-campo" id="errore-servizio" hidden></span>
+        </div>
+
+        <div class="campo">
+          <label for="f-email">La tua email</label>
+          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required aria-describedby="aiuto-email">
+          <span class="aiuto" id="aiuto-email">Serve solo a me, per riconoscerti fra le persone che seguo. Non la pubblico e la cancello appena ho deciso.</span>
+          <span class="errore-campo" id="errore-email" hidden></span>
+        </div>
+      </div>
+
+      <label class="casella" id="casella-pubblicazione">
+        <input type="checkbox" id="c-pubblicazione" required>
+        <span>Acconsento a che questo testo compaia su cristianbresadola.com, firmato con le mie iniziali e il servizio. So che posso ritirarlo quando voglio, e che allora Cristian lo toglie dal sito e dal suo archivio.</span>
+      </label>
+      <label class="casella" id="casella-privacy">
+        <input type="checkbox" id="c-privacy" required>
+        <span>Ho letto <a href="/privacy-policy.html#testimonianze">l'informativa sulla privacy</a>, al punto «Le testimonianze».</span>
+      </label>
+      <span class="errore-campo" id="errore-caselle" hidden></span>
+
+      <!-- Il campo trappola: invisibile e fuori dal giro del tabulatore, lo riempie solo un programma. -->
+      <div class="ns-hp" aria-hidden="true">
+        <label for="f-sito">Il tuo sito</label>
+        <input id="f-sito" name="sito_web" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div id="errore" class="avviso male" role="alert" hidden></div>
+      <button type="submit" class="primo" id="invia">Manda la testimonianza</button>
+    </form>
+
+    <div id="ritiro" class="ritiro" hidden>
+      <button type="button" class="secondo" id="ritira">Ritira la mia testimonianza</button>
+      <!-- Il gruppo prende il nome dalla domanda: chi arriva sul pulsante con un lettore di schermo sente anche che cosa sta confermando. -->
+      <div id="conferma-ritiro" role="group" aria-labelledby="domanda-ritiro" hidden>
+        <p id="domanda-ritiro">La tolgo dal sito e la cancello. Confermi?</p>
+        <div class="bottoni">
+          <button type="button" class="secondo" id="ritira-si">Sì, ritirala</button>
+          <button type="button" class="secondo" id="ritira-no">No, lasciala</button>
+        </div>
+      </div>
+      <div id="errore-ritiro" class="avviso male" role="alert" hidden></div>
+    </div>
+  </div>
+
+  <div id="fatto" hidden>
+    <h1 id="grazie" tabindex="-1">Grazie, è arrivata</h1>
+    <div class="avviso bene" id="fatto-testo"></div>
+    <p class="fine">A presto,<br>Cristian</p>
+  </div>
+</main>
+
+<script type="module">
+const SUPABASE_URL = 'https://okasxfvoyihovohlaypz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable__JK1dgzDVfrFmMETc3z-sA_HjMiueOS';
+// La versione dei testi di consenso: parte con la testimonianza, e il database rifiuta quelle che non conosce. Se cambiano le caselle o il punto 2.7 della privacy, cambia qui e nella funzione testimonianze_controlla.
+const VERSIONE = 'testimonianze-2026-12';
+const ATTESA_MASSIMA_MS = 15000;
+// Sotto questo tempo il modulo aperto non l'ha compilato una persona: 30 caratteri, le iniziali, il servizio, l'email e due caselle non si fanno in cinque secondi.
+const TEMPO_MINIMO_MS = 5000;
+const EMAIL_COME_IL_DATABASE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+const $ = (id) => document.getElementById(id);
+const token = new URLSearchParams(location.search).get('t') || '';
+// modo: 'aperto' (modulo del sito) oppure 'invito' (link personale). Si decide dopo aver chiesto al database.
+let modo = 'aperto';
+let apertoDa = performance.now();
+let eraPubblicata = false;
+let invioInCorso = false;
+
+// Niente SDK: una POST alle API REST, con un tempo massimo. Gli errori del database (codice 22023, e PT429 per il freno) arrivano col loro messaggio in italiano, scritto per chi compila.
+async function rpc(nome, argomenti) {
+  const taglio = new AbortController();
+  const timer = setTimeout(() => taglio.abort(), ATTESA_MASSIMA_MS);
+  let r;
+  try {
+    r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${nome}`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(argomenti),
+      signal: taglio.signal,
+    });
+  } catch (e) {
+    const rete = new Error('Non riesco a raggiungere il server: controlla la connessione e riprova.');
+    rete.rete = true;
+    throw rete;
+  } finally {
+    clearTimeout(timer);
+  }
+  let corpo = null;
+  try { corpo = await r.json(); } catch (e) { corpo = null; }
+  if (!r.ok) {
+    const scritto = corpo && (corpo.code === '22023' || corpo.code === 'PT429') && corpo.message;
+    throw new Error(scritto || 'Non sono riuscito a salvarla. Riprova fra un minuto, oppure scrivimi a info@cristianbresadola.com.');
+  }
+  return corpo;
+}
+
+function mostra(id) {
+  for (const s of ['caricamento', 'pagina', 'fatto']) $(s).hidden = (s !== id);
+}
+
+// Lo stato della testimonianza, sopra il modulo. Il testo viene dalla pagina o dalla nota di Cristian: sempre come testo, mai come marcatura.
+function avviso(righe, citazione) {
+  const box = $('stato');
+  box.replaceChildren();
+  for (const r of righe) {
+    if (r === '§' && citazione) {
+      const q = document.createElement('blockquote');
+      q.textContent = citazione;
+      box.append(q);
+    } else if (r !== '§') {
+      const p = document.createElement('p');
+      p.textContent = r;
+      box.append(p);
+    }
+  }
+  box.hidden = false;
+}
+
+// ── Errori sui campi ─────────────────────────────────────────────────────────
+// Come nel modulo dei Fiori di Bach: aria-invalid sul campo, il messaggio collegato con aria-describedby solo mentre si vede, e il fuoco sul primo campo da sistemare.
+function segna(campo, id, testo) {
+  campo.setAttribute('aria-invalid', 'true');
+  const el = $(id);
+  el.textContent = testo;
+  el.hidden = false;
+  const ids = (campo.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+  if (!ids.includes(id)) ids.push(id);
+  campo.setAttribute('aria-describedby', ids.join(' '));
+}
+function libera(campo, id) {
+  campo.removeAttribute('aria-invalid');
+  $(id).hidden = true;
+  const ids = (campo.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && x !== id);
+  if (ids.length) campo.setAttribute('aria-describedby', ids.join(' '));
+  else campo.removeAttribute('aria-describedby');
+}
+
+// Le stesse regole del database (testimonianze_controlla), dette prima di partire.
+const iniziali = (v) => v.toUpperCase().replace(/[^A-ZÀ-Ý]/g, '');
+const CONTROLLI = [
+  ['f-testo', 'errore-testo', () => { const n = $('f-testo').value.trim().length; return n >= 30 && n <= 600; }, 'Il testo va da 30 a 600 caratteri.'],
+  ['f-iniziali', 'errore-iniziali', () => { const n = iniziali($('f-iniziali').value).length; return n >= 1 && n <= 3; }, 'Nelle iniziali vanno da una a tre lettere, per esempio G.M.'],
+  ['f-servizio', 'errore-servizio', () => modo !== 'aperto' || $('f-servizio').value !== '', "Scegli il servizio dall'elenco."],
+  ['f-email', 'errore-email', () => modo !== 'aperto' || EMAIL_COME_IL_DATABASE.test($('f-email').value.trim()), "Serve un'email valida: la uso solo per riconoscerti fra le persone che seguo, e non la pubblico."],
+];
+
+function controlla() {
+  let primo = null;
+  for (const [idCampo, idErrore, va, testo] of CONTROLLI) {
+    const campo = $(idCampo);
+    if (va()) libera(campo, idErrore);
+    else { segna(campo, idErrore, testo); primo ??= campo; }
+  }
+  const caselle = [['c-pubblicazione', 'casella-pubblicazione'], ['c-privacy', 'casella-privacy']];
+  const mancanti = caselle.filter(([id]) => !$(id).checked);
+  for (const [id, cornice] of caselle) {
+    const manca = !$(id).checked;
+    $(cornice).classList.toggle('errata', manca);
+    if (manca) { $(id).setAttribute('aria-invalid', 'true'); $(id).setAttribute('aria-describedby', 'errore-caselle'); }
+    else { $(id).removeAttribute('aria-invalid'); $(id).removeAttribute('aria-describedby'); }
+  }
+  $('errore-caselle').textContent = 'Servono tutte e due le caselle: senza il tuo permesso non posso pubblicare niente.';
+  $('errore-caselle').hidden = mancanti.length === 0;
+  if (!primo && mancanti.length) primo = $(mancanti[0][0]);
+  return primo;
+}
+
+// Un errore corretto sparisce mentre si scrive, non al prossimo invio.
+for (const [idCampo, idErrore, va] of CONTROLLI) {
+  const campo = $(idCampo);
+  campo.addEventListener(campo.tagName === 'SELECT' ? 'change' : 'input', () => {
+    if (campo.getAttribute('aria-invalid') === 'true' && va()) libera(campo, idErrore);
+  });
+}
+for (const id of ['c-pubblicazione', 'c-privacy']) {
+  $(id).addEventListener('change', () => { if ($(id).getAttribute('aria-invalid') === 'true') controlla(); });
+}
+
+// Il contatore non è una regione «live»: annunciare ogni lettera sarebbe rumore. Il campo lo cita in aria-describedby.
+function aggiornaContatore() { $('contatore-testo').textContent = `${$('f-testo').value.length} su 600 caratteri`; }
+$('f-testo').addEventListener('input', aggiornaContatore);
+
+function fatto(testo, titolo = 'Grazie, è arrivata') {
+  $('grazie').textContent = titolo;
+  $('fatto-testo').textContent = testo;
+  mostra('fatto');
+  $('grazie').focus();
+}
+
+// ── L'invio ──────────────────────────────────────────────────────────────────
+$('modulo').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  if (invioInCorso) return;
+  $('errore').hidden = true;
+  const daSistemare = controlla();
+  if (daSistemare) { daSistemare.focus(); return; }
+
+  // La trappola piena, o un modulo aperto compilato troppo in fretta: il grazie, e niente parte.
+  if ($('f-sito').value.trim() !== '' || (modo === 'aperto' && performance.now() - apertoDa < TEMPO_MINIMO_MS)) {
+    fatto("La leggo nei prossimi giorni, e se c'è qualcosa da cambiare ti scrivo all'email che mi hai lasciato.");
+    return;
+  }
+
+  const bottone = $('invia');
+  invioInCorso = true;
+  bottone.setAttribute('aria-disabled', 'true');
+  bottone.textContent = 'Un attimo…';
+  const comuni = {
+    p_testo: $('f-testo').value.trim(),
+    p_iniziali: $('f-iniziali').value.trim(),
+    p_consenso_pubblicazione: $('c-pubblicazione').checked,
+    p_consenso_privacy: $('c-privacy').checked,
+    p_versione: VERSIONE,
+  };
+  try {
+    if (modo === 'invito') {
+      await rpc('invia_testimonianza_con_invito', { p_token: token, ...comuni });
+      fatto("La leggo nei prossimi giorni. Se c'è qualcosa da cambiare te lo scrivo qui: riapri questo link quando vuoi per vedere a che punto è.");
+    } else {
+      await rpc('invia_testimonianza', { ...comuni, p_servizio: $('f-servizio').value, p_email: $('f-email').value.trim().toLowerCase() });
+      fatto("La leggo nei prossimi giorni, e se c'è qualcosa da cambiare ti scrivo all'email che mi hai lasciato.");
+    }
+  } catch (e) {
+    $('errore').textContent = e.message;
+    $('errore').hidden = false;
+  } finally {
+    invioInCorso = false;
+    bottone.removeAttribute('aria-disabled');
+    bottone.textContent = 'Manda la testimonianza';
+  }
+});
+
+// ── Il ritiro ────────────────────────────────────────────────────────────────
+// Due tocchi, non uno: un ritiro per sbaglio cancella un testo che la persona non riavrebbe.
+$('ritira').addEventListener('click', () => { $('ritira').hidden = true; $('conferma-ritiro').hidden = false; $('ritira-no').focus(); });
+$('ritira-no').addEventListener('click', () => { $('conferma-ritiro').hidden = true; $('ritira').hidden = false; $('ritira').focus(); });
+$('ritira-si').addEventListener('click', async () => {
+  const bottone = $('ritira-si');
+  if (bottone.getAttribute('aria-disabled') === 'true') return;
+  bottone.setAttribute('aria-disabled', 'true');
+  $('errore-ritiro').hidden = true;
+  try {
+    await rpc('ritira_testimonianza_con_invito', { p_token: token });
+    fatto(eraPubblicata ? 'Fra qualche minuto non compare più sul sito.' : "L'ho cancellata, e sul sito non è mai comparsa.", "Fatto, l'ho tolta");
+  } catch (e) {
+    $('errore-ritiro').textContent = e.message;
+    $('errore-ritiro').hidden = false;
+    bottone.removeAttribute('aria-disabled');
+  }
+});
+
+// ── Il link personale ────────────────────────────────────────────────────────
+function soloInvito(d) {
+  modo = 'invito';
+  $('solo-modulo').hidden = true;
+  $('titolo').textContent = `Ciao ${d.nome}`;
+  // «com'è andata la riflessologia plantare», «com'è andato il consulto Croce Maya»: articolo e accordo vengono dal database (testimonianze_servizi).
+  $('attacco').textContent = d.nella_frase
+    ? `Se ti va, scrivi in poche righe com'è ${d.andato || 'andata'} ${d.nella_frase}. La leggo io prima che vada sul sito, firmata solo con le tue iniziali.`
+    : "Se ti va, scrivi in poche righe com'è andata. La leggo io prima che vada sul sito, firmata solo con le tue iniziali.";
+  if (d.testo) { $('f-testo').value = d.testo; aggiornaContatore(); }
+  if (d.iniziali) $('f-iniziali').value = d.iniziali;
+}
+
+async function leggiInvito() {
+  mostra('caricamento');
+  let d;
+  try {
+    d = await rpc('invito_testimonianza', { p_token: token });
+  } catch (e) {
+    // Il collegamento che non risponde non è un link sbagliato: si dice com'è, e si lascia riprovare. Se la rete c'è e sbaglia il server (il 504 a freddo del gateway), la colpa non è della connessione di chi legge.
+    avviso([e.rete ? e.message : 'Il server in questo momento non risponde come dovrebbe. Riprova fra un minuto, oppure scrivimi a info@cristianbresadola.com.']);
+    $('attacco').hidden = true;
+    $('modulo').hidden = true;
+    const ancora = document.createElement('button');
+    ancora.type = 'button';
+    ancora.className = 'secondo';
+    ancora.textContent = 'Riprova';
+    ancora.addEventListener('click', () => location.reload());
+    $('stato').append(ancora);
+    mostra('pagina');
+    return;
+  }
+
+  switch (d && d.stato) {
+    case 'nuovo':
+      soloInvito(d);
+      break;
+    case 'in_attesa':
+      soloInvito(d);
+      avviso(["L'ho ricevuta e non l'ho ancora letta. Fino ad allora puoi cambiarla."]);
+      $('ritiro').hidden = false;
+      break;
+    case 'da_riformulare':
+      soloInvito(d);
+      avviso(['Ti chiedo di cambiare una cosa prima di pubblicarla:', '§', 'Il tuo testo è qui sotto: correggilo e rimandalo.'], d.nota);
+      $('ritiro').hidden = false;
+      break;
+    case 'pubblicata':
+      soloInvito(d);
+      eraPubblicata = true;
+      $('attacco').hidden = true;
+      $('modulo').hidden = true;
+      avviso(['È sul sito, nella pagina principale. Se vuoi toglierla basta il pulsante qui sotto.']);
+      $('ritiro').hidden = false;
+      break;
+    case 'scartata':
+      soloInvito(d);
+      $('attacco').hidden = true;
+      $('modulo').hidden = true;
+      avviso(['Ho letto la tua testimonianza e ho deciso di non pubblicarla. Se vuoi parlarne, scrivimi a info@cristianbresadola.com.']);
+      $('ritiro').hidden = false;
+      break;
+    case 'scaduto':
+      // Il link non scrive più, il modulo aperto sì: con l'email, e il servizio già scelto.
+      avviso(['Questo link valeva due mesi ed è scaduto. Puoi scrivere qui sotto, con la tua email, o chiedermene uno nuovo.']);
+      if (d.servizio) $('f-servizio').value = d.servizio;
+      break;
+    default:
+      avviso(['Non ti riconosco da questo link: può essere vecchio, o copiato a metà. Puoi scrivere lo stesso qui sotto, con la tua email.']);
+  }
+  mostra('pagina');
+  apertoDa = performance.now();
+  $('titolo').focus();
+}
+
+// Il codice si legge dall'indirizzo, quindi può essere qualunque cosa: a un codice storto si risponde come a uno sconosciuto, senza chiedere al server.
+if (/^[0-9a-f]{64}$/.test(token)) {
+  leggiInvito();
+} else if (token) {
+  avviso(['Non ti riconosco da questo link: può essere vecchio, o copiato a metà. Puoi scrivere lo stesso qui sotto, con la tua email.']);
+}
+</script>
+<footer class="dati-societa" style="max-width:560px;margin:1.5rem auto 0;text-align:center;font-size:11px;line-height:1.6;opacity:.7">NosLab S.a.s. di Bresadola Cristian · sede legale Via Nazionale 10, 38027 Terzolas (TN) · P.IVA e C.F. 02839670227 · REA TN-253605 · PEC info@pec.noslab.it<br>Professione non organizzata in ordini o collegi, esercitata ai sensi della Legge 14 gennaio 2013, n. 4</footer>
+</body>
+</html>
