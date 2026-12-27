@@ -504,6 +504,18 @@ details.faq-item div.faq-answer {
   line-height: 1.7;
 }
 
+/* LE RISPOSTE SI APRONO, NON COMPAIONO (27/12/2026). Il «+» girava già in un terzo di secondo, ma la risposta sotto scattava e spingeva giù la pagina di colpo: si perdeva il punto. Ora scende nello stesso tempo del segno, in tutte le pagine con le domande e nei gruppi del menù da telefono. Dove il browser non sa animare fino all'altezza vera la risposta compare in dissolvenza, dove non conosce ::details-content si apre come prima. */
+@media (prefers-reduced-motion: no-preference) {
+  details:is(.faq-item, .rfl-faq, .hydro-faq, .nav-mobile-group) { interpolate-size: allow-keywords; }
+  details:is(.faq-item, .rfl-faq, .hydro-faq, .nav-mobile-group)::details-content {
+    height: 0;
+    opacity: 0;
+    overflow-y: clip;
+    transition: height .3s ease, opacity .3s ease, content-visibility .3s allow-discrete;
+  }
+  details:is(.faq-item, .rfl-faq, .hydro-faq, .nav-mobile-group)[open]::details-content { height: auto; opacity: 1; }
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .display-title { letter-spacing: -0.02em; }
