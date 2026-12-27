@@ -561,36 +561,39 @@
 </nav>
 
 <script>
-/* Active nav highlighting + mobile toggle (idempotente) */
+/* Menù: voce della pagina corrente, apertura da telefono, tendine (idempotente).
+   Lo stesso testo in ogni pagina con la nav; quelle del Kin lo prendono da croce-maya.html. */
 (function(){
   if(window.__navInit) return;
   window.__navInit = true;
 
-  // Mappa pathname -> data-nav del menu
-  const path = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  // Indirizzo -> data-nav. Il nome si guarda senza .html perché Netlify serve e collega le pagine nella forma corta (/chi-sono): cercando «chi-sono.html» la voce non si segnava quasi mai (27/12/2026).
+  const percorso = window.location.pathname.toLowerCase();
+  const nome = percorso.split('/').pop().replace(/\.html$/, '');
   const map = {
-    'chi-sono.html': 'chi-sono',
-    'consulenze.html': 'consulenze',
-    'idroterapia.html': 'consulenze',
-    'croce-maya.html': 'saggezza-maya',
-    'bussola.html': 'saggezza-maya',
-    'formazione.html': 'formazione',
-    'cerchio-del-druido/': 'cerchio-del-druido',
-    'cerchio-del-druido': 'cerchio-del-druido',
-    'contatti.html': 'contatti'
+    'chi-sono': 'chi-sono',
+    'consulenze': 'consulenze',
+    'riflessologia-plantare': 'consulenze',
+    'idroterapia': 'consulenze',
+    'croce-maya': 'saggezza-maya',
+    'formazione': 'formazione',
+    'contatti': 'contatti'
   };
-  const active = map[path];
+  const active = percorso.includes('/cerchio-del-druido') ? 'cerchio-del-druido'
+    : percorso.startsWith('/kin/') ? 'saggezza-maya'
+    : map[nome];
   if(active){
     document.querySelectorAll('[data-nav="' + active + '"]').forEach(function(el){
       el.classList.add('is-nav-active');
-      const btn = el.querySelector('.nav-dropdown__toggle');
-      if(btn) btn.classList.add('is-nav-active');
-      const link = el.matches('a') ? el : null;
-      if(link) link.classList.add('is-nav-active');
+      const voce = el.matches('a') ? el : el.querySelector('.nav-dropdown__toggle, summary');
+      if(voce){
+        voce.classList.add('is-nav-active');
+        voce.setAttribute('aria-current', 'true');
+      }
     });
   }
 
-  // Mobile menu toggle
+  // Menu da telefono
   const toggle = document.getElementById('mobileToggle');
   const menu = document.getElementById('mobileMenu');
   if(toggle && menu){
@@ -600,15 +603,21 @@
     });
   }
 
-  // Dropdown ARIA su hover/focus desktop
+  // Tendine da computer. Le aprono il mouse e il fuoco (nel CSS) e il clic (is-open-click); is-chiusa le tiene chiuse finché non ci si torna sopra o non si preme di nuovo la voce.
   document.querySelectorAll('.nav-dropdown').forEach(function(dd){
     const toggle = dd.querySelector('.nav-dropdown__toggle');
     if(!toggle) return;
-    dd.addEventListener('mouseenter', function(){ toggle.setAttribute('aria-expanded','true'); });
+    dd.addEventListener('mouseenter', function(){
+      dd.classList.remove('is-chiusa');
+      toggle.setAttribute('aria-expanded','true');
+    });
     dd.addEventListener('mouseleave', function(){ toggle.setAttribute('aria-expanded','false'); });
+    dd.addEventListener('focusin', function(e){
+      if(!dd.contains(e.relatedTarget)) dd.classList.remove('is-chiusa');
+    });
     toggle.addEventListener('click', function(e){
-      // su touch/click: toggle del panel
       const open = dd.classList.toggle('is-open-click');
+      dd.classList.toggle('is-chiusa', !open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       e.stopPropagation();
     });
@@ -618,6 +627,19 @@
       dd.classList.remove('is-open-click');
       const t = dd.querySelector('.nav-dropdown__toggle');
       if(t) t.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // Esc chiude la tendina aperta e, se il fuoco era su una sua voce, lo riporta sul pulsante
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    document.querySelectorAll('.nav-dropdown:hover, .nav-dropdown:focus-within, .nav-dropdown.is-open-click').forEach(function(dd){
+      const t = dd.querySelector('.nav-dropdown__toggle');
+      if(!t) return;
+      if(dd.contains(document.activeElement)) t.focus();
+      dd.classList.remove('is-open-click');
+      dd.classList.add('is-chiusa');
+      t.setAttribute('aria-expanded','false');
     });
   });
 })();
