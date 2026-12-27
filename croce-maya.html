@@ -464,7 +464,22 @@
       <div class="kin-carta">
 
         <div class="kin-testa">
-          <img id="kin-glifo" src="" alt="" width="180" height="180" class="kin-glifo" loading="lazy">
+          <!-- LA CROCE CHE SI COMPONE (27/12/2026). Il glifo della persona sta al centro, nel Cuore; le altre quattro posizioni restano vuote, perche' sono quelle della lettura completa. L'Azione e' a sinistra sullo schermo e l'Intuizione a destra: la Croce si legge dalla parte di chi la abita, come nella sezione «Le cinque posizioni». -->
+          <figure class="kin-croce" id="kin-croce">
+            <svg viewBox="0 0 340 380" aria-hidden="true" focusable="false">
+              <g class="kc-bracci">
+                <path pathLength="1" d="M170 128V88"/><path pathLength="1" d="M108 190H68"/><path pathLength="1" d="M232 190h40"/><path pathLength="1" d="M170 252v40"/>
+              </g>
+              <circle class="kc-cuore" pathLength="1" cx="170" cy="190" r="62" transform="rotate(-90 170 190)"/>
+              <circle class="kc-posto kc-1" cx="170" cy="56" r="32"/><circle class="kc-posto kc-2" cx="36" cy="190" r="32"/><circle class="kc-posto kc-3" cx="304" cy="190" r="32"/><circle class="kc-posto kc-4" cx="170" cy="324" r="32"/>
+            </svg>
+            <img id="kin-glifo" src="" alt="" width="180" height="180" class="kin-glifo">
+            <span class="kc-nome kc-1" aria-hidden="true">Concepimento</span>
+            <span class="kc-nome kc-2" aria-hidden="true">Azione</span>
+            <span class="kc-nome kc-3" aria-hidden="true">Intuizione</span>
+            <span class="kc-nome kc-4" aria-hidden="true">Destino</span>
+            <figcaption>Il tuo glifo &egrave; al centro della Croce, nel Cuore. Le altre quattro posizioni sono ancora vuote: il Concepimento in alto, l&rsquo;Azione, l&rsquo;Intuizione e il Destino in basso.</figcaption>
+          </figure>
           <div class="kin-intestazione">
             <p class="text-xs uppercase tracking-[0.25em] text-salt mb-2">Il tuo Kin del Cuore</p>
             <p class="kin-numero"><span id="kin-n">&mdash;</span></p>
@@ -1055,11 +1070,19 @@
   display: flex; flex-wrap: wrap; gap: clamp(1.25rem, 4vw, 2.5rem);
   align-items: center; margin-bottom: 2rem;
 }
-.kin-glifo {
-  width: 132px; height: 132px; flex-shrink: 0;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 18px rgba(0,0,0,.35));
-}
+/* La Croce: un SVG per i segni, i nomi in HTML cosi' restano leggibili anche quando il disegno si stringe. Le misure sono in percentuale del riquadro 340x380. */
+.kin-croce { position: relative; width: min(100%, 340px); aspect-ratio: 340 / 380; margin: 0; flex-shrink: 0; }
+.kin-croce svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.kc-bracci path { stroke: rgba(238,243,246,.5); stroke-width: 1.25; }
+.kc-cuore { stroke: var(--salt-glow); stroke-width: 1.75; fill: rgba(238,243,246,.05); }
+.kc-posto { stroke: rgba(238,243,246,.55); stroke-width: 1.25; stroke-dasharray: 2.5 5; stroke-linecap: round; transform-box: fill-box; transform-origin: center; }
+.kin-glifo { position: absolute; left: 36.5%; top: 37.92%; width: 27%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.kc-nome { position: absolute; display: flex; justify-content: center; font-size: .8125rem; line-height: 1.2; white-space: nowrap; }
+.kc-nome.kc-1 { left: 0; right: 0; bottom: 95.3%; }
+.kc-nome.kc-2 { left: 0; width: 21.2%; top: 60.5%; }
+.kc-nome.kc-3 { right: 0; width: 21.2%; top: 60.5%; }
+.kc-nome.kc-4 { left: 0; right: 0; top: 95.3%; }
+.kin-croce figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kin-intestazione { flex: 1 1 240px; min-width: 0; }
 .kin-numero {
   font-family: var(--display); font-size: clamp(3rem, 9vw, 4.5rem);
@@ -1099,6 +1122,7 @@
 
 /* Il risultato entra con calma: e' una rivelazione, non una notifica.
    Chi ha chiesto meno movimento lo vede comparire e basta. */
+#kin-esito { scroll-margin-top: 1.25rem; }
 #kin-esito[data-entra] { animation: kin-entra .8s ease-out both; }
 @keyframes kin-entra {
   from { opacity: 0; transform: translateY(14px); }
@@ -1107,10 +1131,26 @@
 @media (prefers-reduced-motion: reduce) {
   #kin-esito[data-entra] { animation: none; }
 }
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .kin-testa { flex-direction: column; text-align: center; }
-  .kin-glifo { width: 108px; height: 108px; }
+  .kin-croce { max-width: 290px; }
+  .kin-intestazione { flex: none; width: 100%; }
 }
+
+/* LA CROCE SI COMPONE una volta sola, in poco piu' di due secondi: si accende il Cuore, partono i bracci, compaiono i quattro posti vuoti. Senza attributi, e per chi ha chiesto meno movimento, la Croce e' gia' completa. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kin-croce[data-attende] :is(img, path, circle, .kc-nome) { opacity: 0; }
+  .kin-croce[data-compone] .kc-cuore { stroke-dasharray: 1; animation: kc-traccia .8s ease-in-out both; }
+  .kin-croce[data-compone] .kin-glifo { animation: kc-accende .7s ease-out .35s both; }
+  .kin-croce[data-compone] .kc-bracci path { stroke-dasharray: 1; animation: kc-traccia .45s ease-out .95s both; }
+  .kin-croce[data-compone] .kc-posto { animation: kc-posa .5s ease-out var(--quando) both; }
+  .kin-croce[data-compone] .kc-nome { animation: kc-nome .5s ease-out var(--quando) both; }
+  .kc-1 { --quando: 1.3s; } .kc-2 { --quando: 1.45s; } .kc-3 { --quando: 1.6s; } .kc-4 { --quando: 1.75s; }
+}
+@keyframes kc-traccia { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes kc-accende { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
+@keyframes kc-posa { from { opacity: 0; scale: .8; } to { opacity: 1; scale: 1; } }
+@keyframes kc-nome { from { opacity: 0; } to { opacity: 1; } }
 
 /* La casella della regola delle 7:00: e' una domanda, non un dettaglio,
    e deve avere lo spazio di una domanda. */
@@ -1284,7 +1324,7 @@
 
     const nomi = [k.nome_glifo_italiano, k.nome_glifo_yucateco, k.nome_glifo_kiche]
       .filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
-    $('kin-nomi').textContent = nomi.join('  \u00b7  ');
+    $('kin-nomi').textContent = nomi.join('\u00a0\u00b7 ');
 
     const g = $('kin-glifo');
     if (k.immagine_glifo_url) {
@@ -1322,8 +1362,34 @@
 
     aggiornaCondividi(k);
     esito.hidden = false;
+    componiCroce(g);
     esito.setAttribute('data-entra', '');
     esito.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // LA CROCE SI COMPONE quando la si vede davvero: la pagina ci scorre sopra in un attimo, e un movimento finito fuori dallo schermo non l'ha visto nessuno. Aspetta anche il glifo, ma non piu' di un secondo e mezzo. A ogni nuovo calcolo riparte.
+  let croceInVista = null;
+  function componiCroce(glifo) {
+    const croce = $('kin-croce');
+    if (croceInVista) croceInVista.disconnect();
+    croce.removeAttribute('data-compone');
+    if (!('IntersectionObserver' in window)) return;
+    croce.setAttribute('data-attende', '');
+    const pronto = Promise.race([
+      glifo.hidden ? Promise.resolve() : glifo.decode().catch(() => {}),
+      new Promise((fine) => setTimeout(fine, 1500)),
+    ]);
+    const occhio = croceInVista = new IntersectionObserver((voci) => {
+      // Mezza Croce in vista, oppure un terzo dello schermo occupato: con lo zoom al 400% mezza Croce non ci sta mai.
+      if (!voci.some((v) => v.intersectionRatio >= 0.5 || v.intersectionRect.height >= innerHeight / 3)) return;
+      occhio.disconnect();
+      pronto.then(() => {
+        if (croceInVista !== occhio) return;   // nel frattempo e' partito un altro calcolo
+        croce.removeAttribute('data-attende');
+        croce.setAttribute('data-compone', '');
+      });
+    }, { threshold: [0.1, 0.2, 0.3, 0.4, 0.5] });
+    occhio.observe(croce);
   }
 
   // ------------------------------------------------------------------------
