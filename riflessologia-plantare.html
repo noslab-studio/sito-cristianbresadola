@@ -208,6 +208,49 @@
     background: var(--forest-soft);
   }
   .on-dark .rfl-separator { background: var(--salt-glow); }
+
+  /* Il piede come mappa: piede, nomi e corpo in tre colonne. I due disegni hanno la stessa altezza e le stesse quote, quindi le linee restano dritte a ogni misura. */
+  .piede-mappa { border: 0; padding: 0; margin: 3.5rem auto; min-width: 0; max-width: 50rem; container-type: inline-size; }
+  .pm-titolo { padding: 0; margin: 0 auto 1.5rem; text-align: center; color: var(--charcoal-soft); }
+  .pm-tavola { --u: calc((100cqw - 7.25rem) / 348); position: relative; display: grid; grid-template-columns: 164fr 7.25rem 184fr; }
+  .pm-tavola > svg { grid-row: 1; width: 100%; min-width: 0; height: auto; overflow: visible; }
+  .pm-piede { grid-column: 1; } .pm-corpo { grid-column: 3; }
+  .pm-fondo { fill: var(--frost); }
+  .pm-zona { fill: var(--salt-glow); opacity: 0; transition: opacity .25s ease; }
+  .pm-orlo { fill: none; stroke: var(--petrol); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .pm-confine { fill: none; stroke: var(--petrol); stroke-opacity: .3; vector-effect: non-scaling-stroke; }
+  .pm-punto { fill: var(--petrol); opacity: .3; transition: opacity .15s linear; }
+  .pm-scelta { position: absolute; grid-area: 1 / 2 / 2 / 3; left: 50%; width: 1px; height: 1px; margin: 0; opacity: 0; }
+  .pm-voce { position: absolute; grid-area: 1 / 2 / 2 / 3; left: 0; right: 0; transform: translateY(-50%); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: .25rem; padding: .375rem 0; text-align: center; cursor: pointer; }
+  .pm-voce::before, .pm-voce::after { content: ''; grid-row: 1 / span 2; height: 2px; background: rgba(27, 58, 62, .18) linear-gradient(var(--petrol), var(--petrol)) no-repeat 0 0 / 0 100%; transition: background-size .22s linear; }
+  .pm-voce::before { grid-column: 1; margin-left: calc(var(--dal-punto) * -1 * var(--u)); } .pm-voce::after { grid-column: 3; margin-right: calc(-92 * var(--u)); }
+  .pm-dita { --dal-punto: 33; } .pm-cuscinetto { --dal-punto: 72; } .pm-arco { --dal-punto: 84; } .pm-tallone { --dal-punto: 76; }
+  .pm-nome { grid-column: 2; font-family: var(--display); font-size: 1rem; line-height: 1.2; color: var(--petrol); white-space: nowrap; }
+  .pm-corrisponde { grid-column: 2; font-size: .875rem; line-height: 1.35; color: var(--charcoal-soft); white-space: nowrap; }
+  .pm-pausa { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pm-tocco { position: absolute; inset: 0; cursor: pointer; }
+  .pm-sul-piede { grid-area: 1 / 1 / 2 / 2; } .pm-sul-corpo { grid-area: 1 / 3 / 2 / 4; }
+  .pm-radici { margin-bottom: 2rem; }
+  .pm-dita:is(.pm-scelta, .pm-voce) { top: 13.05%; } .pm-cuscinetto:is(.pm-scelta, .pm-voce) { top: 37.4%; } .pm-arco:is(.pm-scelta, .pm-voce) { top: 62.2%; } .pm-tallone:is(.pm-scelta, .pm-voce) { top: 83.5%; }
+  .pm-sul-piede.pm-dita { clip-path: polygon(0 0, 100% 0, 100% 23%, 0 34%); } .pm-sul-piede.pm-cuscinetto { clip-path: polygon(0 34%, 100% 23%, 100% 46.5%, 0 48.5%); } .pm-sul-piede.pm-arco { clip-path: polygon(0 48.5%, 100% 46.5%, 100% 74.5%, 0 74.5%); } .pm-sul-piede.pm-tallone { clip-path: inset(74.5% 0 0); }
+  .pm-sul-corpo.pm-dita { clip-path: inset(0 0 74.5%); } .pm-sul-corpo.pm-cuscinetto { clip-path: inset(25.5% 0 47.5%); } .pm-sul-corpo.pm-arco { clip-path: inset(52.5% 0 27%); } .pm-sul-corpo.pm-tallone { clip-path: inset(73% 0 0); }
+  /* La scelta: si accende il piede, corre la linea, risponde il corpo. */
+  .pm-tavola:has(#zona-dita:checked) .pm-zona.pm-dita, .pm-tavola:has(#zona-cuscinetto:checked) .pm-zona.pm-cuscinetto, .pm-tavola:has(#zona-arco:checked) .pm-zona.pm-arco, .pm-tavola:has(#zona-tallone:checked) .pm-zona.pm-tallone { opacity: 1; }
+  .pm-tavola:has(#zona-dita:checked) .pm-punto.pm-dita, .pm-tavola:has(#zona-cuscinetto:checked) .pm-punto.pm-cuscinetto, .pm-tavola:has(#zona-arco:checked) .pm-punto.pm-arco, .pm-tavola:has(#zona-tallone:checked) .pm-punto.pm-tallone { opacity: 1; }
+  .pm-scelta:checked + .pm-voce::before, .pm-scelta:checked + .pm-voce::after { background-size: 100% 100%; }
+  .pm-scelta:checked + .pm-voce > .pm-corrisponde { color: var(--petrol); font-weight: 500; }
+  .pm-scelta:focus-visible + .pm-voce { outline: 2px solid var(--petrol); outline-offset: 2px; }
+  .pm-scelta:checked + .pm-voce::before { transition-delay: .12s; }
+  .pm-scelta:checked + .pm-voce::after { transition-delay: .34s; }
+  .pm-corpo .pm-punto, .pm-corpo .pm-zona { transition-delay: .54s; }
+  @media (min-width: 640px) {
+    .pm-tavola { --u: calc(100cqw / 768); grid-template-columns: 184fr 400fr 184fr; }
+    .pm-tavola > .pm-piede { width: 89.13%; justify-self: end; }
+    .pm-voce { column-gap: .875rem; }
+    .pm-nome { font-size: 1.375rem; }
+    .pm-corrisponde { font-size: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pm-tavola *, .pm-tavola *::before, .pm-tavola *::after { transition: none !important; } }
 </style>
   <!-- UMAMI ANALYTICS (privacy-friendly, no cookies) -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="69393e29-836e-41c0-9526-8824b2312fd8" data-exclude-search="true"></script>
@@ -464,7 +507,7 @@
 <section class="py-24 lg:py-32 bg-ivory">
   <div class="max-w-6xl mx-auto px-6 lg:px-12">
 
-    <div class="grid lg:grid-cols-12 gap-12 mb-14">
+    <div class="grid lg:grid-cols-12 gap-12">
       <div class="lg:col-span-5">
         <div class="flex items-center gap-4 mb-6">
           <span class="eyebrow text-forest">Che cos'è</span>
@@ -477,11 +520,60 @@
         <p>
           Nella tradizione in cui mi sono formato il piede è una mappa riflessa del corpo intero: la pianta racchiude in piccolo l'intera persona. Le dita corrispondono alla testa e al collo, il cuscinetto al torace, l'arco plantare all'addome, il tallone alla zona pelvica. Lavorare su una zona riflessa significa sollecitare, secondo questa lettura, il distretto corrispondente, attraverso il sistema nervoso.
         </p>
-        <p>
-          L'idea ha radici antiche e ramificate, e nel mio lavoro se ne intrecciano tre.
-        </p>
       </div>
     </div>
+
+    <!-- IL PIEDE COME MAPPA (27/12/2026). Le quattro zone e le quattro corrispondenze sono quelle del paragrafo qui sopra, e basta: la mappa completa con i nomi dei punti e' materia del corso (lo dice l'articolo del Cerchio). Sono quattro radio nativi, senza script: tocco, frecce e lettore di schermo funzionano da soli, e le zone disegnate sono altre etichette dello stesso radio. E' un piede destro visto da sotto, con le dita in alto come nel materiale didattico. -->
+    <fieldset class="piede-mappa">
+      <legend class="pm-titolo">Tocca una zona del piede</legend>
+      <div class="pm-tavola">
+        <svg class="pm-piede" viewBox="0 0 164 460" aria-hidden="true" focusable="false">
+          <defs><clipPath id="pm-pianta"><path d="M146 104 C158 118 162 142 157 168 C151 200 133 228 127 262 C121 296 133 330 134 372 C135 416 117 450 88 450 C59 450 43 418 42 378 C41 336 33 306 23 268 C14 234 5 208 8 180 C10 162 17 152 28 146 C58 130 96 96 146 104 Z"/></clipPath></defs>
+          <path class="pm-fondo" d="M108 100 C99 78 99 48 107 31 C113 16 127 9 140 14 C154 20 160 38 159 60 C158 82 154 100 145 109 C133 117 117 113 108 100 Z M78 106 C71 86 69 62 72 44 C75 29 84 23 92 26 C101 30 104 46 104 62 C104 80 104 92 103 103 C97 114 84 116 78 106 Z M53 120 C46 102 43 80 45 64 C47 50 55 45 63 48 C71 51 74 66 75 81 C76 96 77 105 77 114 C72 126 59 129 53 120 Z M31 137 C24 121 20 101 21 87 C23 74 30 70 37 72 C45 75 48 88 50 101 C52 114 53 121 54 129 C49 141 37 145 31 137 Z M13 157 C6 143 2 126 3 114 C4 102 11 98 18 101 C25 104 28 115 29 126 C31 137 32 142 33 148 C29 159 19 164 13 157 Z"/><path class="pm-zona pm-dita" d="M108 100 C99 78 99 48 107 31 C113 16 127 9 140 14 C154 20 160 38 159 60 C158 82 154 100 145 109 C133 117 117 113 108 100 Z M78 106 C71 86 69 62 72 44 C75 29 84 23 92 26 C101 30 104 46 104 62 C104 80 104 92 103 103 C97 114 84 116 78 106 Z M53 120 C46 102 43 80 45 64 C47 50 55 45 63 48 C71 51 74 66 75 81 C76 96 77 105 77 114 C72 126 59 129 53 120 Z M31 137 C24 121 20 101 21 87 C23 74 30 70 37 72 C45 75 48 88 50 101 C52 114 53 121 54 129 C49 141 37 145 31 137 Z M13 157 C6 143 2 126 3 114 C4 102 11 98 18 101 C25 104 28 115 29 126 C31 137 32 142 33 148 C29 159 19 164 13 157 Z"/><path class="pm-orlo" d="M108 100 C99 78 99 48 107 31 C113 16 127 9 140 14 C154 20 160 38 159 60 C158 82 154 100 145 109 C133 117 117 113 108 100 Z M78 106 C71 86 69 62 72 44 C75 29 84 23 92 26 C101 30 104 46 104 62 C104 80 104 92 103 103 C97 114 84 116 78 106 Z M53 120 C46 102 43 80 45 64 C47 50 55 45 63 48 C71 51 74 66 75 81 C76 96 77 105 77 114 C72 126 59 129 53 120 Z M31 137 C24 121 20 101 21 87 C23 74 30 70 37 72 C45 75 48 88 50 101 C52 114 53 121 54 129 C49 141 37 145 31 137 Z M13 157 C6 143 2 126 3 114 C4 102 11 98 18 101 C25 104 28 115 29 126 C31 137 32 142 33 148 C29 159 19 164 13 157 Z"/>
+          <path class="pm-fondo" d="M146 104 C158 118 162 142 157 168 C151 200 133 228 127 262 C121 296 133 330 134 372 C135 416 117 450 88 450 C59 450 43 418 42 378 C41 336 33 306 23 268 C14 234 5 208 8 180 C10 162 17 152 28 146 C58 130 96 96 146 104 Z"/>
+          <g clip-path="url(#pm-pianta)">
+            <path class="pm-zona pm-cuscinetto" d="M-9 80H173V210C120 224 60 228-9 220Z"/>
+            <path class="pm-zona pm-arco" d="M-9 220C60 228 120 224 173 210V338C130 350 80 352-9 338Z"/>
+            <path class="pm-zona pm-tallone" d="M-9 338C80 352 130 350 173 338V470H-9Z"/>
+            <path class="pm-confine" d="M-9 220C60 228 120 224 173 210M-9 338C80 352 130 350 173 338"/>
+          </g>
+          <path class="pm-orlo" d="M146 104 C158 118 162 142 157 168 C151 200 133 228 127 262 C121 296 133 330 134 372 C135 416 117 450 88 450 C59 450 43 418 42 378 C41 336 33 306 23 268 C14 234 5 208 8 180 C10 162 17 152 28 146 C58 130 96 96 146 104 Z"/>
+          <circle class="pm-punto pm-dita" cx="131" cy="60" r="4.5"/><circle class="pm-punto pm-cuscinetto" cx="92" cy="172" r="4.5"/><circle class="pm-punto pm-arco" cx="80" cy="286" r="4.5"/><circle class="pm-punto pm-tallone" cx="88" cy="384" r="4.5"/>
+        </svg>
+        <svg class="pm-corpo" viewBox="0 0 184 460" aria-hidden="true" focusable="false">
+          <defs><clipPath id="pm-busto"><path d="M79 72 C79 88 81 97 74 104 C66 112 48 115 35 121 C27 125 24 140 29 156 C33 170 40 180 42 194 C46 220 53 244 54 270 C55 296 43 324 39 356 C35 388 38 420 43 458 L87 458 C88 444 90 434 92 424 C94 434 96 444 97 458 L141 458 C146 420 149 388 145 356 C141 324 129 296 130 270 C131 244 138 220 142 194 C144 180 151 170 155 156 C160 140 157 125 149 121 C136 115 118 112 110 104 C103 97 105 88 105 72"/></clipPath><linearGradient id="pm-sfuma" x1="0" y1="0" x2="0" y2="1"><stop offset=".91" stop-color="#fff"/><stop offset=".98" stop-color="#000"/></linearGradient><mask id="pm-gambe" maskUnits="userSpaceOnUse" x="-4" y="0" width="192" height="460"><path fill="url(#pm-sfuma)" d="M-4 0H188V460H-4Z"/></mask></defs>
+          <g mask="url(#pm-gambe)">
+            <path class="pm-fondo" d="M79 72 C79 88 81 97 74 104 C66 112 48 115 35 121 C21 127 15 141 14 160 C13 190 12 224 9 254 C6 286 4 320 6 346 C2 362 4 384 11 392 C17 396 21 384 20 368 C21 356 22 348 23 338 C30 312 34 286 35 258 C37 236 40 214 42 194 C46 220 53 244 54 270 C55 296 43 324 39 356 C35 388 38 420 43 458 L87 458 C88 444 90 434 92 424 C94 434 96 444 97 458 L141 458 C146 420 149 388 145 356 C141 324 129 296 130 270 C131 244 138 220 142 194 C144 214 147 236 149 258 C150 286 154 312 161 338 C162 348 163 356 164 368 C163 384 167 396 173 392 C180 384 182 362 178 346 C180 320 178 286 175 254 C172 224 171 190 170 160 C169 141 163 127 149 121 C136 115 118 112 110 104 C103 97 105 88 105 72"/>
+            <g clip-path="url(#pm-busto)">
+              <path class="pm-zona pm-dita" d="M50 60H134V110C116 126 68 126 50 110Z"/>
+              <path class="pm-zona pm-cuscinetto" d="M20 96H50V110C68 126 116 126 134 110V96H164V252C134 250 112 238 92 226C72 238 50 250 20 252Z"/>
+              <path class="pm-zona pm-arco" d="M20 252C50 250 72 238 92 226C112 238 134 250 164 252V322C140 326 116 342 92 344C68 342 44 326 20 322Z"/>
+              <path class="pm-zona pm-tallone" d="M20 322C44 326 68 342 92 344C116 342 140 326 164 322V392C140 408 114 422 92 423C70 422 44 408 20 392Z"/>
+              <path class="pm-confine" d="M50 110C68 126 116 126 134 110M20 252C50 250 72 238 92 226C112 238 134 250 164 252M20 322C44 326 68 342 92 344C116 342 140 326 164 322M20 392C44 408 70 422 92 423C114 422 140 408 164 392M29 156C33 170 40 180 42 194M155 156C151 170 144 180 142 194"/>
+            </g>
+            <path class="pm-orlo" d="M79 72 C79 88 81 97 74 104 C66 112 48 115 35 121 C21 127 15 141 14 160 C13 190 12 224 9 254 C6 286 4 320 6 346 C2 362 4 384 11 392 C17 396 21 384 20 368 C21 356 22 348 23 338 C30 312 34 286 35 258 C37 236 40 214 42 194 C46 220 53 244 54 270 C55 296 43 324 39 356 C35 388 38 420 43 458 L87 458 C88 444 90 434 92 424 C94 434 96 444 97 458 L141 458 C146 420 149 388 145 356 C141 324 129 296 130 270 C131 244 138 220 142 194 C144 214 147 236 149 258 C150 286 154 312 161 338 C162 348 163 356 164 368 C163 384 167 396 173 392 C180 384 182 362 178 346 C180 320 178 286 175 254 C172 224 171 190 170 160 C169 141 163 127 149 121 C136 115 118 112 110 104 C103 97 105 88 105 72"/>
+          </g>
+          <path class="pm-fondo" d="M92 8 C111 8 121 22 120 43 C119 65 107 86 92 86 C77 86 65 65 64 43 C63 22 73 8 92 8 Z"/><path class="pm-zona pm-dita" d="M92 8 C111 8 121 22 120 43 C119 65 107 86 92 86 C77 86 65 65 64 43 C63 22 73 8 92 8 Z"/><path class="pm-orlo" d="M92 8 C111 8 121 22 120 43 C119 65 107 86 92 86 C77 86 65 65 64 43 C63 22 73 8 92 8 Z"/>
+          <circle class="pm-punto pm-dita" cx="92" cy="60" r="4.5"/><circle class="pm-punto pm-cuscinetto" cx="92" cy="172" r="4.5"/><circle class="pm-punto pm-arco" cx="92" cy="286" r="4.5"/><circle class="pm-punto pm-tallone" cx="92" cy="384" r="4.5"/>
+        </svg>
+        <input type="radio" name="zona-del-piede" id="zona-dita" class="pm-scelta pm-dita" checked>
+        <label for="zona-dita" class="pm-voce pm-dita"><span class="pm-nome">Le dita<span class="pm-pausa">:</span></span> <span class="pm-corrisponde">testa e collo</span></label>
+        <label for="zona-dita" class="pm-tocco pm-sul-piede pm-dita" aria-hidden="true"></label><label for="zona-dita" class="pm-tocco pm-sul-corpo pm-dita" aria-hidden="true"></label>
+        <input type="radio" name="zona-del-piede" id="zona-cuscinetto" class="pm-scelta pm-cuscinetto">
+        <label for="zona-cuscinetto" class="pm-voce pm-cuscinetto"><span class="pm-nome">Il cuscinetto<span class="pm-pausa">:</span></span> <span class="pm-corrisponde">torace</span></label>
+        <label for="zona-cuscinetto" class="pm-tocco pm-sul-piede pm-cuscinetto" aria-hidden="true"></label><label for="zona-cuscinetto" class="pm-tocco pm-sul-corpo pm-cuscinetto" aria-hidden="true"></label>
+        <input type="radio" name="zona-del-piede" id="zona-arco" class="pm-scelta pm-arco">
+        <label for="zona-arco" class="pm-voce pm-arco"><span class="pm-nome">L&rsquo;arco plantare<span class="pm-pausa">:</span></span> <span class="pm-corrisponde">addome</span></label>
+        <label for="zona-arco" class="pm-tocco pm-sul-piede pm-arco" aria-hidden="true"></label><label for="zona-arco" class="pm-tocco pm-sul-corpo pm-arco" aria-hidden="true"></label>
+        <input type="radio" name="zona-del-piede" id="zona-tallone" class="pm-scelta pm-tallone">
+        <label for="zona-tallone" class="pm-voce pm-tallone"><span class="pm-nome">Il tallone<span class="pm-pausa">:</span></span> <span class="pm-corrisponde">zona pelvica</span></label>
+        <label for="zona-tallone" class="pm-tocco pm-sul-piede pm-tallone" aria-hidden="true"></label><label for="zona-tallone" class="pm-tocco pm-sul-corpo pm-tallone" aria-hidden="true"></label>
+      </div>
+    </fieldset>
+
+    <p class="pm-radici text-charcoal-soft leading-relaxed">
+      L'idea ha radici antiche e ramificate, e nel mio lavoro se ne intrecciano tre.
+    </p>
 
     <div class="grid md:grid-cols-3 gap-5">
 
