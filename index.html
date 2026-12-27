@@ -545,21 +545,6 @@
     transform: scale(1.03);
   }
 
-  /* Staggered entrance. Nella home titolo e ritratto salgono senza la dissolvenza
-     (13/12/2026, scelta di Cristian): partendo da opacità 0 Chrome non li contava
-     come contenuto visibile finché l'animazione non finiva, e la pagina risultava
-     pronta più tardi di quando lo era davvero. Le altre pagine tengono la dissolvenza
-     di styles.css. */
-  @keyframes fadeUp {
-    from { transform: translateY(20px); }
-    to { transform: translateY(0); }
-  }
-  .reveal { animation: fadeUp 0.9s ease-out both; }
-  .reveal-1 { animation-delay: 0.1s; }
-  .reveal-2 { animation-delay: 0.25s; }
-  .reveal-3 { animation-delay: 0.4s; }
-  .reveal-4 { animation-delay: 0.55s; }
-
   /* Subtle float for logo */
   @keyframes slowFloat {
     0%, 100% { transform: translateY(0); }
@@ -1509,7 +1494,12 @@
 
         const imgWrap = $('bw-glyph-img');
         if(imgWrap && kin.immagine_glifo_url){
-          imgWrap.innerHTML = '<img src="' + kin.immagine_glifo_url + '" alt="' + (kin.nome_glifo_yucateco || '') + '" loading="lazy">';
+          const img = document.createElement('img');
+          img.loading = 'lazy';
+          img.alt = kin.nome_glifo_yucateco || '';
+          // I glifi sono disegnati da noi (strumenti/glifi.mjs): il nome del file viene dall'indirizzo nel database, che punta ancora ai vecchi PNG con la filigrana (26/12/2026).
+          img.src = kin.immagine_glifo_url.replace(/^.*\/glifi-maya\/(\d\d_[a-z]+)\.png$/, '/images/glifi/$1.svg');
+          imgWrap.replaceChildren(img);
         }
       } catch(err){
         console.error('Bussola widget:', err);
@@ -2014,7 +2004,10 @@
         if (titolo) {
           if (art.titolo.indexOf(' · ') > -1) {
             const parts = art.titolo.split(' · ');
-            titolo.innerHTML = parts[0] + ' · <span class="display-italic">' + parts.slice(1).join(' · ') + '</span>';
+            const resto = document.createElement('span');
+            resto.className = 'display-italic';
+            resto.textContent = parts.slice(1).join(' · ');
+            titolo.replaceChildren(parts[0] + ' · ', resto);
           } else { titolo.textContent = art.titolo; }
         }
         if (descr) descr.textContent = art.descrizione || 'Leggi l\'articolo completo sul portale.';
@@ -2174,7 +2167,7 @@
         Compila la scheda guidata
         <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="https://wa.me/393396383790" target="_blank" rel="noopener" class="btn-secondary">
+      <a href="https://wa.me/393396383790?text=Ciao%20Cristian%2C%20vorrei%20qualche%20informazione%20%5BCB%5D" target="_blank" rel="noopener" class="btn-secondary">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.2-.4-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.6.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5L2 22l5-1.4c1.5.8 3.2 1.2 5 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
         Scrivimi su WhatsApp
       </a>
@@ -2229,7 +2222,7 @@
             <a href="tel:+393396383790" class="opacity-70 hover:opacity-100 transition">Tel. +39 339 638 3790</a>
           </li>
           <li>
-            <a href="https://wa.me/393396383790" target="_blank" class="opacity-70 hover:opacity-100 transition">WhatsApp diretto</a>
+            <a href="https://wa.me/393396383790?text=Ciao%20Cristian%2C%20vorrei%20qualche%20informazione%20%5BCB%5D" target="_blank" class="opacity-70 hover:opacity-100 transition">WhatsApp diretto</a>
           </li>
           <li>
             <a href="mailto:info@cristianbresadola.com" class="opacity-70 hover:opacity-100 transition">info@cristianbresadola.com</a>
@@ -2332,14 +2325,13 @@
   function misura() {
     radice.style.setProperty('--banner-h', Math.max(0, Math.ceil(window.innerHeight - banner.getBoundingClientRect().top)) + 'px');
   }
+  // Compare subito, con la pagina (23/12/2026). Prima aspettava 800 ms: a chi entra per la prima volta con una rete veloce diventava il blocco più grande comparso sullo schermo, e il tempo dell'elemento principale (LCP) passava da 0,3 a 1,1 secondi.
   if (!accepted && banner) {
-    setTimeout(function() {
-      banner.style.display = 'block';
-      radice.classList.add('banner-aperto');
-      misura();
-      if (window.ResizeObserver) { osserva = new ResizeObserver(misura); osserva.observe(banner); }
-      window.addEventListener('resize', misura);
-    }, 800);
+    banner.style.display = 'block';
+    radice.classList.add('banner-aperto');
+    misura();
+    if (window.ResizeObserver) { osserva = new ResizeObserver(misura); osserva.observe(banner); }
+    window.addEventListener('resize', misura);
   }
   var btn = document.getElementById('cookieAccept');
   if (btn) {
@@ -2355,7 +2347,7 @@
 </script>
 
 <!-- Ildegarda (assistente AI) e il badge NosLab del footer arrivano dopo il load (13/12/2026). MISURATO con la traccia di Lighthouse: caricati in defer finivano prima che il titolo diventasse LCP, e il widget si porta dietro un avatar da 50 KB con priorita' alta, quindi Lighthouse li contava nell'LCP della pagina insieme ai caratteri e al ritratto. Nessuno dei due serve al primo sguardo: la bolla di Ildegarda compare un attimo dopo, il badge sta in fondo al footer. Entrambi si agganciano da soli quando arrivano (il widget al body, il badge come custom element), e nessun elemento della home apre Ildegarda da un link. -->
-<script data-dopo-il-load="/ildegarda-widget.js /noslab-badge.js">
+<script data-dopo-il-load="/ildegarda-widget.js /noslab-badge.js /auguri.js">
 (function () {
   var elenco = document.currentScript.getAttribute('data-dopo-il-load').split(' ');
   function carica() {

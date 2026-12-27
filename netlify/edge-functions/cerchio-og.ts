@@ -44,13 +44,27 @@ import type { Config, Context } from "@netlify/edge-functions";
 const SB = "https://okasxfvoyihovohlaypz.supabase.co";
 const CHIAVE = "sb_publishable__JK1dgzDVfrFmMETc3z-sA_HjMiueOS";
 const SITO = "https://cristianbresadola.com";
-const OG_GENERICA = SITO + "/images/cerchio-og.png";
+const OG_GENERICA = SITO + "/images/cerchio-og.jpg";
 const VETRINA = "/cerchio-del-druido/";
 // Lo stesso controllo sta in sitemap-cerchio.ts: un indirizzo che qui
 // verrebbe rimandato alla vetrina, nella sitemap non si elenca.
 const SLUG_VALIDO = /^[a-z0-9][a-z0-9-]{0,118}$/;
 // Le foto si mostrano solo se stanno nel nostro progetto, come nella pagina.
 const DAL_NOSTRO_SB = /^https:\/\/okasxfvoyihovohlaypz\.supabase\.co\//;
+
+// LE FOTO ALLA MISURA IN CUI SI VEDONO (24/12/2026). La vetrina scaricava gli
+// originali: 4,7 MB, di cui 3,7 per una sola copertina, mostrata a 343 px.
+// Supabase le riduce al volo (/render/image/) e le manda in WebP a chi lo
+// accetta; qui si elencano le misure e il browser prende la sua. Nel piano
+// sono incluse 100 immagini diverse al mese, e il Cerchio ne ha sette.
+// Larghezze e «sizes» stanno anche nei due script, vetrina e articolo.html, e
+// DEVONO restare uguali: se cambiano solo qui, il browser sceglie due misure
+// diverse e la stessa foto si scarica due volte. L'originale resta in src e nei
+// dati strutturati; per l'og:image vedi perSocial.
+const FOTO_PUBBLICHE = SB + "/storage/v1/object/public/";
+const LARGHEZZE = [400, 700, 900, 1200, 1800];
+const VISTA_SCHEDA = "(min-width:1000px) 343px, (min-width:700px) calc(50vw - 36px), calc(100vw - 42px)";
+const VISTA_COPERTINA = "(min-width:940px) 900px, calc(100vw - 40px)";
 
 type Articolo = {
   titolo: string; occhiello: string | null; estratto: string | null;
@@ -95,6 +109,23 @@ async function leggi<T>(query: string): Promise<Lettura<T>> {
   } catch (e) {
     return { errore: String((e as Error)?.message || e) };
   }
+}
+
+// Gli attributi srcset e sizes di una foto del bucket pubblico; niente per le
+// altre, che restano con il solo src.
+function misure(url: string, vista: string): string {
+  if (!url.startsWith(FOTO_PUBBLICHE) || url.includes("?")) return "";
+  const ridotta = url.replace("/object/public/", "/render/image/public/");
+  const elenco = LARGHEZZE.map((l) => `${ridotta}?width=${l}&quality=75&resize=contain ${l}w`).join(", ");
+  return ` srcset="${esc(elenco)}" sizes="${esc(vista)}"`;
+}
+
+// La foto per chi condivide l'articolo (25/12/2026). WhatsApp vuole un'anteprima
+// sotto i 600 KB, e la copertina dei tarocchi ne pesava 3743: si manda la stessa
+// riduzione a 1200 px che usa la pagina, in JPEG a chi non chiede il WebP.
+function perSocial(url: string): string {
+  if (!url.startsWith(FOTO_PUBBLICHE) || url.includes("?")) return url;
+  return url.replace("/object/public/", "/render/image/public/") + "?width=1200&quality=75&resize=contain";
 }
 
 // La risposta di context.next() ha le intestazioni immutabili: se ne fa
@@ -193,7 +224,7 @@ function riempiArticolo(html: string, a: Articolo): string | null {
     const src = a.copertina_url;
     html = html
       .replace(CORNICE, (_m, apre: string) => apre + ">")
-      .replace(COPERTINA, () => `<img id="art-copertina" src="${esc(src)}" alt="${esc(a.titolo)}">`);
+      .replace(COPERTINA, () => `<img id="art-copertina"${misure(src, VISTA_COPERTINA)} src="${esc(src)}" alt="${esc(a.titolo)}">`);
   }
   // L'invito alla miscela: la stessa regola dello script (occhiello «Fiori di
   // Bach», senza badare a maiuscole e spazi). Nel riquadro nessun dato del
@@ -292,14 +323,14 @@ async function articolo(indirizzo: URL, context: Context): Promise<Response> {
     `<meta property="og:url" content="${esc(url)}">`,
     `<meta property="og:title" content="${esc(a.titolo)}">`,
     `<meta property="og:description" content="${esc(descrizione)}">`,
-    `<meta property="og:image" content="${esc(immagine)}">`,
+    `<meta property="og:image" content="${esc(perSocial(immagine))}">`,
     a.pubblicato_at ? `<meta property="article:published_time" content="${esc(a.pubblicato_at)}">` : "",
     a.occhiello ? `<meta property="article:section" content="${esc(a.occhiello)}">` : "",
     `<meta property="article:author" content="Cristian Bresadola">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(a.titolo)}">`,
     `<meta name="twitter:description" content="${esc(descrizione)}">`,
-    `<meta name="twitter:image" content="${esc(immagine)}">`,
+    `<meta name="twitter:image" content="${esc(perSocial(immagine))}">`,
     // Dentro <script> il «<» diventa \u003c: un «</script>» scritto in un
     // titolo chiuderebbe il blocco, e il resto finirebbe nella pagina.
     `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
@@ -317,7 +348,7 @@ async function articolo(indirizzo: URL, context: Context): Promise<Response> {
 // Una scheda della vetrina, la stessa che costruisce lo script della pagina.
 function scheda(a: Scheda): string {
   const figura = a.copertina_url && DAL_NOSTRO_SB.test(a.copertina_url)
-    ? `<img src="${esc(a.copertina_url)}" alt="${esc(a.titolo)}" loading="lazy">`
+    ? `<img${misure(a.copertina_url, VISTA_SCHEDA)} src="${esc(a.copertina_url)}" alt="${esc(a.titolo)}" loading="lazy">`
     : `<div class="cerchio-card__image-placeholder">Il Cerchio del Druido</div>`;
   const estratto = a.estratto
     || (a.contenuto || "").replace(/^## .*$/gm, "").replace(/\s+/g, " ").trim().slice(0, 160);

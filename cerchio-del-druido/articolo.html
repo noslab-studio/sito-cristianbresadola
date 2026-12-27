@@ -389,6 +389,23 @@
   const titoloDalBordo = document.getElementById('art-titolo').textContent;
   if (!articolo.hidden && titoloDalBordo) collegaCondivisione(titoloDalBordo);
 
+  // Le foto alla misura in cui si vedono (24/12/2026): le riduce Supabase, e il
+  // browser sceglie. Le stesse larghezze e la stessa «vista» le scrive il bordo
+  // (cerchio-og.ts, dove c'e' il perche'): se cambiano solo qui, la foto si
+  // scarica due volte. Se la riduzione non risponde (quota finita, opzione
+  // spenta) si toglie srcset e il browser torna all'originale, che sta in src.
+  const vestiFoto = function(img, url, vista){
+    if (url.indexOf(SB + '/storage/v1/object/public/') === 0 && url.indexOf('?') < 0) {
+      const ridotta = url.replace('/object/public/', '/render/image/public/');
+      img.addEventListener('error', function(){ img.removeAttribute('srcset'); }, { once: true });
+      img.sizes = vista;
+      img.srcset = [400, 700, 900, 1200, 1800].map(function(l){
+        return ridotta + '?width=' + l + '&quality=75&resize=contain ' + l + 'w';
+      }).join(', ');
+    }
+    img.src = url;
+  };
+
   // Il timeout c'e' apposta: una connessione appesa (TLS che non chiude,
   // rete mobile instabile) lasciava il lettore su «Sto aprendo...» per
   // minuti. Dove AbortSignal.timeout manca, si va senza: meglio lenti che
@@ -438,8 +455,8 @@
 
       if (a.copertina_url && /^https:\/\/okasxfvoyihovohlaypz\.supabase\.co\//.test(a.copertina_url)) {
         const img = document.getElementById('art-copertina');
-        img.src = a.copertina_url;
         img.alt = a.titolo;
+        vestiFoto(img, a.copertina_url, '(min-width:940px) 900px, calc(100vw - 40px)');
         document.getElementById('art-copertina-cornice').hidden = false;
       }
 
@@ -472,9 +489,12 @@
       const foto = Array.isArray(a.immagini)
         ? a.immagini.filter((u) => typeof u === 'string' && /^https:\/\/okasxfvoyihovohlaypz\.supabase\.co\//.test(u)).slice(0, 4)
         : [];
+      const vistaFoto = foto.length === 1
+        ? '(min-width:720px) 680px, calc(100vw - 40px)' : '(min-width:521px) 334px, calc(100vw - 40px)';
       sostituisci(galleria, foto.map((u) => {
         const im = document.createElement('img');
-        im.src = u; im.alt = a.titolo; im.loading = 'lazy';
+        im.alt = a.titolo; im.loading = 'lazy';
+        vestiFoto(im, u, vistaFoto);
         return im;
       }));
       galleria.hidden = foto.length === 0;
