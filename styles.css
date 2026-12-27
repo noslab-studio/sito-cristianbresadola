@@ -332,24 +332,40 @@ nav.main-nav {
   opacity: 0.5;
 }
 
-/* Le testimonianze della home (22/12/2026). Un quaderno: il titolo e la riga sulla verifica a sinistra, le voci una sotto l'altra a destra, separate da un filo. Sul telefono una colonna sola, nell'ordine titolo, voci, riga. Le voci le scrive la build (strumenti/genera-testimonianze.mjs). Niente corsivo: le citazioni si riconoscono dalle virgolette e dal carattere dei titoli, perché il sito non usa corsivi (26/07/2026). */
-.testi-quaderno { display: grid; row-gap: 2.5rem; grid-template-areas: "titolo" "elenco" "nota"; }
-@media (min-width: 1024px) {
-  .testi-quaderno { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; grid-template-areas: "titolo elenco" "nota elenco"; column-gap: 5rem; row-gap: 2rem; align-items: start; }
-}
+/* Testimonianze (27/12/2026): l'ultima voce pubblicata in grande, le altre uguali e in fila; il perché è nel commento della sezione in index.html. Niente corsivo (26/07/2026). */
+.testi-quaderno { display: grid; row-gap: 2.5rem; grid-template-areas: "titolo" "google" "elenco" "nota"; }
+@media (min-width: 1024px) { .testi-quaderno { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "titolo google" "elenco elenco" "nota nota"; column-gap: 5rem; row-gap: 3.5rem; align-items: end; } }
 .testi-quaderno > .testi-titolo { grid-area: titolo; }
+.testi-titolo h2 { text-wrap: balance; }
+.testi-quaderno > .testi-google { grid-area: google; }
 .testi-quaderno > .testi-elenco { grid-area: elenco; }
-.testi-quaderno > .testi-nota { grid-area: nota; display: grid; gap: 1.75rem; }
-.testi-elenco { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(27, 58, 62, 0.2); }
-.testi-elenco > li { padding: 2rem 0; border-bottom: 1px solid rgba(27, 58, 62, 0.2); }
+.testi-quaderno > .testi-nota { grid-area: nota; }
+.testi-google { display: inline-grid; grid-template-columns: auto auto; column-gap: 0.9rem; row-gap: 0.15rem; align-items: center; justify-self: start; color: var(--petrol); text-decoration: none; }
+@media (min-width: 1024px) { .testi-google { justify-self: end; } }
+.testi-google-voto { grid-row: 1 / 3; font-family: var(--display); font-weight: 300; font-size: 3.5rem; line-height: 1; letter-spacing: -0.03em; }
+.testi-google-stelle { font-size: 1.05rem; letter-spacing: 0.12em; color: var(--salt-ink); }
+.testi-google-dove { font-size: 0.9rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.testi-google:hover .testi-google-dove { text-decoration-thickness: 2px; }
+.testi-elenco { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 2.25rem; }
+@media (min-width: 768px) { .testi-elenco { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; row-gap: 3rem; } .testi-elenco > li:first-child { grid-column: 1 / -1; } }
+.testi-elenco > li { padding-left: 1.5rem; border-left: 2px solid var(--salt-ink); }
 .testi-voce { font-family: var(--display); font-weight: 300; font-size: 1.2rem; line-height: 1.55; color: var(--charcoal); max-width: 36em; }
-@media (min-width: 768px) { .testi-voce { font-size: 1.35rem; } }
+@media (min-width: 768px) { .testi-voce { font-size: 1.3rem; } }
+.testi-voce p { text-indent: -0.42em; }
 .testi-firma { margin-top: 0.9rem; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--charcoal-soft); font-weight: 500; }
 .testi-firma a { color: var(--petrol); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.testi-verifica { font-size: 0.9rem; line-height: 1.65; color: var(--charcoal-soft); max-width: 36em; }
-.testi-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
-.testi-google { font-size: 0.9rem; font-weight: 500; color: var(--petrol); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.testi-google span { display: inline-block; margin-right: 0.35rem; letter-spacing: 0.08em; text-decoration: none; }
+/* La voce in grande: avorio 13,8:1, sale 6,6:1, sale pallido 9,3:1 sul petrolio scuro. Le virgolette grandi sono quelle del testo (.testi-apre, dal generatore), appese a margine. */
+.testi-elenco > li:first-child { position: relative; padding: 6.25rem 1.75rem 2.25rem; border-left: 0; background: var(--petrol-dark); }
+.testi-elenco > li:first-child .testi-voce { max-width: 30em; font-size: clamp(1.45rem, 1.1rem + 1.5vw, 2.4rem); line-height: 1.38; letter-spacing: -0.01em; color: var(--ivory); }
+.testi-elenco > li:first-child .testi-voce p { text-indent: 0; }
+.testi-elenco > li:first-child .testi-apre { position: absolute; top: 0.6rem; left: 1.35rem; font-weight: 500; font-size: 6.5rem; line-height: 1; letter-spacing: 0; color: var(--salt-glow); }
+.testi-elenco > li:first-child .testi-firma { margin-top: 1.75rem; font-size: 0.8rem; color: var(--salt-pale); }
+.testi-elenco > li:first-child .testi-firma a { color: var(--salt-glow); }
+.testi-elenco > li:first-child .testi-firma a:focus-visible { outline: 2px solid var(--salt-glow); outline-offset: 3px; }
+@media (min-width: 768px) { .testi-elenco > li:first-child { padding: 4.5rem 4rem 3.5rem 9.5rem; } .testi-elenco > li:first-child .testi-apre { top: 2.4rem; left: 3.25rem; font-size: 9rem; } }
+.testi-nota { display: grid; gap: 1.5rem; justify-items: start; padding-top: 2.25rem; border-top: 1px solid rgba(27, 58, 62, 0.2); }
+@media (min-width: 1024px) { .testi-nota { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 5rem; align-items: center; } .testi-nota .btn-secondary { justify-self: end; } }
+.testi-verifica { font-size: 0.9rem; line-height: 1.65; color: var(--charcoal-soft); max-width: 40em; }
 
 /* Discipline card */
 .discipline-card {
