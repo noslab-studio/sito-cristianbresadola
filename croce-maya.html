@@ -495,7 +495,7 @@
 
         <div class="kin-pratica" hidden id="kin-blocco-pratica">
           <p class="text-xs uppercase tracking-[0.2em] text-salt mb-2">Un gesto per oggi</p>
-          <p id="kin-suggerimento" class="text-[15px] leading-relaxed opacity-90"></p>
+          <div id="kin-suggerimento" class="text-[15px] leading-relaxed opacity-90"></div>
         </div>
         <div class="kin-pratica" hidden id="kin-blocco-domanda">
           <p class="text-xs uppercase tracking-[0.2em] text-salt mb-2">Una domanda da portarsi dietro</p>
@@ -1110,8 +1110,15 @@
   margin: 0 0 1.75rem; opacity: .92;
 }
 .kin-testo { font-size: 1rem; line-height: 1.75; opacity: .9; }
-.kin-testo p { margin: 0 0 1.05rem; max-width: 66ch; }
-.kin-testo p:last-child { margin-bottom: 0; }
+/* Titoletti, elenchi e grassetti dei testi del Kin: li costruisce scrivi(), piu' sotto. Il grassetto e' a 500 come nel resto della pagina: il «bolder» di Tailwind, partendo da 300, darebbe 400 e non si vedrebbe. */
+:is(.kin-testo, #kin-suggerimento) :is(p, ul) { margin: 0 0 1.05rem; max-width: 66ch; }
+.kin-carta h4 { font-family: var(--display); font-weight: 500; font-size: 1.2rem; line-height: 1.35; margin: 2.25rem 0 .7rem; max-width: 52ch; text-wrap: balance; }
+.kin-carta ul { list-style: disc; padding-left: 1.15rem; }
+.kin-carta li + li { margin-top: .6rem; }
+.kin-carta li::marker { color: var(--salt-glow); }
+.kin-carta strong { font-weight: 500; }
+:is(.kin-testo, #kin-suggerimento) > :first-child { margin-top: 0; }
+:is(.kin-testo, #kin-suggerimento) > :last-child { margin-bottom: 0; }
 
 .kin-pratica {
   margin-top: 1.75rem; padding-top: 1.5rem;
@@ -1260,8 +1267,44 @@
     errore.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  function paragrafi(t) {
-    return String(t || '').split(/\n\s*\n/).filter(Boolean);
+  // I TESTI DEL KIN (27/12/2026) portano i segni con cui sono stati scritti, e quei segni servono anche alla Bussola e alla newsletter: nel database restano come sono, e qui diventano titoletti, elenchi e grassetti. Se ne riconoscono quattro e basta: **grassetto**, una riga tutta in grassetto (titoletto), «- » in testa alla riga (voce di elenco), *una parola straniera*. Si usano solo createElement e nodi di testo, mai innerHTML: quello che arriva dal database non si interpreta come marcatura, e un tag scritto li' dentro resta testo.
+  function conSegni(el, riga) {
+    // split con un gruppo: i pezzi di posto pari sono testo semplice, quelli di posto dispari hanno i segni.
+    riga.split(/(\*\*[^*]+\*\*|\*[^\s*](?:[^*]*[^\s*])?\*)/).forEach((pezzo, i) => {
+      if (i % 2 === 0) { el.append(pezzo); return; }
+      const n = pezzo.startsWith('**') ? 2 : 1;
+      const segno = document.createElement(n === 2 ? 'strong' : 'em');
+      segno.textContent = pezzo.slice(n, -n);
+      el.append(segno);
+    });
+    return el;
+  }
+
+  function scrivi(dove, testo) {
+    dove.textContent = '';
+    let p = null, elenco = null;   // il paragrafo e l'elenco ancora aperti
+    String(testo || '').split('\n').map((r) => r.trim()).forEach((riga) => {
+      if (!riga) { p = null; return; }
+      const voce = riga.match(/^[-*]\s+(.+)$/);
+      const titoletto = riga.match(/^\*\*([^*]+)\*\*$/);
+      if (voce) {
+        p = null;
+        if (!elenco) { elenco = document.createElement('ul'); dove.append(elenco); }
+        elenco.append(conSegni(document.createElement('li'), voce[1]));
+        return;
+      }
+      elenco = null;
+      if (titoletto) {
+        p = null;
+        const h = document.createElement('h4');   // sotto l'h3 col titolo del Kin
+        h.textContent = titoletto[1].trim();
+        dove.append(h);
+        return;
+      }
+      if (p) p.append(document.createElement('br'));
+      else { p = document.createElement('p'); dove.append(p); }
+      conSegni(p, riga);
+    });
   }
 
   function riga(etichetta, valore) {
@@ -1345,16 +1388,12 @@
     if (k.citazione_introduttiva) { cit.textContent = k.citazione_introduttiva; cit.hidden = false; }
     else cit.hidden = true;
 
-    // textContent e non innerHTML: i testi vengono dal database e non si
-    // interpretano come marcatura, mai.
-    const t = $('kin-testo');
-    t.textContent = '';
-    paragrafi(k.testo_principale).forEach((p) => {
-      const el = document.createElement('p'); el.textContent = p.trim(); t.append(el);
-    });
+    // textContent e nodi di testo, non innerHTML: i testi vengono dal database
+    // e non si interpretano come marcatura, mai (vedi scrivi()).
+    scrivi($('kin-testo'), k.testo_principale);
 
     const bp = $('kin-blocco-pratica');
-    if (k.suggerimento_pratico) { $('kin-suggerimento').textContent = k.suggerimento_pratico; bp.hidden = false; }
+    if (k.suggerimento_pratico) { scrivi($('kin-suggerimento'), k.suggerimento_pratico); bp.hidden = false; }
     else bp.hidden = true;
     const bd = $('kin-blocco-domanda');
     if (k.domanda_riflessione) { $('kin-domanda').textContent = k.domanda_riflessione; bd.hidden = false; }
