@@ -614,6 +614,20 @@ details.faq-item div.faq-answer {
 .nav-dropdown:focus-within::after {
   pointer-events: auto;
 }
+/* Chiusa con Esc, anche se il mouse o il fuoco sono ancora lì */
+.nav-dropdown.is-chiusa .nav-dropdown__panel {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(-6px);
+}
+.nav-dropdown.is-chiusa .nav-dropdown__chevron {
+  transform: none;
+  opacity: 0.6;
+}
+.nav-dropdown.is-chiusa::after {
+  pointer-events: none;
+}
 .nav-dropdown__panel a {
   padding: 0.6rem 0.85rem;
   border-radius: 6px;
@@ -685,6 +699,7 @@ details.faq-item div.faq-answer {
 .nav-mobile-group a:hover {
   color: var(--petrol, #1B3A3E);
 }
+.nav-link-mobile.is-nav-active,
 .nav-mobile-group[data-nav].is-nav-active > summary {
   color: var(--petrol, #1B3A3E);
   font-weight: 500;
