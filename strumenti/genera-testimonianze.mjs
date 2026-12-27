@@ -56,14 +56,14 @@ export function senzaVirgolette(testo) {
   return String(testo ?? '').trim().replace(/^[«"“„']+\s*/, '').replace(/\s*[»"”']+$/, '').trim();
 }
 
-/** Una voce della home. La firma porta alla pagina del servizio quando ne ha una. Il rientro è quello dell'elenco in index.html. */
+/** Una voce della home. La firma porta alla pagina del servizio quando ne ha una. Il rientro è quello dell'elenco in index.html. Le virgolette d'apertura hanno un elemento loro dal 27/12/2026: nella prima voce, quella in grande, il CSS le ingrandisce e le appende a margine, così le virgolette grandi sono quelle vere del testo e non un disegno in più. */
 export function voce(t, rientro = RIENTRO_VOCI) {
   const servizio = t.pagina
     ? `<a href="${esc(t.pagina)}">${esc(t.etichetta)}</a>`
     : esc(t.etichetta);
   return [
     '<li><figure>',
-    `  <blockquote class="testi-voce"><p>«${esc(senzaVirgolette(t.testo))}»</p></blockquote>`,
+    `  <blockquote class="testi-voce"><p><span class="testi-apre">«</span>${esc(senzaVirgolette(t.testo))}»</p></blockquote>`,
     `  <figcaption class="testi-firma">${esc(t.iniziali)} · ${servizio}</figcaption>`,
     '</figure></li>',
   ].join('\n' + rientro);

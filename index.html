@@ -1834,7 +1834,7 @@
 
 <!-- ═══════════════════════════════════════════════
      TESTIMONIANZE · le voci le scrive la build
-     Disegno del 22/12/2026: un quaderno, una voce sotto l'altra con la firma, e accanto la riga su come le verifico (Codice del Consumo, art. 22 c. 4-bis) con i due inviti. Niente stelle per voce: il voto lo danno solo le recensioni di Google, che restano col loro link.
+     Disegno del 27/12/2026, dopo che Cristian l'ha trovata poco visibile dal telefono («non sono belle visibili ed accattivanti»): accanto al titolo il voto di Google, poi l'ultima voce pubblicata in grande su un riquadro scuro, le altre sotto, tutte uguali e in fila, e in fondo la riga su come le verifico (Codice del Consumo, art. 22 c. 4-bis) con l'invito a lasciarne una. La voce in grande è la prima dell'elenco che scrive la build, cioè l'ultima pubblicata: la sceglie il CSS, il generatore non cambia. Niente stelle per voce: il voto lo danno solo le recensioni di Google, che restano col loro link.
 ═══════════════════════════════════════════════ -->
 <section class="py-24 lg:py-32 bg-ivory-warm" aria-labelledby="testimonianze-titolo">
   <div class="max-w-7xl mx-auto px-6 lg:px-12">
@@ -1850,18 +1850,24 @@
         </h2>
       </div>
 
+      <a class="testi-google" href="https://g.page/r/CZZHpNsQiEf_EAE/review" target="_blank" rel="noopener">
+        <span class="testi-google-voto">5,0</span>
+        <span class="testi-google-stelle" aria-hidden="true">★★★★★</span>
+        <span class="testi-google-dove">21 recensioni su Google</span>
+      </a>
+
       <ul class="testi-elenco">
         <!-- testimonianze:inizio · da qui alla fine le riscrive strumenti/genera-testimonianze.mjs a ogni build, dalle testimonianze pubblicate: non correggerle a mano -->
         <li><figure>
-          <blockquote class="testi-voce"><p>«Non una semplice interpretazione simbolica, ma un vero viaggio dentro me stessa. Mi sono sentita vista, accolta, accompagnata. Senza giudizio.»</p></blockquote>
+          <blockquote class="testi-voce"><p><span class="testi-apre">«</span>Non una semplice interpretazione simbolica, ma un vero viaggio dentro me stessa. Mi sono sentita vista, accolta, accompagnata. Senza giudizio.»</p></blockquote>
           <figcaption class="testi-firma">G.M. · <a href="croce-maya.html">Consulto Croce Maya</a></figcaption>
         </figure></li>
         <li><figure>
-          <blockquote class="testi-voce"><p>«Un lavoro curato nei dettagli. Non solo uno strumento di auto-conoscenza, ma una vera mappa che aiuta a riconoscere le energie, le inclinazioni, i talenti.»</p></blockquote>
+          <blockquote class="testi-voce"><p><span class="testi-apre">«</span>Un lavoro curato nei dettagli. Non solo uno strumento di auto-conoscenza, ma una vera mappa che aiuta a riconoscere le energie, le inclinazioni, i talenti.»</p></blockquote>
           <figcaption class="testi-firma">F.C. · <a href="croce-maya.html">Consulto Croce Maya</a></figcaption>
         </figure></li>
         <li><figure>
-          <blockquote class="testi-voce"><p>«In Cristian grande professionalità e competenza si uniscono a una profonda empatia. Un punto di riferimento attento e premuroso.»</p></blockquote>
+          <blockquote class="testi-voce"><p><span class="testi-apre">«</span>In Cristian grande professionalità e competenza si uniscono a una profonda empatia. Un punto di riferimento attento e premuroso.»</p></blockquote>
           <figcaption class="testi-firma">S.T. · <a href="formazione.html">Corso di formazione</a></figcaption>
         </figure></li>
         <!-- testimonianze:fine -->
@@ -1869,10 +1875,7 @@
 
       <div class="testi-nota">
         <p class="testi-verifica">Pubblico solo testimonianze di persone che sono state da me: le riconosco dal link personale che mando dopo una seduta o un corso, oppure dall'email, che confronto con le mie schede. Non ne cambio il testo. Le pubblico tutte, tranne quelle che parlano di guarire da una malattia: la naturopatia non è una professione sanitaria e non tratta malattie.</p>
-        <div class="testi-azioni">
-          <a class="btn-secondary" href="testimonianza.html">Lascia una testimonianza</a>
-          <a class="testi-google" href="https://g.page/r/CZZHpNsQiEf_EAE/review" target="_blank" rel="noopener"><span class="text-salt-ink" aria-hidden="true">★★★★★</span>5,0 · 21 recensioni su Google</a>
-        </div>
+        <a class="btn-secondary" href="testimonianza.html">Lascia una testimonianza</a>
       </div>
 
     </div>
