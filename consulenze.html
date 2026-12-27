@@ -190,6 +190,40 @@
 
 <link rel="stylesheet" href="tailwind.css">
 <link rel="stylesheet" href="styles.css">
+<style>
+  /* LE CINQUE STRADE (27/12/2026). Il titolo dice «Cinque strade verso la stessa persona» e qui si vedono: cinque nomi, che portano alla loro sezione, e cinque linee che finiscono nello stesso punto. Da computer e tablet si tracciano una volta sola all'apertura; sul telefono il disegno sta sotto il primo schermo, e le strade si uniscono mentre si scende. Poi si muove solo la strada del nome che si sfiora o che si raggiunge con la tastiera. */
+  .strade-riga { display: grid; gap: 3rem; }
+  .strade { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: .875rem; align-items: stretch; max-width: 30rem; }
+  .strade ul { list-style: none; margin: 0; padding: 0; }
+  .strade li { height: 2.75rem; }
+  .strade a { display: flex; align-items: center; justify-content: flex-end; height: 100%; font-family: var(--display); font-size: 1.0625rem; color: var(--petrol); text-decoration: underline transparent; text-underline-offset: .3em; transition: text-decoration-color .2s ease; }
+  .strade a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+  .strade svg { display: block; width: 100%; height: 13.75rem; fill: none; stroke: var(--petrol); stroke-width: 1px; overflow: visible; }
+  .strade path { vector-effect: non-scaling-stroke; opacity: .45; }
+  .strade .strada-viva { stroke: var(--salt-ink); stroke-width: 2px; opacity: 0; clip-path: inset(0 100% 0 0) view-box; }
+  .strade-disegno { position: relative; }
+  .strade-disegno::after { content: ''; position: absolute; right: 0; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--petrol); }
+  .strade:has(li:nth-child(1) a:is(:hover, :focus-visible)) .strada-viva:nth-of-type(6),
+  .strade:has(li:nth-child(2) a:is(:hover, :focus-visible)) .strada-viva:nth-of-type(7),
+  .strade:has(li:nth-child(3) a:is(:hover, :focus-visible)) .strada-viva:nth-of-type(8),
+  .strade:has(li:nth-child(4) a:is(:hover, :focus-visible)) .strada-viva:nth-of-type(9),
+  .strade:has(li:nth-child(5) a:is(:hover, :focus-visible)) .strada-viva:nth-of-type(10) { opacity: 1; clip-path: inset(0 0 0 0) view-box; }
+  @media (min-width: 1024px) { .strade-riga { grid-template-columns: minmax(0, 1fr) 27rem; gap: 4rem; align-items: center; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .strade .strada-viva { transition: clip-path .4s ease-out, opacity .15s linear; }
+    .strade svg { animation: strade-tracciate 1.1s cubic-bezier(.45, .05, .35, 1) .15s backwards; }
+    .strade-disegno::after { animation: strade-arrivo .3s ease-out 1.1s backwards; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+      .strade-disegno { view-timeline: --strade block; }
+      .strade svg { animation: strade-tracciate linear both; animation-timeline: --strade; animation-range: entry 40% cover 42%; }
+      .strade-disegno::after { animation: strade-arrivo linear both; animation-timeline: --strade; animation-range: cover 41% cover 45%; }
+    }
+  }
+  @keyframes strade-tracciate { from { clip-path: inset(-2px 100% -2px 0); } to { clip-path: inset(-2px 0 -2px 0); } }
+  @keyframes strade-arrivo { from { transform: scale(0); } }
+</style>
   <!-- UMAMI ANALYTICS (privacy-friendly, no cookies) -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="69393e29-836e-41c0-9526-8824b2312fd8" data-exclude-search="true"></script>
 </head>
@@ -367,11 +401,25 @@
     <h1 class="display-title text-5xl md:text-6xl lg:text-7xl text-petrol mb-8 max-w-4xl">
       Cinque strade <span class="display-italic">verso la stessa persona.</span>
     </h1>
+    <div class="strade-riga">
+    <div>
     <p class="text-lg text-charcoal-soft max-w-2xl leading-relaxed">
       Ogni disciplina è un angolo di osservazione differente. A volte un percorso nasce intorno a una sola, più spesso si integrano. Le sedute e il percorso li costruiamo insieme dopo un primo colloquio.
     </p>
     <div class="mt-8">
       <a href="primo-contatto.html" class="btn-primary">Prenota un colloquio conoscitivo<svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    </div>
+      <nav class="strade" aria-label="Le cinque discipline">
+        <ul>
+          <li><a href="#naturopatia">Naturopatia</a></li>
+          <li><a href="#riflessologia">Riflessologia plantare</a></li>
+          <li><a href="#massaggio">Massaggio olistico</a></li>
+          <li><a href="#floriterapia">Floriterapia</a></li>
+          <li><a href="#fitoterapia">Fitoterapia</a></li>
+        </ul>
+        <div class="strade-disegno" aria-hidden="true"><svg viewBox="0 0 300 220" preserveAspectRatio="none"><path d="M0 22H40C160 22 150 110 294 110"/><path d="M0 66H40C160 66 150 110 294 110"/><path d="M0 110H294"/><path d="M0 154H40C160 154 150 110 294 110"/><path d="M0 198H40C160 198 150 110 294 110"/><path class="strada-viva" d="M0 22H40C160 22 150 110 294 110"/><path class="strada-viva" d="M0 66H40C160 66 150 110 294 110"/><path class="strada-viva" d="M0 110H294"/><path class="strada-viva" d="M0 154H40C160 154 150 110 294 110"/><path class="strada-viva" d="M0 198H40C160 198 150 110 294 110"/></svg></div>
+      </nav>
     </div>
   </div>
 </section>
