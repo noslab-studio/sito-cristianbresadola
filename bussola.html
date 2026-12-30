@@ -599,7 +599,13 @@
     color:var(--gold);
     margin:2.5rem 0 1rem;
     font-size:1.4rem;
+    line-height:1.35;
+    text-wrap:balance;
   }
+  .prose > h3:first-child{margin-top:0}
+  .prose ul{list-style:disc;padding-left:1.2rem;margin-bottom:1.4rem}
+  .prose li + li{margin-top:.7rem}
+  .prose li::marker{color:var(--gold)}
   .prose blockquote{
     margin:2rem 0;padding:0 0 0 1.5rem;
     border-left:2px solid var(--gold);
@@ -839,7 +845,7 @@
   }
 
   .error-banner{
-    max-width:600px;margin:9rem auto 2rem;
+    width:calc(100% - 2.5rem);max-width:600px;margin:9rem auto 2rem;
     padding:1.5rem 2rem;
     background:rgba(27,58,62,0.7);
     border:1px solid var(--line);
@@ -849,6 +855,14 @@
     font-size:.95rem;
   }
   .error-banner strong{color:var(--gold);font-family:var(--display);font-style:italic}
+  .error-banner__riprova{
+    margin-top:1.1rem;padding:.8rem 1.6rem;
+    background:var(--gold);color:var(--bg-deep);
+    border:none;border-radius:8px;
+    font-family:var(--body);font-weight:600;font-size:.95rem;
+    cursor:pointer;
+  }
+  .error-banner__riprova:hover{background:var(--gold-bright)}
 
   /* ============ MODAL GLIFO ============ */
   .glyph-modal{
@@ -1140,6 +1154,9 @@
 </header>
 
 <main id="main">
+  <noscript>
+    <div class="error-banner"><strong>La Bussola del giorno si compone nel browser.</strong><br>Per leggerla attiva JavaScript in questo browser, oppure aprila con un altro.</div>
+  </noscript>
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__inner">
@@ -1511,6 +1528,9 @@
         feedback.className = 'newsletter__feedback' + (kind ? ' is-' + kind : '');
       }
 
+      // Venti secondi, poi l'invio si dà per perso e il bottone si riaccende: senza, una rete che si ferma a metà lasciava «Iscrizione in corso...» per minuti.
+      const entroVentiSecondi = () => (AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined);
+
       function isValidEmail(s){
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((s || '').trim());
       }
@@ -1539,6 +1559,7 @@
           const res = await fetch(FN_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: entroVentiSecondi(),
             body: JSON.stringify({
               email: email,
               consenso: true,
@@ -1607,6 +1628,7 @@
             const res = await fetch(FN_URL, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
+              signal: entroVentiSecondi(),
               body: JSON.stringify({
                 email: email,
                 consenso: true,
@@ -1679,38 +1701,21 @@
   </div>
 </footer>
 
+<!-- Senza defer: lo script qui sotto lo usa subito, e a fondo pagina non c'è più niente da far aspettare. -->
+<script src="/bussola-oggi.js"></script>
 <script>
 (function(){
   'use strict';
 
-  const SUPABASE_URL = 'https://okasxfvoyihovohlaypz.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable__JK1dgzDVfrFmMETc3z-sA_HjMiueOS';
-
+  // Il calendario, i testi del giorno e la loro copia di riserva: bussola-oggi.js.
+  const Bussola = window.BussolaOggi;
   const $ = (id) => document.getElementById(id);
-
-  function todayISO(){
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
-  }
-
-  function formatItalianDate(iso){
-    const d = new Date(iso + 'T00:00:00');
-    const giorni = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
-    const mesi = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-    return `${giorni[d.getDay()]} ${d.getDate()} ${mesi[d.getMonth()]} ${d.getFullYear()}`;
-  }
 
   function clearSkeleton(el, html){
     if(!el) return;
     el.removeAttribute('data-skel');
     el.innerHTML = html;
   }
-
-  // I glifi sono disegnati da noi (strumenti/glifi.mjs): il nome del file viene dall'indirizzo nel database, che punta ancora ai vecchi PNG con la filigrana (26/12/2026).
-  const glifoNostro = u => String(u || '').replace(/^.*\/glifi-maya\/(\d\d_[a-z]+)\.png$/, '/images/glifi/$1.svg');
 
   function escape(str){
     if(!str) return '';
@@ -1719,64 +1724,22 @@
       .replace(/"/g,'&quot;').replace(/'/g,'&#39;'); // anche negli attributi: un nome con le virgolette chiuderebbe alt, title o aria-label
   }
 
-  function renderMarkdown(text){
-    if(!text) return '';
-    const escaped = escape(text);
-    const blocks = escaped.split(/\n\n+/);
-    return blocks.map(block => {
-      const html = block
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\n/g, '<br>');
-      return `<p>${html}</p>`;
+  // I segni con cui sono scritti i testi: **grassetto**, *parola straniera*, «- » in testa alla riga. Un blocco di sole voci è un elenco; una riga tutta in grassetto è un titoletto, dove la pagina lo chiede. Gli stessi che riconosce scrivi() in croce-maya.html.
+  function renderMarkdown(text, titoletti){
+    const segni = (riga) => riga
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^\s*](?:[^*]*[^\s*])?)\*/g, '<em>$1</em>');
+    return escape(text).split(/\n\s*\n/).map(blocco => {
+      const righe = blocco.split('\n').map(r => r.trim()).filter(Boolean);
+      if(!righe.length) return '';
+      if(righe.every(r => /^[-*]\s/.test(r))) return `<ul>${righe.map(r => `<li>${segni(r.slice(2).trim())}</li>`).join('')}</ul>`;
+      const titoletto = titoletti && righe.length === 1 && righe[0].match(/^\*\*([^*]+)\*\*$/);
+      if(titoletto) return `<h3>${titoletto[1].trim()}</h3>`;
+      return `<p>${righe.map(segni).join('<br>')}</p>`;
     }).join('');
   }
 
-  const SB_HEADERS = {
-    'apikey': SUPABASE_KEY,
-    'Authorization': `Bearer ${SUPABASE_KEY}`,
-    'Accept': 'application/json'
-  };
-
-  async function sbFetch(path){
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers: SB_HEADERS });
-    if(!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
-  }
-
-  async function fetchKin(dataISO){
-    const overlayRows = await sbFetch(`bussola_anima_overlay?data_gregoriana=eq.${dataISO}&select=*`);
-    if(!overlayRows.length) throw new Error('Nessun dato per questa data');
-    const overlay = overlayRows[0];
-
-    const giornoRows = await sbFetch(`bussola_anima_giorni?numero_kin=eq.${overlay.numero_kin}&select=*&limit=1`);
-    if(!giornoRows.length) throw new Error('Kin non trovato');
-
-    return Object.assign({}, overlay, { giorno: giornoRows[0] });
-  }
-
-  // I VENTI GLIFI, non le duecentosessanta righe (30/08/2026).
-  // Prima si scaricava l'intera tabella - 260 righe, ~150 kB - per poi
-  // buttarne 240 con una Map lato client: ogni glifo compare tredici volte
-  // nel ciclo Tzolk'in. Nei primi venti kin ci sono TUTTI e venti i glifi,
-  // uno per kin (misurato sul database: numero_kin = numero_glifo per
-  // kin<=20, e i glifi distinti sono esattamente venti). Quindi si chiedono
-  // quelli: ~13 kB al posto di 150, a ogni apertura della pagina.
-  // La deduplica resta come cintura: se un giorno i dati cambiassero forma,
-  // la pagina si comporta come prima invece di mostrare doppioni.
-  async function fetchAllGlyphs(){
-    const rows = await sbFetch(
-      'bussola_anima_giorni?numero_kin=lte.20&select=numero_glifo,nome_glifo_yucateco,nome_glifo_italiano,nome_glifo_kiche,nome_glifo_descrittivo,immagine_glifo_url,direzione,colore,elemento,totem,citazione_introduttiva&order=numero_glifo.asc'
-    );
-    const map = new Map();
-    rows.forEach(r => { if(!map.has(r.numero_glifo)) map.set(r.numero_glifo, r); });
-    return Array.from(map.values()).sort((a,b) => a.numero_glifo - b.numero_glifo);
-  }
-
-  function renderHero(record){
-    const g = record.giorno || {};
-    const dataISO = record.data_gregoriana;
-
-    clearSkeleton($('hero-date'), formatItalianDate(dataISO));
+  function renderHero(g, dataISO){
     clearSkeleton($('kin-tone-num'), String(g.tono || ''));
     clearSkeleton($('kin-glyph-name'), escape((g.nome_glifo_yucateco || '').toUpperCase()));
     clearSkeleton($('kin-tone-name'), escape(g.nome_tono || '') + ' · Kin ' + (g.numero_kin || ''));
@@ -1786,7 +1749,7 @@
       $('kin-quote').textContent = g.citazione_introduttiva;
     }
 
-    document.title = `${g.tono} ${g.nome_glifo_yucateco} · La Bussola dell'Anima · ${formatItalianDate(dataISO)}`;
+    document.title = `${g.tono} ${g.nome_glifo_yucateco} · La Bussola dell'Anima · ${Bussola.dataItaliana(dataISO, true)}`;
     const desc = `Kin ${g.numero_kin}: ${g.titolo_kin || g.nome_glifo_italiano}. ${g.citazione_introduttiva || ''}`.slice(0, 160);
     setMeta('description', desc);
     setMeta('og:description', desc, 'property');
@@ -1806,8 +1769,7 @@
     el.setAttribute('content', content);
   }
 
-  function renderKinMeta(record){
-    const g = record.giorno || {};
+  function renderKinMeta(g){
     const cells = [
       { label:'Kin', value: g.numero_kin },
       { label:'Tono', value: `${g.tono} · ${g.nome_tono || ''}` },
@@ -1826,9 +1788,8 @@
     `).join('');
   }
 
-  function renderProse(record){
-    const g = record.giorno || {};
-    $('kin-prose').innerHTML = renderMarkdown(g.testo_principale || g.testo_breve || '');
+  function renderProse(g){
+    $('kin-prose').innerHTML = renderMarkdown(g.testo_principale || g.testo_breve || '', true);
   }
 
   function renderWave(record){
@@ -1847,8 +1808,7 @@
     $('practice-sound').textContent = record.suono_descrizione || '';
   }
 
-  function renderQuestion(record){
-    const g = record.giorno || {};
+  function renderQuestion(g){
     $('question-text').textContent = g.domanda_riflessione || g.suggerimento_pratico || '';
   }
 
@@ -1871,7 +1831,7 @@
              aria-label="Apri descrizione di ${escape(g.nome_glifo_yucateco)}"
              style="left:${x}%;top:${y}%;"
              title="${label}">
-          <img src="${escape(glifoNostro(g.immagine_glifo_url))}" alt="${escape(g.nome_glifo_yucateco)}" loading="lazy">
+          <img src="${escape(Bussola.glifo(g.immagine_glifo_url))}" alt="${escape(g.nome_glifo_yucateco)}" loading="lazy">
         </div>
       `;
     }).join('');
@@ -1881,7 +1841,7 @@
     $('tzolkin-grid').innerHTML = allGlyphs.map(g => `
       <div class="tzolkin__cell" data-glyph-num="${g.numero_glifo}" tabindex="0" role="button" aria-label="Apri descrizione di ${escape(g.nome_glifo_yucateco)}">
         <div class="tzolkin__cell-img">
-          <img src="${escape(glifoNostro(g.immagine_glifo_url))}" alt="${escape(g.nome_glifo_yucateco)}" loading="lazy">
+          <img src="${escape(Bussola.glifo(g.immagine_glifo_url))}" alt="${escape(g.nome_glifo_yucateco)}" loading="lazy">
         </div>
         <div class="tzolkin__cell-num">Glifo ${g.numero_glifo}</div>
         <div class="tzolkin__cell-name">${escape(g.nome_glifo_yucateco)}</div>
@@ -1897,7 +1857,7 @@
     if(!g) return;
 
     const modal = $('glyph-modal');
-    $('modal-img').src = glifoNostro(g.immagine_glifo_url);
+    $('modal-img').src = Bussola.glifo(g.immagine_glifo_url);
     $('modal-img').alt = g.nome_glifo_yucateco || '';
     $('modal-num').textContent = `Glifo ${g.numero_glifo}`;
     $('modal-name').textContent = g.nome_glifo_yucateco || '';
@@ -1980,50 +1940,57 @@
     });
   }
 
-  function renderError(message){
-    const main = $('main');
-    if(!main) return;
+  function renderError(){
     const banner = document.createElement('div');
     banner.className = 'error-banner';
+    banner.setAttribute('role', 'alert');
     banner.innerHTML = `
-      <strong>Non sono riuscito a caricare il kin di oggi.</strong><br>
-      ${escape(message)}<br><br>
-      Riprova fra qualche secondo. Se il problema persiste, scrivimi.
+      <strong>La Bussola di oggi non è arrivata tutta.</strong><br>
+      Di solito è la connessione: controllala e riprova.<br>
+      <button type="button" class="error-banner__riprova">Riprova</button>
     `;
-    main.prepend(banner);
+    banner.querySelector('button').addEventListener('click', () => location.reload());
+    $('main').prepend(banner);
+    // Le barre che pulsano promettono qualcosa che non arriverà più.
+    document.querySelectorAll('[data-skel]').forEach(el => clearSkeleton(el, ''));
   }
 
+  // Tre letture indipendenti: ognuna riempie la sua parte appena arriva, e se una cade le altre due restano in pagina.
   async function init(){
+    let tuttoBene = true;
+    const caduta = (err) => { tuttoBene = false; console.error('Bussola:', err); };
     try {
-      const dataISO = todayISO();
-      const [record, allGlyphs] = await Promise.all([
-        fetchKin(dataISO),
-        fetchAllGlyphs()
-      ]);
+      const dataISO = Bussola.oggi();
+      const kin = Bussola.kinDi(dataISO);
 
-      glyphsCache = allGlyphs;
-
-      renderHero(record);
-      renderKinMeta(record);
-      renderProse(record);
-      renderWave(record);
-      renderPractice(record);
-      renderQuestion(record);
-      renderGlyphWheel(allGlyphs, record.giorno && record.giorno.numero_glifo);
-      renderTzolkinGrid(allGlyphs);
+      clearSkeleton($('hero-date'), Bussola.dataItaliana(dataISO, true));
       bindModalEvents();
+      Bussola.ricaricaSeCambiaGiorno(dataISO);
 
+      await Promise.all([
+        Bussola.giorno(kin).then(g => {
+          renderHero(g, dataISO);
+          renderKinMeta(g);
+          renderProse(g);
+          renderQuestion(g);
+        }).catch(caduta),
+        Bussola.energia(dataISO).then(e => {
+          renderWave(e);
+          renderPractice(e);
+        }).catch(caduta),
+        Bussola.glifi().then(venti => {
+          glyphsCache = venti;
+          renderGlyphWheel(venti, (kin - 1) % 20 + 1);
+          renderTzolkinGrid(venti);
+        }).catch(caduta)
+      ]);
     } catch(err){
-      console.error('Bussola error:', err);
-      renderError(err.message || 'Errore di rete');
+      caduta(err);
     }
+    if(!tuttoBene) renderError();
   }
 
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  init();
 })();
 </script>
 

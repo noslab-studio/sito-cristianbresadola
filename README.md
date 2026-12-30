@@ -61,6 +61,8 @@ tempo del deploy.
 cerchio-del-druido/     sezione dedicata
 strumenti/              script di servizio, non fanno parte del sito
 bussola.html            La Bussola dell'Anima (newsletter)
+bussola-oggi.js         che giorno e che kin è, e i testi con la copia di riserva
+dati/bussola/           la copia di riserva dei testi (la scrive uno strumento)
 404.html                pagina non trovata: la serve Netlify da sola, senza
                         configurarla, e i suoi percorsi sono assoluti perché
                         può comparire sotto una cartella qualsiasi
@@ -115,6 +117,16 @@ Dal 22/12/2026 la sezione «Testimonianze» della home non si scrive a mano. Le 
 - **Se Supabase non risponde** durante una build di produzione, la build si ferma e resta online il deploy di prima. Se il database non ha ancora la migrazione, la home tiene le testimonianze del repo. Nelle anteprime e in locale lo script avvisa e va avanti.
 - **Per provarlo senza rete:** `node strumenti/genera-testimonianze.mjs --da prova.json` legge un file con `{"pubblicate": […], "servizi": […]}`; con `--stampa` stampa le voci e non scrive niente.
 - **La riga sotto le testimonianze** dice come le verifico: la chiede il Codice del Consumo (art. 22, comma 4-bis, dal D.Lgs. 26/2023) a chi pubblica recensioni. Se cambia il modo di verificarle, la riga va cambiata, e con lei il punto 2.7 della privacy.
+
+---
+
+## La Bussola dell'Anima
+
+I testi stanno nel database e si correggono lì. Dal 30/12/2026 la pagina e il riquadro in home non dipendono più dal database per funzionare: il kin e la fase dell'onda si calcolano dalla data, e se il database non risponde entro tre secondi e mezzo, o non ha quel giorno, i testi si leggono da `dati/bussola/`, sullo stesso sito. Il perché e le prove sono in testa a `bussola-oggi.js`.
+
+- **Dopo aver corretto i testi nel database:** `node strumenti/copia-bussola.mjs` riscrive la copia (solo i file cambiati), poi commit. Se ci si dimentica non si rompe niente: la copia si vede solo quando il database tace.
+- **Per sapere se è tutto a posto:** `node strumenti/copia-bussola.mjs --verifica` controlla che i 260 kin, le 36 fasi e i venti glifi ci siano, che la copia sia uguale al database e che il calendario torni su ogni riga.
+- **L'email del mattino è un'altra cosa:** la manda `bussola-newsletter-send` nel repo `ildegarda`, e legge solo dal database.
 
 ---
 
