@@ -1435,43 +1435,10 @@
     }
   </style>
 
+  <script src="/bussola-oggi.js" defer></script>
   <script>
   (function(){
     'use strict';
-    const SB_URL = 'https://okasxfvoyihovohlaypz.supabase.co';
-    const SB_KEY = 'sb_publishable__JK1dgzDVfrFmMETc3z-sA_HjMiueOS';
-
-    function todayISO(){
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return y + '-' + m + '-' + day;
-    }
-    function fmtDate(iso){
-      const d = new Date(iso + 'T00:00:00');
-      const giorni = ['domenica','lunedi','martedi','mercoledi','giovedi','venerdi','sabato'];
-      const mesi = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-      return giorni[d.getDay()] + ' ' + d.getDate() + ' ' + mesi[d.getMonth()];
-    }
-    async function fetchOverlay(date){
-      const r = await fetch(SB_URL + '/rest/v1/bussola_anima_overlay?data_gregoriana=eq.' + date + '&select=numero_kin', {
-        headers: {apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, Accept: 'application/json'}
-      });
-      if(!r.ok) throw new Error('overlay');
-      const arr = await r.json();
-      if(!arr.length) throw new Error('empty');
-      return arr[0];
-    }
-    async function fetchKin(numKin){
-      const r = await fetch(SB_URL + '/rest/v1/bussola_anima_giorni?numero_kin=eq.' + numKin + '&select=tono,nome_glifo_yucateco,titolo_kin,citazione_introduttiva,immagine_glifo_url&limit=1', {
-        headers: {apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, Accept: 'application/json'}
-      });
-      if(!r.ok) throw new Error('kin');
-      const arr = await r.json();
-      if(!arr.length) throw new Error('empty');
-      return arr[0];
-    }
     function $(id){return document.getElementById(id);}
     function setText(id, txt){
       const el = $(id);
@@ -1480,12 +1447,13 @@
 
     async function init(){
       try {
-        const dataISO = todayISO();
-        const ov = await fetchOverlay(dataISO);
-        const kin = await fetchKin(ov.numero_kin);
+        // Il calendario, i testi del giorno e la loro copia di riserva: bussola-oggi.js, che è in defer e quindi c'è già quando parte init.
+        const Bussola = window.BussolaOggi;
+        const dataISO = Bussola.oggi();
+        setText('bw-date', Bussola.dataItaliana(dataISO));
+        const kin = await Bussola.giorno(Bussola.kinDi(dataISO));
 
         setText('bw-tone', String(kin.tono || ''));
-        setText('bw-date', fmtDate(dataISO));
         setText('bw-glyph-name', (kin.nome_glifo_yucateco || '').toUpperCase());
         setText('bw-poetic', kin.titolo_kin || '');
 
@@ -1499,8 +1467,7 @@
           const img = document.createElement('img');
           img.loading = 'lazy';
           img.alt = kin.nome_glifo_yucateco || '';
-          // I glifi sono disegnati da noi (strumenti/glifi.mjs): il nome del file viene dall'indirizzo nel database, che punta ancora ai vecchi PNG con la filigrana (26/12/2026).
-          img.src = kin.immagine_glifo_url.replace(/^.*\/glifi-maya\/(\d\d_[a-z]+)\.png$/, '/images/glifi/$1.svg');
+          img.src = Bussola.glifo(kin.immagine_glifo_url);
           imgWrap.replaceChildren(img);
         }
       } catch(err){
